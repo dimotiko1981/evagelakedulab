@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6fafc"><meta name="description" content="Παιχνίδια προγραμματισμού του EVAGELAK EDU LAB για παιδιά Δημοτικού.">
+<title>Παιχνίδια προγραμματισμού | EVAGELAK EDU LAB</title>
+<link rel="icon" type="image/png" href="../assets/images/branding/evagelak-logo.png">
+<link rel="stylesheet" href="../assets/css/styles.css?v=63">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/edulab-ui.css">
+<link rel="stylesheet" href="../assets/css/back-navigation.css?v=1">
+<style>
+
+    .coding-section { padding-block:clamp(32px,5vw,72px); background:#f3f8fa; }
+    .coding-section .coding-heading { margin-bottom:24px; }
+    .coding-heading h2 { color:var(--ink); margin:10px 0 0; font-size:clamp(1.85rem,3.4vw,2.8rem); line-height:1.17; }
+    .coding-heading .section-label { color:#076d83; }
+    .coding-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:stretch; }
+    .coding-feature { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #d4e3e9; border-radius:20px; background:#fff; box-shadow:0 10px 30px rgba(20,50,74,.06); }
+    .coding-art { margin:0; aspect-ratio:16/9; overflow:hidden; display:grid; place-items:center; background:#cbd7dc; }
+    .coding-art img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; }
+    .coding-art--warehouse { background:linear-gradient(145deg,#dce8e7,#b8cbd0); padding:12px; }
+    .coding-art--warehouse img { object-fit:contain; }
+    .coding-copy { display:flex; flex-direction:column; align-items:flex-start; flex:1; padding:clamp(19px,2.5vw,29px); }
+    .coding-copy h3 { color:var(--ink); margin:0 0 10px; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.25; }
+    .coding-copy p { margin:0 0 20px; color:#40596a; line-height:1.65; font-size:15px; }
+    .coding-copy .btn { margin-top:auto; background:#14324a; color:#fff; border:1px solid #14324a; }
+    .coding-copy .btn:hover { background:#214963; }
+    @media(max-width:680px) { .coding-grid { grid-template-columns:minmax(0,1fr); gap:16px; } .coding-feature { border-radius:18px; } }
+  
+body{background:#f6fafb} .coding-library{min-height:calc(100vh - 150px)} .coding-library .coding-section{background:transparent;padding-block:clamp(28px,5vw,55px)}
+.coding-library .coding-heading p{color:#40596a;line-height:1.7;max-width:70ch;margin:12px 0 0;font-size:15px}
+.coding-library .coding-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.coding-library .coding-copy .btn{background:#14324a!important;color:#fff!important;border:1px solid #14324a!important}
+.coding-library .coding-copy .btn:hover{background:#214963!important}
+.coding-library-header{background:#fff;border-bottom:1px solid #dce9ec}
+.coding-library-header .ws-topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.coding-library-header .brand{min-width:0}.coding-library-footer{border-top:1px solid #dce9ec;text-align:center;padding:22px 12px;color:#617786;font-size:12px;background:#fff}
+</style></head>
+<body><header class="coding-library-header"><div class="wrap ws-topbar">
+<a class="brand" href="../index.html" aria-label="EVAGELAK EDU LAB – Αρχική"><span class="brand-mark official-mark" aria-hidden="true"><img src="../assets/images/branding/evagelak-logo.png" alt=""></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a>
+<a class="ws-back" href="../index.html#programming-games">← Αρχική</a>
+</div></header>
+<main class="coding-library"><section class="coding-section" aria-labelledby="coding-title"><div class="wrap">
+<div class="coding-heading section-heading"><span class="section-label">EVAGELAK EDU LAB</span><h2 id="coding-title">Παιχνίδια προγραμματισμού</h2><p>Διάλεξε ένα παιχνίδι, ολοκλήρωσε τις αποστολές του και εξασκήσου στον προγραμματισμό βήμα βήμα.</p></div>
+<div class="coding-grid">
+<article class="coding-feature">
+<div class="coding-art"><img alt="Το τρένο πλησιάζει στη διάβαση και ένα αυτοκίνητο περιμένει πίσω από την κατεβασμένη μπάρα." decoding="async" height="510" loading="lazy" src="train-crossing/cover.webp" width="880"/></div>
+<div class="coding-copy">
+<h3>Κώδικας στις ράγες</h3>
+<p>Λύσε αποστολές στη σιδηροδρομική διάβαση με εντολές WeDo. Έλεγξε την μπάρα και το φανάρι ώστε να περάσει με ασφάλεια το τρένο.</p>
+<a aria-label="Παίξε: Κώδικας στις ράγες" class="btn" href="../train-crossing.html">Παίξε το παιχνίδι <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="coding-feature">
+<div class="coding-art coding-art--warehouse"><img alt="Ρομπότ και κιβώτια στο πλέγμα της αποθήκης" decoding="async" loading="lazy" src="robotic-warehouse/cover.webp"/></div>
+<div class="coding-copy">
+<h3>Ρομποτική Αποθήκη</h3>
+<p>Προγραμμάτισε το ρομπότ να παραλαμβάνει και να παραδίδει κιβώτια. Πέντε αποστολές με διαδρομές, εμπόδια και επαναλήψεις.</p>
+<a aria-label="Παίξε: Ρομποτική Αποθήκη" class="btn" href="robotic-warehouse/index.html">Παίξε το παιχνίδι <span aria-hidden="true">→</span></a>
+</div>
+</article>
+</div>
+</div></section></main><footer class="coding-library-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer></body></html>
