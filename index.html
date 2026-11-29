@@ -370,19 +370,14 @@
   @media(max-width:780px){.album-home-showcase{max-width:100%}.homepage-collectible-card{flex-basis:clamp(98px,25vw,132px);width:clamp(98px,25vw,132px)}.album-card-track{animation-duration:48s}}
   @media(prefers-reduced-motion:reduce){.album-card-track{animation:none!important;transform:none!important}.homepage-collectible-card{transition:none}}
 </style>
-  <style>
-    .coding-section{padding-block:clamp(32px,5vw,72px);background:#f3f8fa}
-    .coding-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:clamp(24px,4vw,48px);background:#fff;border:1px solid #d4e3e9;border-radius:20px;padding:clamp(23px,4vw,44px);box-shadow:0 10px 30px rgba(20,50,74,.06)}
-    .coding-intro h2{color:var(--ink);margin:10px 0 14px;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.17}
-    .coding-intro .section-label{color:#076d83}
-    .coding-intro p{margin:0 0 22px;color:#40596a;line-height:1.75;font-size:15px;max-width:65ch}
-    .coding-intro .btn{background:#14324a!important;color:#fff!important;border:1px solid #14324a!important;min-width:132px}
-    .coding-intro .btn:hover{background:#214963!important}
-    .coding-steps{display:grid;gap:9px;padding:18px;border:1px solid #d5e5e9;border-radius:16px;background:#f4f9fa}
-    .coding-step{display:flex;align-items:center;gap:12px;border:1px solid #dbe8eb;background:#fff;border-radius:11px;padding:12px;color:#23475b;font-weight:800;font-size:14px;line-height:1.35}
-    .coding-step svg{width:24px;height:24px;flex:none;color:#087e94;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    @media(max-width:680px){.coding-intro{grid-template-columns:1fr;gap:22px}.coding-steps{padding:12px}.coding-intro .btn{min-height:44px}}
-</style>
+  <style id="coding-home-intro-style">
+    /* Match the established collectible-album entry panel. */
+    #programming-games .coding-preview{width:100%;min-width:0;overflow:hidden;border:1px solid rgba(115,214,230,.35);border-radius:20px;background:radial-gradient(ellipse at 50% -25%,rgba(29,117,145,.42),transparent 66%),linear-gradient(145deg,#071927 0%,#0d2a3d 54%,#061722 100%);box-shadow:0 18px 40px rgba(2,10,20,.34),inset 0 1px 0 rgba(201,244,255,.08);padding:16px;}
+    #programming-games .coding-preview-art{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:8px;aspect-ratio:1.8;min-width:0;}
+    #programming-games .coding-preview-art img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 9px rgba(0,0,0,.24));border-radius:7px;}
+    #programming-games .coding-preview-caption{display:block;margin:10px 0 0;text-align:center;color:#a8dfe7;font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1.5;}
+    @media(max-width:780px){#programming-games .coding-preview{padding:12px;}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
@@ -477,20 +472,21 @@
     </section>
 
 
-    <section class="coding-section" id="programming-games" aria-labelledby="coding-title">
-      <div class="wrap">
-        <div class="coding-intro">
-          <div class="section-heading">
-            <span class="section-label">ΜΑΘΑΙΝΟΥΜΕ ΠΑΙΖΟΝΤΑΣ</span>
-            <h2 id="coding-title">Παιχνίδια προγραμματισμού</h2>
-            <p>Μέσα από διαδραστικά παιχνίδια, τα παιδιά μαθαίνουν να οργανώνουν εντολές, να σχεδιάζουν λύσεις, να δοκιμάζουν τα προγράμματά τους και να διορθώνουν τα λάθη τους. Κάθε παιχνίδι έχει διαφορετικές αποστολές και καλλιεργεί την αλγοριθμική σκέψη, τη λογική και την επίλυση προβλημάτων, χωρίς να απαιτείται εξοπλισμός LEGO.</p>
-            <a class="btn" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
+    <section class="quiz-section section" id="programming-games" aria-labelledby="coding-title">
+      <div class="wrap academy-home card-home-layout">
+        <div class="academy-home-copy">
+          <span class="section-label light-label">EVAGELAK EDU LAB · ΠΑΙΧΝΙΔΙΑ ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΥ</span>
+          <h2 id="coding-title">Σκέψου, προγραμμάτισε, <em>παίξε!</em></h2>
+          <p>Ανακάλυψε τον προγραμματισμό μέσα από διαδραστικά παιχνίδια. Οργάνωσε τις εντολές σου, λύσε αποστολές, δοκίμασε τις ιδέες σου και μάθε από τα λάθη σου. Κάθε παιχνίδι είναι μια νέα πρόκληση για τη λογική και την αλγοριθμική σου σκέψη!</p>
+          <a class="btn btn-academy-home" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
+          <p class="card-home-note">Παίξε στον υπολογιστή ή στο tablet · Δεν απαιτείται εξοπλισμός LEGO.</p>
+        </div>
+        <div class="coding-preview" role="img" aria-label="Ενδεικτικές σκηνές από τα παιχνίδια προγραμματισμού">
+          <div class="coding-preview-art" aria-hidden="true">
+            <img src="games/train-crossing/cover.webp" width="880" height="510" alt="" loading="eager" decoding="async">
+            <img src="games/robotic-warehouse/cover.webp" width="658" height="581" alt="" loading="eager" decoding="async">
           </div>
-          <div class="coding-steps" aria-label="Πώς μαθαίνουμε μέσα από τα παιχνίδια">
-            <div class="coding-step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4zM4 14h16v5H4zM8 5v5M15 14v5"/></svg>Σχεδιάζω τη λύση</div>
-            <div class="coding-step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6zM4 5v14"/></svg>Προγραμματίζω και δοκιμάζω</div>
-            <div class="coding-step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10M4 21h16"/></svg>Διορθώνω και μαθαίνω</div>
-          </div>
+          <span class="coding-preview-caption" aria-hidden="true">ΑΠΟΣΤΟΛΕΣ · ΕΝΤΟΛΕΣ · ΠΡΟΚΛΗΣΕΙΣ</span>
         </div>
       </div>
     </section>
