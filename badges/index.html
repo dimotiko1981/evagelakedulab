@@ -129,7 +129,8 @@
 #album-grid .frisbee-card-level,
 #album-grid .jetfighter-card-level,
 #album-grid .scorpion-card-level,
-#album-grid .electricscooter-card-level {
+#album-grid .electricscooter-card-level,
+#album-grid .crane-card-level {
   min-height: 16px;
   line-height: 16px;
   margin: 0 0 6px;
@@ -184,11 +185,13 @@
 #turtle-visual img{display:block;width:auto;height:auto;max-width:100%;max-height:237px;aspect-ratio:auto;object-fit:contain}
 #turtle-visual{min-height:207px}
 .turtle-card-level{margin:0 0 6px;color:#698293;font-size:10px;font-weight:900;line-height:1.4;letter-spacing:.02em}
+.crane-card-level{margin:0 0 6px;color:#a77c2c;font-size:10px;font-weight:900;line-height:1.4;letter-spacing:.02em}
 #turtle-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}
+#crane-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}
 @media(max-width:470px){#turtle-visual img{max-height:167px}#turtle-visual{min-height:158px}}
 </style>
-<script src="../assets/js/badges.js?v=turtle-1" defer></script>
-<script src="gallery.js?v=turtle-1" defer></script>
+<script src="../assets/js/badges.js?v=crane-2" defer></script>
+<script src="gallery.js?v=crane-2" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/edulab-ui.css?v=actions3">
 <style id="album-back-button-unified">
@@ -352,12 +355,20 @@
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="turtle-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
 <div class="slot-actions"><button class="action secondary" hidden="" id="turtle-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" hidden="" href="../assets/images/cards/robotic-turtle-level2.webp" id="turtle-download">Λήψη κάρτας ↓</a><a class="action" href="../workshops/2026-2027/14-robotic-turtle/quiz.html" id="turtle-quiz-link">Παίξε το κουίζ →</a></div>
 </article>
+<article aria-labelledby="crane-title" class="slot" data-project-id="crane" id="crane-card">
+<div class="slot-top"><span class="slot-num">15 / 15</span><span class="slot-state" id="crane-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
+<div class="slot-art locked" id="crane-visual"><img alt="Συλλεκτική κάρτα Γερανός LEVEL 3" height="1760" loading="lazy" src="../assets/images/cards/crane-level3.webp" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
+<h3 class="slot-name" id="crane-title">Γερανός</h3><p class="crane-card-level">LEVEL 3</p>
+<p id="crane-description" class="slot-help">Ολοκλήρωσε το quiz του Γερανού για να την κερδίσεις.</p>
+<p class="status"><span aria-hidden="true" class="dot"></span><span id="crane-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
+<div class="slot-actions"><button class="action secondary" hidden="" id="crane-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" hidden="" href="../assets/images/cards/crane-level3.webp" id="crane-download">Λήψη κάρτας ↓</a><a class="action" href="../workshops/2026-2027/15-crane/quiz.html" id="crane-quiz-link">Παίξε το κουίζ →</a></div>
+</article>
 
 </div></div>
 <div class="legend" aria-label="Επεξήγηση καταστάσεων"><span><i></i>Κερδισμένη κάρτα</span><span class="soon"><i></i>Σε προετοιμασία</span></div>
 </section>
 <section class="info" aria-label="Οδηγίες και πληροφορίες">
-<div class="info-card"><h3>Πώς κερδίζω κάρτες;</h3><p>Ολοκλήρωσε όλες τις ερωτήσεις του quiz μιας κατασκευής. Δεν χρειάζεται να τις απαντήσεις όλες σωστά. Μόλις τελειώσεις, η διαθέσιμη κάρτα ξεκλειδώνει και μπορείς να την κατεβάσεις.</p></div>
+<div class="info-card"><h3>Πώς κερδίζω κάρτες;</h3><p>Απάντησε σωστά τουλάχιστον στο 60% για LEVEL 1, στο 80% για LEVEL 2 και στο 100% για LEVEL 3. Όταν πετύχεις τον στόχο, η κάρτα ξεκλειδώνει και μπορείς να την κατεβάσεις.</p></div>
 <div class="info-card"><h3>Πού αποθηκεύεται η συλλογή μου;</h3><p>Μόνο στον περιηγητή αυτής της συσκευής, χωρίς λογαριασμό και χωρίς προσωπικά στοιχεία. Αν αλλάξεις συσκευή ή διαγράψεις τα δεδομένα περιήγησης, η πρόοδός σου μπορεί να χαθεί. Κατέβασε τις κάρτες που κερδίζεις για να τις κρατήσεις.</p></div>
 </section>
 <dialog id="trex-preview" class="preview-dialog" aria-labelledby="preview-title">
@@ -411,6 +422,11 @@
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Χελώνα LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/robotic-turtle-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
 <div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" href="../assets/images/cards/robotic-turtle-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/14-robotic-turtle/quiz.html">Παίξε ξανά →</a></div></dialog>
+<dialog aria-labelledby="crane-preview-title" class="preview-dialog" id="crane-preview">
+<div class="preview-head"><h2 id="crane-preview-title">Η συλλεκτική κάρτα μου · Γερανός</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="crane-preview-close" type="button">×</button></div>
+<img alt="Ξεκλειδωμένη συλλεκτική κάρτα Γερανός LEVEL 3" class="preview-image" height="1760" src="../assets/images/cards/crane-level3.webp" width="1260"/>
+<p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" href="../assets/images/cards/crane-level3.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/15-crane/quiz.html">Παίξε ξανά →</a></div></dialog>
 
 </main>
 <footer class="footer">EVAGELAK EDU LAB · Μαθαίνουμε. Δημιουργούμε. Προγραμματίζουμε.</footer>

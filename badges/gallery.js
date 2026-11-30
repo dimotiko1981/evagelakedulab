@@ -113,6 +113,14 @@
       lockedDesc: 'Πέτυχε τουλάχιστον 8/10 στο quiz του Ρομποτικής Χελώνας για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
       quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
       fallbackHref: '../assets/images/cards/robotic-turtle-level2.webp'
+    },
+    {
+      id: 'crane', prefix: 'crane', name: 'Γερανός',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η συλλεκτική κάρτα Γερανός LEVEL 3 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Πέτυχε 10/10 σωστές απαντήσεις στο quiz του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
+      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      fallbackHref: '../assets/images/cards/crane-level3.webp'
     }
   ];
 
