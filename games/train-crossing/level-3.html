@@ -50,9 +50,19 @@ h1{margin-bottom:10px;font-size:clamp(26px,3vw,34px)}
 @media(max-width:899px){.workspace{grid-template-columns:minmax(0,1fr)}.map-column{display:contents}.workspace .mapPanel{position:sticky;top:0;z-index:5}.workspace .coding{grid-template-columns:minmax(0,1fr)}.workspace .coding .section{padding:12px 14px}.workspace .coding .stack{min-height:275px;max-height:430px}.workspace .coding .section:last-child{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:600px){.level-nav{padding:7px 10px;gap:8px}.level-link{min-height:40px;padding:7px 12px}.workspace .coding .stack{min-height:240px;max-height:340px}.workspace .coding .section,.workspace .palette .section{padding:10px 12px}}
 @media(max-height:500px) and (max-width:899px){.workspace .mapPanel{position:static}}
+
+/* Official site brand, same logo and proportions as the game library. */
+.mast .bar{min-height:78px;padding:10px 0}
+.mast .brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0;text-decoration:none;color:#183c4c}
+.mast .brand-mark.official-mark{display:grid;place-items:center;width:68px;height:54px;flex:0 0 68px;overflow:visible}
+.mast .official-mark img{display:block;width:100%;height:54px;max-height:54px;object-fit:contain}
+.mast .brand-text{display:grid;line-height:1.05;letter-spacing:.055em}
+.mast .brand-text strong{font-size:17px;font-weight:900;letter-spacing:.02em}
+.mast .brand-text small{margin-top:4px;color:#07829a;font-size:12px;letter-spacing:.32em;font-weight:900}
+@media(max-width:680px){.mast .brand-mark.official-mark{width:52px;height:46px;flex-basis:52px}.mast .official-mark img{height:46px;max-height:46px}.mast .brand-text strong{font-size:15px}.mast .brand-text small{font-size:10px}.mast .brand{gap:7px}.mast .bar{min-height:66px}}
 </style></head>
 <body>
-<div class="mast"><div class="wrap bar"><a class="brand" href="../../index.html" aria-label="EVAGELAK EDU LAB, αρχική">EVAGELAK <b>EDU LAB</b></a><div class="nav-right"><a class="back" href="../../index.html">← Αρχική</a></div></div></div>
+<div class="mast"><div class="wrap bar"><a class="brand" href="../../index.html" aria-label="EVAGELAK EDU LAB – Αρχική"><span class="brand-mark official-mark" aria-hidden="true"><img src="../../assets/images/branding/evagelak-logo.png" alt=""></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><div class="nav-right"><a class="back" href="../../index.html">← Αρχική</a></div></div></div>
 <main class="wrap"><div class="eyebrow">ΠΑΙΧΝΙΔΙΑ ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΥ</div><h1>Κώδικας στις ράγες</h1>
 <nav class="level-nav" aria-label="Επιλογή πίστας"><span class="level-nav-label">ΠΙΣΤΕΣ</span><div class="level-links"><a class="level-link" href="index.html">Πίστα 1</a><a class="level-link" href="level-2.html">Πίστα 2</a><a class="level-link" href="level-3.html" aria-current="page">Πίστα 3</a></div></nav>
 <div class="mission"><div class="number">03</div><div><h2>Ο κόκκινος σηματοδότης</h2><p>Οδήγησε το τρένο στον σταθμό. Σταμάτησε στον κόκκινο σηματοδότη, περίμενε να ανάψει πράσινο και μετά συνέχισε.</p></div></div>
@@ -83,7 +93,27 @@ function cell(x,y,hit){let pts=[[x-.49,y-.48,0],[x+.49,y-.48,0],[x+.49,y+.48,0],
 function tree(x,y,scale){shadow(x,y,27*scale,12*scale); const m=mesh([x,y,0]); m.cyl(0,0,0,.065*scale,.45*scale,'z','#806449',10); for(let i=0;i<3;i++)m.cyl(0,0,(.19+i*.25)*scale,(.30-i*.057)*scale,.51*scale,'z',['#517d4c','#5c9055','#76a565'][i],14,.015); m.draw()}
 function rock(x,y,s){shadow(x,y,17*s,8*s); const m=mesh([x,y,0]); m.cyl(0,0,0,.15*s,.13*s,'z','#b4b8a7',7,.10*s); m.draw()}
 function station(x,y){shadow(x+.12,y+.17,102,40); let m=mesh([x,y,0]); m.box(-.85,-.54,0,1.7,1.08,.12,'#b3b0a1'); m.box(-.73,-.43,.12,1.46,.86,.61,'#ead4aa'); m.box(-.79,-.49,.73,1.58,.98,.06,'#bd4133'); m.roof(-.84,-.54,.79,1.68,1.08,.30,'#bd4133'); m.draw(); function front(x0,z0,w,h,c){worldPoly([[x+x0,y+.444,z0],[x+x0+w,y+.444,z0],[x+x0+w,y+.444,z0+h],[x+x0,y+.444,z0+h]],c)} front(-.145,.12,.29,.46,'#855c39'); front(-.108,.145,.216,.38,'#446774'); front(-.012,.145,.018,.38,'#bd9867'); let [a,b]=P(x,y+.5,.67); round(a-54,b-13,108,25,6,'#225779'); ctx.fillStyle='#fff'; ctx.font='750 14px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('ΣΤΑΘΜΟΣ',a,b)}
-function signal(x,y,isGreen){shadow(x,y,24,10); const m=mesh([x,y,0]); m.cyl(0,0,0,.03,1.02,'z','#58656e',10); m.box(-.14,-.09,.84,.28,.18,.42,'#202b31'); m.box(-.155,-.105,.84,.31,.21,.045,'#151c20'); m.draw(); const heads=[[0,.865,'#d94034'],[0,.98,'#d0a62d'],[0,1.095,'#2eb35c']]; for(const [dx,dz,color] of heads){ const [a,b]=P(x+dx,y,dz); ellipse(a,b,16,16,'#10171b'); ellipse(a,b,11,11,(color==='#d94034'&&!isGreen)||(color==='#2eb35c'&&isGreen)?color:shade(color,.35)); const active=(color==='#d94034'&&!isGreen)||(color==='#2eb35c'&&isGreen); if(active){ const g=ctx.createRadialGradient(a,b,1,a,b,24); g.addColorStop(0, color+'cc'); g.addColorStop(.45, color+'55'); g.addColorStop(1, color+'00'); ellipse(a,b,24,24,g); ellipse(a,b,8,8,'#fff7') } }}
+function signal(x,y,isGreen){
+  // Screen-aligned signal face: separate lenses, no text inside the scene.
+  const [a,b]=P(x,y); shadow(x,y,24,10);
+  round(a-17,b-4,34,8,3,'#7e8780');
+  const pole=ctx.createLinearGradient(a-5,0,a+5,0);pole.addColorStop(0,'#444e53');pole.addColorStop(.4,'#a3aaab');pole.addColorStop(1,'#515c61');
+  round(a-5,b-101,10,101,3,pole);
+  const top=b-164,w=44,h=109;
+  round(a-w/2+5,top+4,w,h,8,'#111a20');
+  const housing=ctx.createLinearGradient(a-w/2,0,a+w/2,0);housing.addColorStop(0,'#41494d');housing.addColorStop(.25,'#253039');housing.addColorStop(1,'#141c22');
+  round(a-w/2,top,w,h,8,housing,'#111a1f');
+  const lights=[{y:top+20,on:!isGreen,bright:'#ff3e37',dark:'#572827'},{y:top+54.5,on:false,bright:'#ffc13a',dark:'#54462a'},{y:top+89,on:isGreen,bright:'#35e879',dark:'#174c32'}];
+  for(const l of lights){
+    // Each lens has its own bezel; radii 13, spacing 34.5.
+    ellipse(a,l.y,15,15,'#10181c');
+    const lens=ctx.createRadialGradient(a-3,l.y-4,1,a,l.y,12.5);
+    lens.addColorStop(0,l.on?'#fff5dc':l.dark);lens.addColorStop(.35,l.on?l.bright:l.dark);lens.addColorStop(1,l.on?l.bright:'#141c21');
+    ellipse(a,l.y,12.5,12.5,lens);
+    if(l.on){const halo=ctx.createRadialGradient(a,l.y,11,a,l.y,18);halo.addColorStop(0,l.bright+'65');halo.addColorStop(1,l.bright+'00');ellipse(a,l.y,18,18,halo);ellipse(a-3,l.y-4,3.8,3.8,'#ffffffaa');}
+    else ellipse(a-4,l.y-5,3.2,2.1,'#ffffff14');
+  }
+}
 function train(x,y,ang){shadow(x,y,55,17); const m=mesh([x,y,.08],ang); m.box(-.46,-.25,.12,.92,.50,.10,'#23323a'); for(let a of [-.31,0,.30])for(let b of [-.28,.215]){m.cyl(a,b,.12,.13,.065,'y','#293139',20);m.cyl(a,b+.067,.12,.09,.014,'y','#b84435',16);m.cyl(a,b+.083,.12,.033,.014,'y','#d4b264',12)} m.box(-.44,-.22,.22,.38,.44,.47,'#bd3c31'); m.box(-.46,-.27,.68,.43,.54,.07,'#283b43'); m.box(-.36,.222,.42,.20,.018,.18,'#243b47'); m.box(-.341,.242,.442,.165,.009,.138,'#73a0ad'); m.box(-.44,-.225,.25,.38,.013,.07,'#d7a93a'); m.box(-.42,.226,.25,.36,.013,.07,'#d7a93a'); m.cyl(-.07,0,.42,.20,.46,'x','#c74635',24); m.cyl(.16,0,.42,.205,.034,'x','#d1ab54',24); m.cyl(.38,0,.42,.196,.055,'x','#26383e',24); m.cyl(.44,0,.42,.10,.045,'x','#d1b158',20); m.cyl(.485,0,.42,.073,.018,'x','#fff0ad',20); m.cyl(.24,0,.58,.065,.22,'z','#283b43',16,.075); m.cyl(.24,0,.79,.095,.035,'z','#29383e',16); m.cyl(.015,0,.60,.075,.09,'z','#d1a248',16,.052); m.box(.43,-.25,.15,.10,.50,.085,'#bf3d32'); m.box(.45,-.26,.07,.07,.52,.085,'#a53930'); m.draw()}
 let position=0, seq=[], busy=false, won=false, signalGreen=false;
 let pose=route(0);
