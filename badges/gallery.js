@@ -120,7 +120,7 @@
       earnedDesc: 'Η συλλεκτική κάρτα Γερανός LEVEL 3 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Πέτυχε 10/10 σωστές απαντήσεις στο quiz του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
       quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
-      fallbackHref: '../assets/images/cards/crane-level3.webp'
+      fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
     }
   ];
 
