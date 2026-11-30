@@ -371,12 +371,15 @@
   @media(prefers-reduced-motion:reduce){.album-card-track{animation:none!important;transform:none!important}.homepage-collectible-card{transition:none}}
 </style>
   <style id="coding-home-intro-style">
-    /* Match the established collectible-album entry panel. */
-    #programming-games .coding-preview{width:100%;min-width:0;overflow:hidden;border:1px solid rgba(115,214,230,.35);border-radius:20px;background:radial-gradient(ellipse at 50% -25%,rgba(29,117,145,.42),transparent 66%),linear-gradient(145deg,#071927 0%,#0d2a3d 54%,#061722 100%);box-shadow:0 18px 40px rgba(2,10,20,.34),inset 0 1px 0 rgba(201,244,255,.08);padding:16px;}
-    #programming-games .coding-preview-art{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:8px;aspect-ratio:1.8;min-width:0;}
-    #programming-games .coding-preview-art img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 9px rgba(0,0,0,.24));border-radius:7px;}
-    #programming-games .coding-preview-caption{display:block;margin:10px 0 0;text-align:center;color:#a8dfe7;font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1.5;}
-    @media(max-width:780px){#programming-games .coding-preview{padding:12px;}}
+    #programming-games .coding-preview{width:100%;min-width:0;overflow:hidden;padding:0;container-type:inline-size}
+    #programming-games .game-cover-track{display:flex;width:max-content;align-items:center;animation:homepage-game-pass 32s linear infinite;will-change:transform}
+    #programming-games .game-cover-group{display:flex;flex:0 0 auto;align-items:center;gap:12px;padding:0 6px}
+    #programming-games .game-cover{display:block;width:clamp(170px,62cqw,420px);flex:none;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,230,238,.48);border-radius:11px;background:#102b3c;box-shadow:0 8px 18px #00101e55;transform:none}
+    #programming-games .game-cover img{display:block;width:100%;height:100%;object-fit:cover}
+    #programming-games .game-cover-marquee{padding:18px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+    #programming-games .game-cover-marquee:hover .game-cover-track{animation-play-state:paused}
+    @keyframes homepage-game-pass{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){#programming-games .game-cover-track{animation:none;transform:none}#programming-games .game-cover-marquee{overflow-x:auto;mask-image:none}#programming-games .game-cover-group[aria-hidden=true]{display:none}}
   </style>
 </head>
 <body>
@@ -481,12 +484,10 @@
           <a class="btn btn-academy-home" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
           <p class="card-home-note">Παίξε στον υπολογιστή ή στο tablet · Δεν απαιτείται εξοπλισμός LEGO.</p>
         </div>
-        <div class="coding-preview" role="img" aria-label="Ενδεικτικές σκηνές από τα παιχνίδια προγραμματισμού">
-          <div class="coding-preview-art" aria-hidden="true">
-            <img src="games/train-crossing/cover.webp" width="880" height="510" alt="" loading="eager" decoding="async">
-            <img src="games/robotic-warehouse/cover.webp" width="658" height="581" alt="" loading="eager" decoding="async">
+        <div class="album-home-showcase coding-preview">
+          <div class="game-cover-marquee" role="region" aria-label="Εξώφυλλα παιχνιδιών προγραμματισμού">
+            <div class="game-cover-track" id="homepage-game-track"><div class="game-cover-group"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="Κώδικας στις ράγες" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cover.webp" alt="Ρομποτική Αποθήκη" width="960" height="540" decoding="async"></span></div><div class="game-cover-group" aria-hidden="true"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cover.webp" alt="" width="960" height="540" decoding="async"></span></div></div>
           </div>
-          <span class="coding-preview-caption" aria-hidden="true">ΑΠΟΣΤΟΛΕΣ · ΕΝΤΟΛΕΣ · ΠΡΟΚΛΗΣΕΙΣ</span>
         </div>
       </div>
     </section>
@@ -593,6 +594,33 @@
       track.setAttribute('aria-busy', 'false');
     })
     .catch(showAlbumLink);
+})();
+</script>
+<script id="homepage-game-cover-loader">
+(() => {
+  const track = document.querySelector('#homepage-game-track');
+  if (!track) return;
+  const library = new URL('games/index.html', document.baseURI);
+  fetch(library, {credentials:'same-origin'}).then(r => {if(!r.ok) throw Error('Library unavailable'); return r.text();}).then(markup => {
+    const doc = new DOMParser().parseFromString(markup,'text/html');
+    const seen = new Set();
+    const covers = [...doc.querySelectorAll('.coding-feature')].map(card => {
+      const img = card.querySelector('.coding-art img[src]'), title = card.querySelector('h3')?.textContent.trim();
+      if(!img || !title) return null;
+      const src = new URL(img.getAttribute('src'),library);
+      if(src.origin !== location.origin || !src.pathname.startsWith(new URL('games/',document.baseURI).pathname) || seen.has(src.href)) return null;
+      seen.add(src.href); return {src:src.href,title};
+    }).filter(Boolean);
+    if(!covers.length) return;
+    function makeGroup(duplicate) {
+      const group=document.createElement('div'); group.className='game-cover-group';
+      if(duplicate) group.setAttribute('aria-hidden','true');
+      const items=covers.length===1 ? [covers[0],covers[0]] : covers;
+      items.forEach((cover,i)=>{const box=document.createElement('span');box.className='game-cover';const img=document.createElement('img');img.src=cover.src;img.alt=duplicate || (covers.length===1&&i>0)?'':cover.title;img.width=960;img.height=540;img.decoding='async';box.append(img);group.append(box);});
+      return group;
+    }
+    track.replaceChildren(makeGroup(false),makeGroup(true));
+  }).catch(()=>{/* Keep the built-in covers if the library cannot be loaded. */});
 })();
 </script>
 </body>

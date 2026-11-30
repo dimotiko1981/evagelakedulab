@@ -34,6 +34,17 @@ body{background:#f6fafb} .coding-library{min-height:calc(100vh - 150px)} .coding
 .coding-library-header{background:#fff;border-bottom:1px solid #dce9ec}
 .coding-library-header .ws-topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
 .coding-library-header .brand{min-width:0}.coding-library-footer{border-top:1px solid #dce9ec;text-align:center;padding:22px 12px;color:#617786;font-size:12px;background:#fff}
+
+.coding-library .coding-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:stretch}
+.coding-library .coding-feature{display:grid;grid-template-columns: minmax(0,42%) minmax(0,1fr);align-items:center;border-radius:14px;box-shadow:0 4px 14px rgba(20,50,74,.04);padding:10px;gap:14px}
+.coding-library .coding-art{aspect-ratio:16/9;border-radius:9px;min-width:0;overflow:hidden}
+.coding-library .coding-art--warehouse{padding:0}
+.coding-library .coding-art--warehouse img{object-fit:contain}
+.coding-library .coding-copy{padding:4px 5px 4px 0;min-width:0;align-self:stretch}
+.coding-library .coding-copy h3{font-size:clamp(1rem,1.3vw,1.18rem);margin:0 0 7px}
+.coding-library .coding-copy p{font-size:13px;line-height:1.55;margin:0 0 12px}
+.coding-library .coding-copy .btn{font-size:12px;padding:9px 13px;min-height:38px;border-radius:9px}
+@media(max-width:480px){.coding-library .coding-feature{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.coding-library .coding-art{width:100%;max-width:260px;justify-self:start}.coding-library .coding-copy{padding:0}}
 </style></head>
 <body><header class="coding-library-header"><div class="wrap ws-topbar">
 <a class="brand" href="../index.html" aria-label="EVAGELAK EDU LAB – Αρχική"><span class="brand-mark official-mark" aria-hidden="true"><img src="../assets/images/branding/evagelak-logo.png" alt=""></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a>
@@ -43,10 +54,10 @@ body{background:#f6fafb} .coding-library{min-height:calc(100vh - 150px)} .coding
 <div class="coding-heading section-heading"><span class="section-label">EVAGELAK EDU LAB</span><h2 id="coding-title">Παιχνίδια προγραμματισμού</h2><p>Διάλεξε ένα παιχνίδι, ολοκλήρωσε τις αποστολές του και εξασκήσου στον προγραμματισμό βήμα βήμα.</p></div>
 <div class="coding-grid">
 <article class="coding-feature">
-<div class="coding-art"><img alt="Το τρένο πλησιάζει στη διάβαση και ένα αυτοκίνητο περιμένει πίσω από την κατεβασμένη μπάρα." decoding="async" height="510" loading="lazy" src="train-crossing/cover.webp" width="880"/></div>
+<div class="coding-art"><img alt="Τρένο σε σιδηροδρομικό τοπίο με σταθμό και διακλάδωση." decoding="async" height="540" loading="lazy" src="train-crossing/cover.webp" width="960"/></div>
 <div class="coding-copy">
 <h3>Κώδικας στις ράγες</h3>
-<p>Πέντε αποστολές στον σιδηρόδρομο. Ρύθμισε διακλαδώσεις και σηματοδότες, υπολόγισε τα βήματα και οδήγησε τα τρένα στους σωστούς σταθμούς.</p>
+<p>Επτά αποστολές στον σιδηρόδρομο. Ρύθμισε διακλαδώσεις και σηματοδότες, υπολόγισε τα βήματα και οδήγησε τα τρένα στους σωστούς σταθμούς.</p>
 <a aria-label="Παίξε: Κώδικας στις ράγες" class="btn" href="train-crossing/index.html">Παίξε το παιχνίδι <span aria-hidden="true">→</span></a>
 </div>
 </article>
