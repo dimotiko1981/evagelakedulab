@@ -486,7 +486,7 @@
         </div>
         <div class="album-home-showcase coding-preview">
           <div class="game-cover-marquee" role="region" aria-label="Εξώφυλλα παιχνιδιών προγραμματισμού">
-            <div class="game-cover-track" id="homepage-game-track"><div class="game-cover-group"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="Κώδικας στις ράγες" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cover.webp" alt="Ρομποτική Αποθήκη" width="960" height="540" decoding="async"></span></div><div class="game-cover-group" aria-hidden="true"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cover.webp" alt="" width="960" height="540" decoding="async"></span></div></div>
+            <div class="game-cover-track" id="homepage-game-track"><div class="game-cover-group"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="Κώδικας στις ράγες" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/warehouse-cover-v2.webp" alt="Ρομποτική Αποθήκη" width="960" height="540" decoding="async"></span></div><div class="game-cover-group" aria-hidden="true"><span class="game-cover"><img src="games/train-crossing/cover.webp" alt="" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/warehouse-cover-v2.webp" alt="" width="960" height="540" decoding="async"></span></div></div>
           </div>
         </div>
       </div>
@@ -601,7 +601,7 @@
   const track = document.querySelector('#homepage-game-track');
   if (!track) return;
   const library = new URL('games/index.html', document.baseURI);
-  fetch(library, {credentials:'same-origin'}).then(r => {if(!r.ok) throw Error('Library unavailable'); return r.text();}).then(markup => {
+  fetch(library, {credentials:'same-origin',cache:'no-store'}).then(r => {if(!r.ok) throw Error('Library unavailable'); return r.text();}).then(markup => {
     const doc = new DOMParser().parseFromString(markup,'text/html');
     const seen = new Set();
     const covers = [...doc.querySelectorAll('.coding-feature')].map(card => {
