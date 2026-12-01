@@ -50,7 +50,7 @@
 @media(min-width:900px) and (max-height:1000px){#map3d{max-height:none;width:100%;max-width:100%;height:auto;aspect-ratio:25/18}.map-pad{background:#e8eef0}}
 
 /* Approved photographic warehouse scene, level 1 only. */
-#master-map{display:block;width:100%;height:auto;aspect-ratio:988/705;max-height:none;overflow:hidden;background:#243745;border-radius:10px}
+#master-map{display:block;width:100%;height:auto;aspect-ratio:988/741;max-height:none;overflow:hidden;background:#243745;border-radius:10px}
 #master-map[hidden]{display:none!important}
 .master-level .layout{padding:10px;border-radius:19px;background:linear-gradient(145deg,#193c53,#102c40 75%);box-shadow:0 12px 30px #152f421c;gap:10px}
 .master-level .panel{border-color:#d6e5e9;border-radius:13px;box-shadow:none;background:#fff}
@@ -246,13 +246,13 @@ const warehouse3D=(()=>{
 /* Level-one scene: real artwork from the approved visual, on the logical grid. */
 const masterScene=(()=>{
  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
- svg.id='master-map';svg.setAttribute('class','map');svg.setAttribute('viewBox','0 0 988 705');svg.setAttribute('role','img');svg.setAttribute('aria-label','Αποθήκη με 7 στήλες και 6 σειρές, ρομπότ, ράφια και κιβώτιο.');svg.setAttribute('hidden','');$('map').before(svg);
+ svg.id='master-map';svg.setAttribute('class','map');svg.setAttribute('viewBox','0 0 988 741');svg.setAttribute('role','img');svg.setAttribute('aria-label','Αποθήκη με 7 στήλες και 6 σειρές, ρομπότ, ράφια και κιβώτιο.');svg.setAttribute('hidden','');$('map').before(svg);
  const assets='master/';
- const point=(x,y)=>{const v=y/6,u=x/7,t=v/(1.40-.40*v),w=466+(626-466)*t;return [546+(u-.5)*w,216+356*t]};
+ const point=(x,y)=>{const v=y/6,u=x/7,t=v/(1.40-.40*v),w=420+(590-420)*t;return [540+(u-.5)*w,235+370*t]};
  const coords=pts=>pts.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ');
  const tile=(x,y,inset=0)=>coords([point(x+inset,y+inset),point(x+1-inset,y+inset),point(x+1-inset,y+1-inset),point(x+inset,y+1-inset)]);
  const line=(a,b)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
- svg.innerHTML=`<defs><filter id="ms-shadow" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="3.4"/></filter><pattern id="ms-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#233b49" stroke-opacity=".23" stroke-width="3"/></pattern></defs><image href="${assets}warehouse-scene.webp" width="988" height="705"/><g id="ms-floor"></g><g id="ms-objects"></g>`;
+ svg.innerHTML=`<defs><filter id="ms-shadow" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="3.4"/></filter><pattern id="ms-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#233b49" stroke-opacity=".23" stroke-width="3"/></pattern></defs><image href="${assets}warehouse-scene.webp?v=clean-2" width="988" height="741"/><g id="ms-floor"></g><g id="ms-objects"></g>`;
  const floor=svg.querySelector('#ms-floor'),objects=svg.querySelector('#ms-objects');let sig='';
  const label=(x,y,txt)=>{const p=point(x+.5,y+.86);return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-size="14" font-weight="850" letter-spacing=".2" fill="#fff" paint-order="stroke" stroke="#193a37" stroke-width="2.4">${txt}</text>`};
  function redrawFloor(){const keySig=[...visited].join(';');if(keySig===sig)return;sig=keySig;
@@ -264,10 +264,10 @@ const masterScene=(()=>{
  const [sx,sy]=L().start;h+=`<polygon points="${tile(sx,sy,.06)}" fill="#168e68" fill-opacity=".40" stroke="#a9f6bb" stroke-width="2.7"/>`+label(sx,sy,'ΑΡΧΗ');floor.innerHTML=h;
  }
  function item(x,y,type,offset=0){const c=point(x+.5,y+.63),a=point(x,y+.5),b=point(x+1,y+.5),w=b[0]-a[0];let width,height;
- if(type==='shelf'){width=w*.72;height=width*1.50;}else if(type==='crate'){width=w*.78;height=width*.84;}else{width=w*.92;height=width*.71;}
+ if(type==='shelf'){width=w*.66;height=width*345/166;}else if(type==='crate'){width=w*.78;height=width*113/127;}else{width=w*.92;height=width*101/136;}
  const X=c[0]+offset*w,Y=c[1];
  let out=`<ellipse cx="${X}" cy="${Y-1}" rx="${width*.47}" ry="${Math.max(3,width*.12)}" fill="#12232b" opacity=".38" filter="url(#ms-shadow)"/><image href="${assets}${type}.webp" x="${X-width/2}" y="${Y-height}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
- if(type==='robot'&&carrying){let cw=width*.52,ch=cw*.84;out+=`<image href="${assets}crate.webp" x="${X-cw/2}" y="${Y-height*.72-ch}" width="${cw}" height="${ch}" preserveAspectRatio="none"/>`}
+ if(type==='robot'&&carrying){let cw=width*.52,ch=cw*113/127;out+=`<image href="${assets}crate.webp" x="${X-cw/2}" y="${Y-height*.72-ch}" width="${cw}" height="${ch}" preserveAspectRatio="none"/>`}
  return out;
  }
  function render(p=robot){redrawFloor();let a=L().walls.map(([x,y])=>({x,y,type:'shelf'}));for(let [x,y] of boxes)a.push({x,y,type:'crate',offset:match([x,y],robot)&&!carrying?.22:0});a.push({x:p[0],y:p[1],type:'robot',offset:boxes.some(b=>match(b,robot))?-.19:0});a.sort((a,b)=>a.y-b.y||((a.type==='robot')-(b.type==='robot'))||a.x-b.x);objects.innerHTML=a.map(o=>item(o.x,o.y,o.type,o.offset||0)).join('');}
