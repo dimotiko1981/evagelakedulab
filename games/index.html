@@ -1,73 +1,22 @@
 <!doctype html>
 <html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6fafc"><meta name="description" content="Παιχνίδια προγραμματισμού του EVAGELAK EDU LAB για παιδιά Δημοτικού.">
-<title>Παιχνίδια προγραμματισμού | EVAGELAK EDU LAB</title>
+<meta name="theme-color" content="#f6fafc"><meta name="description" content="Εργαστήριο πραγματικών εντολών LEGO SPIKE Prime και WeDo 2.0.">
+<title>Εργαστήριο προγραμματισμού | EVAGELAK EDU LAB</title>
 <link rel="icon" type="image/png" href="../assets/images/branding/evagelak-logo.png">
 <link rel="stylesheet" href="../assets/css/styles.css?v=63">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/edulab-ui.css">
 <link rel="stylesheet" href="../assets/css/back-navigation.css?v=1">
-<style>
-
-    .coding-section { padding-block:clamp(32px,5vw,72px); background:#f3f8fa; }
-    .coding-section .coding-heading { margin-bottom:24px; }
-    .coding-heading h2 { color:var(--ink); margin:10px 0 0; font-size:clamp(1.85rem,3.4vw,2.8rem); line-height:1.17; }
-    .coding-heading .section-label { color:#076d83; }
-    .coding-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:stretch; }
-    .coding-feature { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #d4e3e9; border-radius:20px; background:#fff; box-shadow:0 10px 30px rgba(20,50,74,.06); }
-    .coding-art { margin:0; aspect-ratio:16/9; overflow:hidden; display:grid; place-items:center; background:#cbd7dc; }
-    .coding-art img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; }
-    .coding-art--warehouse { background:linear-gradient(145deg,#dce8e7,#b8cbd0); padding:12px; }
-    .coding-art--warehouse img { object-fit:contain; }
-    .coding-copy { display:flex; flex-direction:column; align-items:flex-start; flex:1; padding:clamp(19px,2.5vw,29px); }
-    .coding-copy h3 { color:var(--ink); margin:0 0 10px; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.25; }
-    .coding-copy p { margin:0 0 20px; color:#40596a; line-height:1.65; font-size:15px; }
-    .coding-copy .btn { margin-top:auto; background:#14324a; color:#fff; border:1px solid #14324a; }
-    .coding-copy .btn:hover { background:#214963; }
-    @media(max-width:680px) { .coding-grid { grid-template-columns:minmax(0,1fr); gap:16px; } .coding-feature { border-radius:18px; } }
-  
-body{background:#f6fafb} .coding-library{min-height:calc(100vh - 150px)} .coding-library .coding-section{background:transparent;padding-block:clamp(28px,5vw,55px)}
-.coding-library .coding-heading p{color:#40596a;line-height:1.7;max-width:70ch;margin:12px 0 0;font-size:15px}
-.coding-library .coding-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.coding-library .coding-copy .btn{background:#14324a!important;color:#fff!important;border:1px solid #14324a!important}
-.coding-library .coding-copy .btn:hover{background:#214963!important}
-.coding-library-header{background:#fff;border-bottom:1px solid #dce9ec}
-.coding-library-header .ws-topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
-.coding-library-header .brand{min-width:0}.coding-library-footer{border-top:1px solid #dce9ec;text-align:center;padding:22px 12px;color:#617786;font-size:12px;background:#fff}
-
-.coding-library .coding-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:stretch}
-.coding-library .coding-feature{display:grid;grid-template-columns: minmax(0,42%) minmax(0,1fr);align-items:center;border-radius:14px;box-shadow:0 4px 14px rgba(20,50,74,.04);padding:10px;gap:14px}
-.coding-library .coding-art{aspect-ratio:16/9;border-radius:9px;min-width:0;overflow:hidden}
-.coding-library .coding-art--warehouse{padding:0}
-.coding-library .coding-art--warehouse img{object-fit:contain}
-.coding-library .coding-copy{padding:4px 5px 4px 0;min-width:0;align-self:stretch}
-.coding-library .coding-copy h3{font-size:clamp(1rem,1.3vw,1.18rem);margin:0 0 7px}
-.coding-library .coding-copy p{font-size:13px;line-height:1.55;margin:0 0 12px}
-.coding-library .coding-copy .btn{font-size:12px;padding:9px 13px;min-height:38px;border-radius:9px}
-@media(max-width:480px){.coding-library .coding-feature{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.coding-library .coding-art{width:100%;max-width:260px;justify-self:start}.coding-library .coding-copy{padding:0}}
-</style></head>
-<body><header class="coding-library-header"><div class="wrap ws-topbar">
+<style>body{background:#f6fafb}.coding-library{min-height:calc(100vh - 150px)}.coding-library .coding-section{padding-block:clamp(28px,5vw,55px)}.coding-heading p{color:#40596a;line-height:1.7;max-width:70ch;margin:12px 0 0}.coding-library-header{background:#fff;border-bottom:1px solid #dce9ec}.coding-library-header .ws-topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}.coding-library-footer{border-top:1px solid #dce9ec;text-align:center;padding:22px 12px;color:#617786;font-size:12px;background:#fff}.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.lab-card{min-width:0;background:#fff;border:1px solid #d4e3e9;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #14324a0a;scroll-margin-top:24px}.lab-banner{padding:22px 24px;background:#17384b;color:#fff;display:flex;align-items:center;gap:16px;justify-content:space-between}.lab-banner h3{margin:5px 0 0;color:#fff;font-size:clamp(1.15rem,2.4vw,1.55rem)}.lab-banner small{color:#b8dce4;font-size:11px;letter-spacing:.08em;font-weight:800}.lab-banner img{width:42%;height:92px;object-fit:contain;background:white;padding:8px;border-radius:9px}.lab-copy{padding:22px;display:grid;gap:12px}.lab-copy p{margin:0;color:#40596a;line-height:1.65}.lab-copy .btn,.lesson .btn{background:#14324a!important;color:#fff!important;border:1px solid #14324a!important;justify-self:start;white-space:normal}.lab-copy .btn:hover,.lesson .btn:hover{background:#214963!important}.lab-links{display:flex;flex-wrap:wrap;gap:9px 16px}.lab-links a{color:#126b80;font-weight:800;font-size:14px}.lesson{margin-top:24px;padding:clamp(16px,3vw,26px);background:#fff;border:1px solid #d4e3e9;border-radius:18px;scroll-margin-top:24px}.lesson h3{margin:6px 0 12px;color:#17384b}.lesson p{color:#40596a;line-height:1.6}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{min-width:0;display:grid;gap:6px;align-content:center;justify-items:center;min-height:100px;padding:12px;border:1px solid #cedfe6;background:#f8fbfc;border-radius:12px;color:#17384b;font:inherit;cursor:pointer}.option img{width:100%;max-width:300px;height:53px;object-fit:contain}.option[aria-pressed=true]{border:2px solid #126b80;background:#e6f4f6}.option:focus-visible,.btn:focus-visible{outline:3px solid #3daec1;outline-offset:2px}.lesson-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.lesson-actions button:disabled{opacity:.5;cursor:not-allowed}.feedback{min-height:2em;font-weight:700}.feedback[data-correct=true]{color:#17643e}.feedback[data-correct=false]{color:#9c4a18}.progress{font-size:13px;font-weight:800;color:#126b80}@media(max-width:680px){.lab-grid{grid-template-columns:1fr}.lab-banner{padding:16px}.lab-banner img{height:72px}.lab-copy{padding:16px}}@media(max-width:400px){.options{grid-template-columns:1fr}}</style></head>
+<style>[hidden]{display:none!important}</style><body><header class="coding-library-header"><div class="wrap ws-topbar">
 <a class="brand" href="../index.html" aria-label="EVAGELAK EDU LAB – Αρχική"><span class="brand-mark official-mark" aria-hidden="true"><img src="../assets/images/branding/evagelak-logo.png" alt=""></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a>
 <a class="ws-back" href="../index.html#programming-games">← Αρχική</a>
 </div></header>
 <main class="coding-library"><section class="coding-section" aria-labelledby="coding-title"><div class="wrap">
-<div class="coding-heading section-heading"><span class="section-label">EVAGELAK EDU LAB</span><h2 id="coding-title">Παιχνίδια προγραμματισμού</h2><p>Διάλεξε ένα παιχνίδι, ολοκλήρωσε τις αποστολές του και εξασκήσου στον προγραμματισμό βήμα βήμα.</p></div>
-<div class="coding-grid">
-<article class="coding-feature">
-<div class="coding-art"><img alt="Τρένο σε σιδηροδρομικό τοπίο με σταθμό και διακλάδωση." decoding="async" height="540" loading="lazy" src="train-crossing/cover.webp" width="960"/></div>
-<div class="coding-copy">
-<h3>Κώδικας στις ράγες</h3>
-<p>Επτά αποστολές στον σιδηρόδρομο. Ρύθμισε διακλαδώσεις και σηματοδότες, υπολόγισε τα βήματα και οδήγησε τα τρένα στους σωστούς σταθμούς.</p>
-<a aria-label="Παίξε: Κώδικας στις ράγες" class="btn" href="train-crossing/index.html">Παίξε το παιχνίδι <span aria-hidden="true">→</span></a>
+<div class="coding-heading section-heading"><span class="section-label">EVAGELAK EDU LAB · CODING LAB</span><h2 id="coding-title">Εργαστήριο προγραμματισμού</h2><p>Μάθε τις πραγματικές εντολές που χρησιμοποιούμε στις κατασκευές. Διάλεξε το σύστημα LEGO και μελέτησε τα blocks.</p></div>
+<div class="lab-grid">
+<article class="lab-card" id="spike"><div class="lab-banner"><div><small>WORD BLOCKS</small><h3>LEGO SPIKE Prime</h3></div><img src="coding-lab/images/run.webp" alt="Run Motor for Duration"></div><div class="lab-copy"><p>Αναζήτησε εντολές κινητήρων, αισθητήρων, συμβάντων και ελέγχου μέσα από τη βιβλιοθήκη των 40 πρωτότυπων στιγμιοτύπων.</p><a class="btn" href="../spikecomponents/spikeblocks/index.html">Βιβλιοθήκη εντολών →</a><div class="lab-links"><a href="#practice">Εξάσκηση: Κινητήρες</a><a href="../spikecomponents/spikecomponents.html">Κατάλογος εξαρτημάτων</a></div></div></article>
+<article class="lab-card" id="wedo"><div class="lab-banner"><div><small>PROGRAMMING BLOCKS</small><h3>LEGO WeDo 2.0</h3></div><img src="../wedocomponents/blocks/motor-power.webp" alt="Εντολή ισχύος κινητήρα"></div><div class="lab-copy"><p>Μελέτησε τις πραγματικές εντολές WeDo 2.0 και τις τεχνικές επεξηγήσεις από το επίσημο Toolbox.</p><a class="btn" href="../wedocomponents/wedoblocks.html">Βιβλιοθήκη εντολών →</a><div class="lab-links"><a href="../wedocomponents/wedocomponents.html">Κατάλογος εξαρτημάτων</a></div></div></article>
 </div>
-</article>
-<article class="coding-feature">
-<div class="coding-art coding-art--warehouse"><img alt="Ρομποτικό ανυψωτικό LEGO μεταφέρει κιβώτιο σε αποθήκη" width="960" height="540" decoding="async" loading="lazy" src="robotic-warehouse/warehouse-cover-v2.webp"/></div>
-<div class="coding-copy">
-<h3>Ρομποτική Αποθήκη</h3>
-<p>Προγραμμάτισε το ρομπότ να παραλαμβάνει και να παραδίδει κιβώτια. Έξι αποστολές με διαδρομές, εμπόδια, επαναλήψεις και συνθήκες.</p>
-<a aria-label="Παίξε: Ρομποτική Αποθήκη" class="btn" href="robotic-warehouse/index.html">Παίξε το παιχνίδι <span aria-hidden="true">→</span></a>
-</div>
-</article>
-</div>
-</div></section></main><footer class="coding-library-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer></body></html>
+<section class="lesson" id="practice" aria-labelledby="practice-title"><span class="section-label">SPIKE PRIME · LEVEL 1</span><h3 id="practice-title">Εξάσκηση: Επίλεξε τη σωστή εντολή κινητήρα</h3><p>Διάβασε την αποστολή και διάλεξε το πραγματικό Word Block. Δεν απαιτείται σύνδεση με Hub.</p><div id="exercise"><p class="progress" id="progress"></p><p id="question" style="font-weight:800"></p><div class="options" id="options" role="group" aria-label="Επιλογές εντολών"></div><div class="lesson-actions"><button class="btn" id="check" type="button" disabled>Έλεγχος</button><button class="btn" id="next" type="button" hidden>Επόμενη →</button><button class="btn" id="reset" type="button" hidden>Ξανά</button></div><p class="feedback" id="feedback" aria-live="polite"></p></div><div class="lab-links"><a href="../spikecomponents/spikeblocks/images/01.jpg">Πηγή: Motor Blocks — πρωτότυπη εικόνα</a></div></section>
+</div></section></main><footer class="coding-library-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer><script>(()=>{const questions=[{q:"Ποια εντολή περιστρέφει τον κινητήρα για συγκεκριμένο αριθμό περιστροφών;",a:"run",why:"Η Run Motor for Duration εκτελεί κίνηση για καθορισμένες περιστροφές, δευτερόλεπτα ή μοίρες."},{q:"Ποια εντολή ξεκινά τον κινητήρα χωρίς καθορισμένη διάρκεια;",a:"start",why:"Η Start Motor ξεκινά συνεχή περιστροφή."},{q:"Ποια εντολή σταματά τον κινητήρα;",a:"stop",why:"Η Stop Motor σταματά τον κινητήρα."},{q:"Ποια εντολή μετακινεί τον κινητήρα σε συγκεκριμένη θέση;",a:"position",why:"Η Motor Go to Position κινεί τον κινητήρα σε επιλεγμένη θέση (0–359 μοίρες)."}];const options=[['start','Start Motor'],['position','Motor Go to Position'],['run','Run Motor for Duration'],['stop','Stop Motor']];const el=id=>document.getElementById(id);let i=0,score=0,selected=null,done=false;function render(){selected=null;done=false;el('progress').textContent=`Ερώτηση ${i+1} από ${questions.length}`;el('question').textContent=questions[i].q;el('options').replaceChildren();el('feedback').textContent='';el('check').hidden=false;el('check').disabled=true;el('next').hidden=true;el('reset').hidden=true;for(const [id,label] of options){const b=document.createElement('button');b.type='button';b.className='option';b.dataset.id=id;b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.src=`coding-lab/images/${id}.webp`;img.alt='';const span=document.createElement('span');span.textContent=label;b.append(img,span);b.addEventListener('click',()=>{if(done)return;selected=id;for(const x of el('options').children)x.setAttribute('aria-pressed',String(x===b));el('check').disabled=false;});el('options').append(b);}}el('check').addEventListener('click',()=>{if(done||!selected)return;done=true;const q=questions[i],correct=selected===q.a;score+=Number(correct);el('feedback').dataset.correct=String(correct);el('feedback').textContent=(correct?'Σωστά! ':'Σωστή απάντηση: '+options.find(x=>x[0]===q.a)[1]+'. ')+q.why;for(const b of el('options').children)b.disabled=true;el('check').disabled=true;el('next').hidden=false;el('next').textContent=i===questions.length-1?'Αποτέλεσμα →':'Επόμενη →';});el('next').addEventListener('click',()=>{i++;if(i<questions.length){render();return;}el('progress').textContent='Ολοκλήρωση';el('question').textContent=`Σωστές απαντήσεις: ${score}/${questions.length}`;el('options').replaceChildren();el('check').hidden=true;el('next').hidden=true;el('reset').hidden=false;el('feedback').textContent='Μπορείς να επαναλάβεις την εξάσκηση.';delete el('feedback').dataset.correct;});el('reset').addEventListener('click',()=>{i=0;score=0;render();});render();})();</script></body></html>

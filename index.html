@@ -370,16 +370,15 @@
   @media(max-width:780px){.album-home-showcase{max-width:100%}.homepage-collectible-card{flex-basis:clamp(98px,25vw,132px);width:clamp(98px,25vw,132px)}.album-card-track{animation-duration:48s}}
   @media(prefers-reduced-motion:reduce){.album-card-track{animation:none!important;transform:none!important}.homepage-collectible-card{transition:none}}
 </style>
-  <style id="coding-home-intro-style">
-    #programming-games .coding-preview{width:100%;min-width:0;overflow:hidden;padding:0;container-type:inline-size}
-    #programming-games .game-cover-track{display:flex;width:max-content;align-items:center;animation:homepage-game-pass 32s linear infinite;will-change:transform}
-    #programming-games .game-cover-group{display:flex;flex:0 0 auto;align-items:center;gap:12px;padding:0 6px}
-    #programming-games .game-cover{display:block;width:clamp(170px,62cqw,420px);flex:none;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,230,238,.48);border-radius:11px;background:#102b3c;box-shadow:0 8px 18px #00101e55;transform:none}
-    #programming-games .game-cover img{display:block;width:100%;height:100%;object-fit:cover}
-    #programming-games .game-cover-marquee{padding:18px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-    #programming-games .game-cover-marquee:hover .game-cover-track{animation-play-state:paused}
-    @keyframes homepage-game-pass{to{transform:translateX(-50%)}}
-    @media(prefers-reduced-motion:reduce){#programming-games .game-cover-track{animation:none;transform:none}#programming-games .game-cover-marquee{overflow-x:auto;mask-image:none}#programming-games .game-cover-group[aria-hidden=true]{display:none}}
+    <style id="coding-home-intro-style">
+    #programming-games .coding-preview{width:100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0;perspective:none}
+    #programming-games .lab-tile{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:clamp(12px,2vw,20px);background:#17384b;border:1px solid #416373;border-radius:14px;color:#fff;text-decoration:none;box-shadow:0 6px 16px #00101e33}
+    #programming-games .lab-tile:hover,#programming-games .lab-tile:focus-visible{background:#21495d;outline:2px solid #9de3e8;outline-offset:2px}
+    #programming-games .lab-tile small{font-size:11px;color:#b9d8e2;font-weight:800;letter-spacing:.06em}
+    #programming-games .lab-tile strong{font-size:clamp(14px,2vw,19px);line-height:1.3}
+    #programming-games .lab-tile img{width:100%;height:100px;object-fit:contain;background:#fff;border-radius:9px;padding:10px}
+    #programming-games .lab-tile span{font-size:12px;color:#d4edf1}
+    @media(max-width:380px){#programming-games .coding-preview{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -395,7 +394,7 @@
         <a class="nav-link current" href="#home">Αρχική</a>
         <a class="nav-link" href="#workshops">Κατασκευές</a>
         <a class="nav-link" href="#badges">Συλλεκτικό άλμπουμ</a>
-        <a class="nav-link" href="#programming-games">Παιχνίδια προγραμματισμού</a>
+        <a class="nav-link" href="#programming-games">Εργαστήριο προγραμματισμού</a>
         <a class="nav-link nav-explore" href="#workshops">Δες όλες τις κατασκευές <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -406,7 +405,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="live-dot"></span> ΚΑΤΑΣΚΕΥΕΣ ΡΟΜΠΟΤΙΚΗΣ · 2026–2027</span>
         <h1 id="hero-title">Μικρές ιδέες<br><span>Μεγάλες κατασκευές</span></h1>
-        <p class="hero-lead">Στο EVAGELAK EDU LAB τα παιδιά κατασκευάζουν και προγραμματίζουν ρομπότ LEGO, εξερευνούν την τεχνολογία και τη φύση, δοκιμάζουν τις γνώσεις τους με κουίζ και αναπτύσσουν τη λογική τους μέσα από παιχνίδια προγραμματισμού.</p>
+        <p class="hero-lead">Στο EVAGELAK EDU LAB τα παιδιά κατασκευάζουν και προγραμματίζουν ρομπότ LEGO, εξερευνούν την τεχνολογία και τη φύση, δοκιμάζουν τις γνώσεις τους με κουίζ και αναπτύσσουν τη λογική τους μέσα από δραστηριότητες προγραμματισμού.</p>
       </div>
       <div class="hero-art">
         <img class="hero-main-logo" src="assets/images/branding/evagelak-logo.png" alt="Το επίσημο λογότυπο του EVAGELAK EDU LAB – Μαθαίνω, Δημιουργώ, Καινοτομώ" width="1100" height="1100" fetchpriority="high">
@@ -479,16 +478,15 @@
     <section class="quiz-section section" id="programming-games" aria-labelledby="coding-title">
       <div class="wrap academy-home card-home-layout">
         <div class="academy-home-copy">
-          <span class="section-label light-label">EVAGELAK EDU LAB · ΠΑΙΧΝΙΔΙΑ ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΥ</span>
-          <h2 id="coding-title">Σκέψου, προγραμμάτισε, <em>παίξε!</em></h2>
-          <p>Ανακάλυψε τον προγραμματισμό μέσα από διαδραστικά παιχνίδια. Οργάνωσε τις εντολές σου, λύσε αποστολές, δοκίμασε τις ιδέες σου και μάθε από τα λάθη σου. Κάθε παιχνίδι είναι μια νέα πρόκληση για τη λογική και την αλγοριθμική σου σκέψη!</p>
+          <span class="section-label light-label">EVAGELAK EDU LAB · CODING LAB</span>
+          <h2 id="coding-title">Εργαστήριο <em>προγραμματισμού</em></h2>
+          <p>Γνώρισε τις πραγματικές εντολές LEGO SPIKE Prime και WeDo 2.0. Μελέτησε τα blocks, εξασκήσου στην επιλογή εντολών και σύνδεσε τον προγραμματισμό με τις κατασκευές του εργαστηρίου.</p>
           <a class="btn btn-academy-home" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
-          <p class="card-home-note">Παίξε στον υπολογιστή ή στο tablet · Δεν απαιτείται εξοπλισμός LEGO.</p>
+          <p class="card-home-note">Μελέτη και εξάσκηση στον υπολογιστή ή στο tablet.</p>
         </div>
         <div class="album-home-showcase coding-preview">
-          <div class="game-cover-marquee" role="region" aria-label="Εξώφυλλα παιχνιδιών προγραμματισμού">
-            <div class="game-cover-track" id="homepage-game-track"><div class="game-cover-group"><span class="game-cover"><img src="games/train-crossing/cinematic-cover.webp" alt="Κώδικας στις ράγες" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cinematic-cover.webp" alt="Ρομποτική Αποθήκη" width="960" height="540" decoding="async"></span></div><div class="game-cover-group" aria-hidden="true"><span class="game-cover"><img src="games/train-crossing/cinematic-cover.webp" alt="" width="960" height="540" decoding="async"></span><span class="game-cover"><img src="games/robotic-warehouse/cinematic-cover.webp" alt="" width="960" height="540" decoding="async"></span></div></div>
-          </div>
+          <a class="lab-tile" href="games/index.html#spike"><small>WORD BLOCKS</small><img src="games/coding-lab/images/run.webp" alt="Πραγματική εντολή κινητήρα SPIKE Prime"><strong>LEGO SPIKE Prime</strong><span>Μελέτη και εξάσκηση →</span></a>
+          <a class="lab-tile" href="games/index.html#wedo"><small>PROGRAMMING BLOCKS</small><img src="wedocomponents/blocks/motor-power.webp" alt="Πραγματική εντολή ισχύος κινητήρα WeDo"><strong>LEGO WeDo 2.0</strong><span>Βιβλιοθήκη εντολών →</span></a>
         </div>
       </div>
     </section>
@@ -596,33 +594,6 @@
       track.setAttribute('aria-busy', 'false');
     })
     .catch(() => { if (!track.querySelector('.homepage-collectible-card')) showAlbumLink(); });
-})();
-</script>
-<script id="homepage-game-cover-loader">
-(() => {
-  const track = document.querySelector('#homepage-game-track');
-  if (!track) return;
-  const library = new URL('games/index.html', document.baseURI);
-  fetch(library, {credentials:'same-origin',cache:'no-store'}).then(r => {if(!r.ok) throw Error('Library unavailable'); return r.text();}).then(markup => {
-    const doc = new DOMParser().parseFromString(markup,'text/html');
-    const seen = new Set();
-    const covers = [...doc.querySelectorAll('.coding-feature')].map(card => {
-      const img = card.querySelector('.coding-art img[src]'), title = card.querySelector('h3')?.textContent.trim();
-      if(!img || !title) return null;
-      const src = new URL(img.getAttribute('src'),library);
-      if(src.origin !== location.origin || !src.pathname.startsWith(new URL('games/',document.baseURI).pathname) || seen.has(src.href)) return null;
-      seen.add(src.href); return {src:src.href,title};
-    }).filter(Boolean);
-    if(!covers.length) return;
-    function makeGroup(duplicate) {
-      const group=document.createElement('div'); group.className='game-cover-group';
-      if(duplicate) group.setAttribute('aria-hidden','true');
-      const items=covers.length===1 ? [covers[0],covers[0]] : covers;
-      items.forEach((cover,i)=>{const box=document.createElement('span');box.className='game-cover';const img=document.createElement('img');img.src=cover.src;img.alt=duplicate || (covers.length===1&&i>0)?'':cover.title;img.width=960;img.height=540;img.decoding='async';box.append(img);group.append(box);});
-      return group;
-    }
-    track.replaceChildren(makeGroup(false),makeGroup(true));
-  }).catch(()=>{/* Keep the built-in covers if the library cannot be loaded. */});
 })();
 </script>
 </body>
