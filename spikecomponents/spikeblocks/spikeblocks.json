@@ -1,0 +1,502 @@
+{
+  "version": "1.0",
+  "source": "iLoveZIP_Create.zip (user-provided screenshots)",
+  "note": "Page-level index; search terms are transcribed or normalized for retrieval, not authoritative block IDs. Some pages overlap. Original screenshots are the reference. No verification against a specific app version.",
+  "pages": [
+    {
+      "page": 1,
+      "category": "Motors",
+      "search_terms": [
+        "Run Motor for Duration",
+        "Motor Go to Position",
+        "Start Motor",
+        "Stop Motor"
+      ],
+      "image": "images/01.jpg",
+      "source_file": "1.jpg"
+    },
+    {
+      "page": 2,
+      "category": "Motors / Movement",
+      "search_terms": [
+        "Set Motor Speed",
+        "Motor Position",
+        "Motor Speed",
+        "Move for Duration"
+      ],
+      "image": "images/02.jpg",
+      "source_file": "2.jpg"
+    },
+    {
+      "page": 3,
+      "category": "Movement",
+      "search_terms": [
+        "Start Moving",
+        "Move with Steering for Duration",
+        "Start Moving with Steering",
+        "Stop Moving",
+        "Set Movement Speed"
+      ],
+      "image": "images/03.jpg",
+      "source_file": "3.jpg"
+    },
+    {
+      "page": 4,
+      "category": "Movement / Light",
+      "search_terms": [
+        "Set Movement Motors",
+        "Set 1 Motor Rotation to Distance Moved",
+        "Turn On 5x5 Light Matrix for Seconds",
+        "Turn On 5x5 Light Matrix"
+      ],
+      "image": "images/04.jpg",
+      "source_file": "4.jpg"
+    },
+    {
+      "page": 5,
+      "category": "Light",
+      "search_terms": [
+        "Write on 5x5 Light Matrix",
+        "Turn off 5x5 Light Matrix",
+        "Set 5x5 Light Matrix Brightness",
+        "Set Pixel Brightness on 5x5 Light Matrix"
+      ],
+      "image": "images/05.jpg",
+      "source_file": "5.jpg"
+    },
+    {
+      "page": 6,
+      "category": "Light",
+      "search_terms": [
+        "Rotate Orientation of 5x5 Light Matrix",
+        "Set Orientation of 5x5 Light Matrix",
+        "Turn On 3x3 Color Matrix for Seconds",
+        "Turn On 3x3 Color Matrix"
+      ],
+      "image": "images/06.jpg",
+      "source_file": "6.jpg"
+    },
+    {
+      "page": 7,
+      "category": "Light",
+      "search_terms": [
+        "Turn off 3x3 Color Matrix",
+        "Set 3x3 Color Matrix Brightness",
+        "Set Pixel Brightness on 3x3 Color Matrix",
+        "Rotate Orientation of 3x3 Color Matrix",
+        "Set Orientation of 3x3 Color Matrix"
+      ],
+      "image": "images/07.jpg",
+      "source_file": "7.jpg"
+    },
+    {
+      "page": 8,
+      "category": "Light / Sound",
+      "search_terms": [
+        "Set Center Button Light",
+        "Light up Distance Sensor",
+        "Play Sound until Done",
+        "Start Sound",
+        "Play Beep for Seconds"
+      ],
+      "image": "images/08.jpg",
+      "source_file": "8.jpg"
+    },
+    {
+      "page": 9,
+      "category": "Sound",
+      "search_terms": [
+        "Start Playing Beep",
+        "Stop All Sounds",
+        "Change Pitch Effect By",
+        "Set Pitch Effect By"
+      ],
+      "image": "images/09.jpg",
+      "source_file": "9.jpg"
+    },
+    {
+      "page": 10,
+      "category": "Sound",
+      "search_terms": [
+        "Clear Sound Effects",
+        "Change Volume",
+        "Set Volume",
+        "Volume"
+      ],
+      "image": "images/10.jpg",
+      "source_file": "10.jpg"
+    },
+    {
+      "page": 11,
+      "category": "Events",
+      "search_terms": [
+        "When Program Starts",
+        "When Color Is",
+        "When Pressure Is"
+      ],
+      "image": "images/11.jpg",
+      "source_file": "11.jpg"
+    },
+    {
+      "page": 12,
+      "category": "Events",
+      "search_terms": [
+        "When Closer Than",
+        "When Tilted",
+        "When Hub Orientation Is Up"
+      ],
+      "image": "images/12.jpg",
+      "source_file": "12.jpg"
+    },
+    {
+      "page": 13,
+      "category": "Events",
+      "search_terms": [
+        "When Hub Shaken",
+        "When Hub Button Pressed",
+        "When Timer",
+        "When"
+      ],
+      "image": "images/13.jpg",
+      "source_file": "13.jpg"
+    },
+    {
+      "page": 14,
+      "category": "Events / Control",
+      "search_terms": [
+        "When I Receive Message",
+        "Broadcast Message",
+        "Broadcast Message and Wait",
+        "Wait for Seconds"
+      ],
+      "image": "images/14.jpg",
+      "source_file": "14.jpg"
+    },
+    {
+      "page": 15,
+      "category": "Control",
+      "search_terms": [
+        "Repeat loop",
+        "Forever Loop",
+        "If Then"
+      ],
+      "image": "images/15.jpg",
+      "source_file": "15.jpg"
+    },
+    {
+      "page": 16,
+      "category": "Control",
+      "search_terms": [
+        "If Then Else",
+        "Wait Until",
+        "Repeat Until Loop",
+        "Stop Other Stacks"
+      ],
+      "image": "images/16.jpg",
+      "source_file": "16.jpg"
+    },
+    {
+      "page": 17,
+      "category": "Control / Sensors",
+      "search_terms": [
+        "Stop",
+        "Is color?",
+        "Color"
+      ],
+      "image": "images/17.jpg",
+      "source_file": "17.jpg"
+    },
+    {
+      "page": 18,
+      "category": "Sensors",
+      "search_terms": [
+        "Is reflected light?",
+        "Reflected Light",
+        "Is pressed?",
+        "Pressure",
+        "Is distance?"
+      ],
+      "image": "images/18.jpg",
+      "source_file": "18.jpg"
+    },
+    {
+      "page": 19,
+      "category": "Sensors",
+      "search_terms": [
+        "Distance",
+        "Is tilted?",
+        "Is Hub orientation?",
+        "Is Shaking?"
+      ],
+      "image": "images/19.jpg",
+      "source_file": "19.jpg"
+    },
+    {
+      "page": 20,
+      "category": "Sensors",
+      "search_terms": [
+        "Hub Pitch Roll Yaw Angle",
+        "Set Hub Yaw Angle to 0",
+        "Is Hub Button pressed?",
+        "Timer",
+        "Reset Timer"
+      ],
+      "image": "images/20.jpg",
+      "source_file": "20.jpg"
+    },
+    {
+      "page": 21,
+      "category": "Operators",
+      "search_terms": [
+        "Pick Random Number",
+        "Plus",
+        "Minus",
+        "Multiply",
+        "Divide"
+      ],
+      "image": "images/21.jpg",
+      "source_file": "21.jpg"
+    },
+    {
+      "page": 22,
+      "category": "Operators",
+      "search_terms": [
+        "Less Than",
+        "Equal",
+        "Greater Than",
+        "And",
+        "Or"
+      ],
+      "image": "images/22.jpg",
+      "source_file": "22.jpg"
+    },
+    {
+      "page": 23,
+      "category": "Operators",
+      "search_terms": [
+        "Not",
+        "Is Between",
+        "Join Strings",
+        "Letter of String",
+        "Length of String",
+        "String Contains"
+      ],
+      "image": "images/23.jpg",
+      "source_file": "23.jpg"
+    },
+    {
+      "page": 24,
+      "category": "Operators / Variables",
+      "search_terms": [
+        "Mod",
+        "Round",
+        "Math Functions",
+        "Variable"
+      ],
+      "image": "images/24.jpg",
+      "source_file": "24.jpg"
+    },
+    {
+      "page": 25,
+      "category": "Variables / Lists",
+      "search_terms": [
+        "Set Variable To",
+        "Change Variable By",
+        "List",
+        "Add Item to List",
+        "Delete Item in List"
+      ],
+      "image": "images/25.jpg",
+      "source_file": "25.jpg"
+    },
+    {
+      "page": 26,
+      "category": "Lists",
+      "search_terms": [
+        "Delete All Items in List",
+        "Insert Item at Index in List",
+        "Replace Item at Index in List with Another Item",
+        "Value of Item at Index in List",
+        "Index Value of Item in List",
+        "Length of List"
+      ],
+      "image": "images/26.jpg",
+      "source_file": "26.jpg"
+    },
+    {
+      "page": 27,
+      "category": "Lists / My Blocks / Weather",
+      "search_terms": [
+        "List contains?",
+        "Define Block",
+        "My Block",
+        "Set Forecast Location"
+      ],
+      "image": "images/27.jpg",
+      "source_file": "27.jpg"
+    },
+    {
+      "page": 28,
+      "category": "Weather",
+      "search_terms": [
+        "Forecast Location",
+        "Forecast Temperature",
+        "Forecast Wind Speed",
+        "Is forecast?",
+        "Forecast Precipitation"
+      ],
+      "image": "images/28.jpg",
+      "source_file": "28.jpg"
+    },
+    {
+      "page": 29,
+      "category": "Weather",
+      "search_terms": [
+        "Forecast Precipitation",
+        "Forecast Air Pressure",
+        "Forecast Wind Direction",
+        "Set Forecast to Now",
+        "Change Forecast Time By"
+      ],
+      "image": "images/29.jpg",
+      "source_file": "29.jpg"
+    },
+    {
+      "page": 30,
+      "category": "Weather / More Motors",
+      "search_terms": [
+        "Set Forecast to Future Time",
+        "Forecast Time Difference",
+        "Go to Relative Motor Position at Speed",
+        "Set Relative Motor Position to 0"
+      ],
+      "image": "images/30.jpg",
+      "source_file": "30.jpg"
+    },
+    {
+      "page": 31,
+      "category": "More Motors",
+      "search_terms": [
+        "Relative Motor Position",
+        "Start Motor with Power",
+        "Motor Power",
+        "Stop and Coast Motors"
+      ],
+      "image": "images/31.jpg",
+      "source_file": "31.jpg"
+    },
+    {
+      "page": 32,
+      "category": "More Motors / More Movement",
+      "search_terms": [
+        "Set Motor Acceleration",
+        "Start Moving at Speed",
+        "Set Movement Motors to Brake at Stop"
+      ],
+      "image": "images/32.jpg",
+      "source_file": "32.jpg"
+    },
+    {
+      "page": 33,
+      "category": "More Movement / More Sensors",
+      "search_terms": [
+        "Set Movement Acceleration",
+        "Raw Color",
+        "Hub Acceleration",
+        "Hub Angular Velocity"
+      ],
+      "image": "images/33.jpg",
+      "source_file": "33.jpg"
+    },
+    {
+      "page": 34,
+      "category": "More Sensors / Music",
+      "search_terms": [
+        "Hub Orientation",
+        "Gesture",
+        "Set Hub Sensor Orientation"
+      ],
+      "image": "images/34.jpg",
+      "source_file": "34.jpg"
+    },
+    {
+      "page": 35,
+      "category": "Music",
+      "search_terms": [
+        "Play Drum",
+        "Rest",
+        "Play Note",
+        "Set Instrument",
+        "Set Tempo"
+      ],
+      "image": "images/35.jpg",
+      "source_file": "35.jpg"
+    },
+    {
+      "page": 36,
+      "category": "Music / Line Graph",
+      "search_terms": [
+        "Change Tempo",
+        "Tempo",
+        "Plot Value on Line",
+        "Line Value",
+        "Clear Line"
+      ],
+      "image": "images/36.jpg",
+      "source_file": "36.jpg"
+    },
+    {
+      "page": 37,
+      "category": "Line Graph",
+      "search_terms": [
+        "Clear Line",
+        "Clear Line Graph",
+        "Line Graph Timer",
+        "Reset Line Graph Timer",
+        "Show Line Graph Fullscreen",
+        "Hide Line Graph"
+      ],
+      "image": "images/37.jpg",
+      "source_file": "37.jpg"
+    },
+    {
+      "page": 38,
+      "category": "Bar Graph",
+      "search_terms": [
+        "Change Bar Value by",
+        "Set Bar Value to",
+        "Bar Value",
+        "Clear Bar Graph",
+        "Show Bar Graph Fullscreen"
+      ],
+      "image": "images/38.jpg",
+      "source_file": "38.jpg"
+    },
+    {
+      "page": 39,
+      "category": "Bar Graph / Display",
+      "search_terms": [
+        "Hide Bar Graph",
+        "Write on Display for Seconds",
+        "Write on Display",
+        "Set Image on Display for Seconds",
+        "Set Image on Display"
+      ],
+      "image": "images/39.jpg",
+      "source_file": "39.jpg"
+    },
+    {
+      "page": 40,
+      "category": "Display",
+      "search_terms": [
+        "Set Image on Display for Seconds",
+        "Set Image on Display",
+        "Next Image",
+        "Show Display Fullscreen/Window",
+        "Hide Display"
+      ],
+      "image": "images/40.jpg",
+      "source_file": "40.jpg"
+    }
+  ]
+}
