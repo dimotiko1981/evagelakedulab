@@ -37,41 +37,6 @@
   .lesson-page .active-condition .block-viewport { padding: 8px; }
 }
 
-/* Uniform, approximately 12% larger block scale; retain complete blocks on narrow screens. */
-.lesson-page {
-  --challenge-block-height: 114px;
-  --challenge-block-start-width: 468px;
-  --challenge-block-speed-width: 496px;
-}
-.lesson-page .block-choice { padding: 10px; }
-.lesson-page .block-list { padding: 8px; }
-.lesson-page .block-choice .block-viewport img,
-.lesson-page .stack .block-choice .block-viewport img {
-  max-height: var(--challenge-block-height);
-}
-.lesson-page .block-choice[data-block="green"] .block-viewport img {
-  width: 100%; max-width: 640px;
-}
-.lesson-page .block-choice[data-block^="start-"] .block-viewport img { width: var(--challenge-block-start-width); }
-.lesson-page .block-choice[data-block^="speed-"] .block-viewport img { width: var(--challenge-block-speed-width); }
-.lesson-page .active-condition .block-viewport img,
-.lesson-page .debug-stack .block-viewport img {
-  height: var(--challenge-block-height); width: auto; max-width: 100%; max-height: var(--challenge-block-height);
-}
-.lesson-page.block-zoom .block-choice .block-viewport img,
-.lesson-page.block-zoom .stack .block-choice .block-viewport img,
-.lesson-page.block-zoom .active-condition .block-viewport img,
-.lesson-page.block-zoom .debug-stack .block-viewport img {
-  height: var(--challenge-block-height); width: auto; max-width: none; max-height: none;
-}
-@media (min-width: 1200px) {
-  .lesson-page:has(.build-grid) .cl-main.wrap { width: min(1320px, calc(100% - 64px)); }
-}
-@media (max-width:680px) {
-  .lesson-page .block-choice { padding: 8px; }
-  .lesson-page .block-list { padding: 6px; }
-  .lesson-page .active-condition .block-viewport img,
-  .lesson-page .debug-stack .block-viewport img { height: auto; }
-  .lesson-page.block-zoom .active-condition .block-viewport img,
-  .lesson-page.block-zoom .debug-stack .block-viewport img { height: var(--challenge-block-height); }
-}
+/* Shared compact scale; original SVG artwork and internal contrast retained. */
+.lesson-page { --challenge-block-height:72px; --challenge-block-zoom-height:104px; }
+@media (max-width:680px) { .lesson-page { --challenge-block-height:60px; --challenge-block-zoom-height:90px; } }
