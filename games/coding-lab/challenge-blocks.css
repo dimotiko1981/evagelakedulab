@@ -1,0 +1,77 @@
+/* Robotics Challenges — shared Word Blocks background and reading standard v2.
+   Load after each challenge stylesheet. Original SVG block fills stay unchanged. */
+.lesson-page {
+  --challenge-block-panel: #f4f8fa;
+  --challenge-block-surface: #eef3f6;
+  --challenge-block-border: #c9d7df;
+  --challenge-block-active: #e3ebf0;
+}
+.lesson-page .block-list {
+  background: var(--challenge-block-panel);
+  border-color: var(--challenge-block-border);
+}
+.lesson-page .block-list.stack,
+.lesson-page .debug-stack,
+.lesson-page .active-condition .block-viewport {
+  background: var(--challenge-block-surface);
+  border-color: var(--challenge-block-border);
+}
+.lesson-page .block-choice {
+  background: var(--challenge-block-surface);
+  border-color: var(--challenge-block-border);
+  padding: 14px;
+}
+.lesson-page .block-choice:hover,
+.lesson-page .block-choice:active,
+.lesson-page .block-choice:focus-visible {
+  background: var(--challenge-block-active);
+}
+.lesson-page .active-condition .block-viewport {
+  border: 1px solid var(--challenge-block-border);
+  border-radius: 9px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+@media (max-width:680px) {
+  .lesson-page .block-choice { padding: 10px; }
+  .lesson-page .active-condition .block-viewport { padding: 8px; }
+}
+
+/* Uniform, approximately 12% larger block scale; retain complete blocks on narrow screens. */
+.lesson-page {
+  --challenge-block-height: 114px;
+  --challenge-block-start-width: 468px;
+  --challenge-block-speed-width: 496px;
+}
+.lesson-page .block-choice { padding: 10px; }
+.lesson-page .block-list { padding: 8px; }
+.lesson-page .block-choice .block-viewport img,
+.lesson-page .stack .block-choice .block-viewport img {
+  max-height: var(--challenge-block-height);
+}
+.lesson-page .block-choice[data-block="green"] .block-viewport img {
+  width: 100%; max-width: 640px;
+}
+.lesson-page .block-choice[data-block^="start-"] .block-viewport img { width: var(--challenge-block-start-width); }
+.lesson-page .block-choice[data-block^="speed-"] .block-viewport img { width: var(--challenge-block-speed-width); }
+.lesson-page .active-condition .block-viewport img,
+.lesson-page .debug-stack .block-viewport img {
+  height: var(--challenge-block-height); width: auto; max-width: 100%; max-height: var(--challenge-block-height);
+}
+.lesson-page.block-zoom .block-choice .block-viewport img,
+.lesson-page.block-zoom .stack .block-choice .block-viewport img,
+.lesson-page.block-zoom .active-condition .block-viewport img,
+.lesson-page.block-zoom .debug-stack .block-viewport img {
+  height: var(--challenge-block-height); width: auto; max-width: none; max-height: none;
+}
+@media (min-width: 1200px) {
+  .lesson-page:has(.build-grid) .cl-main.wrap { width: min(1320px, calc(100% - 64px)); }
+}
+@media (max-width:680px) {
+  .lesson-page .block-choice { padding: 8px; }
+  .lesson-page .block-list { padding: 6px; }
+  .lesson-page .active-condition .block-viewport img,
+  .lesson-page .debug-stack .block-viewport img { height: auto; }
+  .lesson-page.block-zoom .active-condition .block-viewport img,
+  .lesson-page.block-zoom .debug-stack .block-viewport img { height: var(--challenge-block-height); }
+}
