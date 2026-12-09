@@ -922,3 +922,52 @@ body { background: #fff; }
   }
   .footer .footer-connect .footer-socials { justify-content: flex-start; }
 }
+
+/* SPIKE Prime equipment identity — scoped to construction cards only.
+   Approximate display colors, not certified official LEGO color values. */
+:root {
+  --spike-yellow: #F4CB33;
+  --spike-cyan: #0098D8;
+  --spike-magenta: #E83DB5;
+}
+.workshop-card[data-equipment~="spike"] .workshop-image::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--spike-yellow) 0 33.333%,
+    var(--spike-cyan) 33.333% 66.666%,
+    var(--spike-magenta) 66.666% 100%);
+  opacity: .90;
+}
+.workshop-card[data-equipment~="spike"] .workshop-info small {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid #f0dfa1;
+  background: #fff8df;
+  color: #805500;
+  font-size: 10px;
+  letter-spacing: .035em;
+  line-height: 1.3;
+}
+.workshop-card[data-equipment~="spike"] .workshop-info small::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spike-yellow);
+}
+@media (forced-colors: active) {
+  .workshop-card[data-equipment~="spike"] .workshop-info small { border: 1px solid CanvasText; }
+}
