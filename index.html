@@ -380,6 +380,42 @@
     #programming-games .lab-tile span{font-size:12px;color:#d4edf1}
     @media(max-width:380px){#programming-games .coding-preview{grid-template-columns:1fr}}
   </style>
+<style id="homepage-hero-refresh">
+/* Homepage hero only. Existing shared styles and all other sections are unchanged. */
+#home.hero-refresh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:26px clamp(24px,4vw,58px);min-height:0;padding-block:clamp(25px,3.8vw,48px) 25px;background:#fff}
+#home.hero-refresh .hero-copy{min-width:0}
+#home.hero-refresh .eyebrow{max-width:100%;font-size:11px;letter-spacing:.035em;line-height:1.5}
+#home.hero-refresh h1{font-size:clamp(2rem,4vw,3.35rem);font-weight:900;line-height:1.13;letter-spacing:-.045em;margin:19px 0 15px;text-wrap:initial;color:#17384b}
+#home.hero-refresh h1 span{color:#087e94}
+#home.hero-refresh .hero-lead{font-size:15.5px;line-height:1.7;color:#526b7a;max-width:53ch;margin:0 0 21px}
+#home .hero-refresh-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+#home .hero-refresh-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 15px;border:1px solid #17384b;border-radius:11px;font-size:13px;font-weight:850;line-height:1.4;text-decoration:none;transition:background .2s,border-color .2s}
+#home .hero-refresh-primary{background:#17384b;color:#fff}
+#home .hero-refresh-primary:hover{background:#25536a}
+#home .hero-refresh-secondary{background:#fff;color:#17384b;border-color:#c3d9df}
+#home .hero-refresh-secondary:hover{background:#edf8f8;border-color:#82bdc8}
+#home .hero-refresh-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;min-width:0}
+#home .hero-refresh-project{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #d6e5e9;border-radius:15px;background:#fff;box-shadow:0 8px 22px #14324a0d;text-decoration:none;transition:box-shadow .2s,transform .2s}
+#home .hero-refresh-project:hover{transform:translateY(-3px);box-shadow:0 12px 25px #14324a22}
+#home .hero-refresh-project img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#163747}
+#home .hero-refresh-project-copy{display:grid;align-content:start;gap:5px;padding:12px 13px 15px;position:relative;flex:1}
+#home .hero-refresh-project-copy::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--hero-stripe)}
+#home .hero-refresh-wedo{--hero-stripe:linear-gradient(90deg,#B7D832 0 33.333%,#17A8CF 33.333% 66.667%,#FF941F 66.667% 100%);--hero-system:#17653e}
+#home .hero-refresh-spike{--hero-stripe:linear-gradient(90deg,#F4CB33 0 33.333%,#0098D8 33.333% 66.667%,#E83DB5 66.667% 100%);--hero-system:#775900}
+#home .hero-refresh-project-copy>span{font-size:11px;font-weight:850;color:var(--hero-system);line-height:1.4}
+#home .hero-refresh-project-copy strong{font-size:clamp(13px,1.3vw,16px);font-weight:850;line-height:1.35;color:#17384b;overflow-wrap:anywhere;display:flex;gap:5px;align-items:baseline;justify-content:space-between}
+#home .hero-refresh-project-copy strong span{color:#087e94;flex:none}
+#home .hero-refresh-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #dce9ec;border-bottom:1px solid #dce9ec;padding-block:12px;min-width:0}
+#home .hero-refresh-stats a{display:flex;justify-content:center;align-items:center;gap:10px;padding:5px 12px;min-width:0;text-decoration:none}
+#home .hero-refresh-stats a+a{border-left:1px solid #dce9ec}
+#home .hero-refresh-stats strong{font-size:clamp(1.6rem,2.7vw,2.1rem);color:#17384b;line-height:1.1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#home .hero-refresh-stats span{font-size:13px;font-weight:750;color:#526b7a;line-height:1.35}
+#home .hero-refresh-stats a:hover span{color:#087e94;text-decoration:underline}
+#home .hero-refresh-link:focus-visible,#home .hero-refresh-project:focus-visible,#home .hero-refresh-stats a:focus-visible{outline:3px solid #087e94;outline-offset:3px}
+@media(max-width:900px){#home.hero-refresh{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:30px 20px}#home.hero-refresh .hero-lead{max-width:65ch}#home .hero-refresh-projects{max-width:640px;width:100%;justify-self:center}#home.hero-refresh h1{font-size:clamp(2rem,5.5vw,3.1rem)}}
+@media(max-width:480px){#home.hero-refresh{gap:17px;padding-block:23px 18px}#home.hero-refresh h1{font-size:clamp(1.8rem,8vw,2.3rem);margin:14px 0 11px}#home.hero-refresh .eyebrow{font-size:9px;padding:7px 10px}#home.hero-refresh .hero-lead{font-size:14px;margin-bottom:16px;line-height:1.65}#home .hero-refresh-actions{display:grid;grid-template-columns:1fr;gap:8px}#home .hero-refresh-link{min-height:43px}#home .hero-refresh-projects{gap:9px}#home .hero-refresh-project{border-radius:12px}#home .hero-refresh-project-copy{padding:10px 9px 12px}#home .hero-refresh-project-copy>span{font-size:10px}#home .hero-refresh-project-copy strong{font-size:13px}#home .hero-refresh-stats{padding-block:10px}#home .hero-refresh-stats a{flex-direction:column;text-align:center;gap:5px;padding:3px 4px}#home .hero-refresh-stats span{font-size:10px}#home .hero-refresh-stats strong{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){#home .hero-refresh-link,#home .hero-refresh-project{transition:none}#home .hero-refresh-project:hover{transform:none}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
@@ -401,14 +437,30 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+    <section class="hero wrap hero-refresh" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="live-dot"></span> ΚΑΤΑΣΚΕΥΕΣ ΡΟΜΠΟΤΙΚΗΣ · 2026–2027</span>
-        <h1 id="hero-title">Μικρές ιδέες<br><span>Μεγάλες κατασκευές</span></h1>
-        <p class="hero-lead">Στο EVAGELAK EDU LAB τα παιδιά κατασκευάζουν και προγραμματίζουν ρομπότ LEGO, εξερευνούν την τεχνολογία και τη φύση, δοκιμάζουν τις γνώσεις τους με κουίζ και αναπτύσσουν τη λογική τους μέσα από δραστηριότητες προγραμματισμού.</p>
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> ΚΑΤΑΣΚΕΥΕΣ ΡΟΜΠΟΤΙΚΗΣ · 2026–2027</span>
+        <h1 id="hero-title">Μικρές ιδέες.<br><span>Μεγάλες κατασκευές.</span></h1>
+        <p class="hero-lead">Κατασκευάζουμε, προγραμματίζουμε και ανακαλύπτουμε τον κόσμο της ρομποτικής. Μαθαίνουμε μέσα από πραγματικές κατασκευές, διαδραστικά μαθήματα και παιχνίδια.</p>
+        <div class="hero-refresh-actions">
+          <a class="hero-refresh-link hero-refresh-primary" href="#workshops">Δες τις κατασκευές <span aria-hidden="true">→</span></a>
+          <a class="hero-refresh-link hero-refresh-secondary" href="#programming-games">Εργαστήριο προγραμματισμού <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="hero-art">
-        <img class="hero-main-logo" src="assets/images/branding/evagelak-logo.png" alt="Το επίσημο λογότυπο του EVAGELAK EDU LAB – Μαθαίνω, Δημιουργώ, Καινοτομώ" width="1100" height="1100" fetchpriority="high">
+      <div class="hero-refresh-projects" aria-label="Επιλεγμένες κατασκευές του εργαστηρίου">
+        <a class="hero-refresh-project hero-refresh-wedo" href="workshops/2026-2027/15-crane/index.html">
+          <img src="workshops/2026-2027/15-crane/cover.webp" alt="Γερανός LEGO WeDo 2.0" width="1280" height="720" loading="eager" decoding="async">
+          <div class="hero-refresh-project-copy"><span>LEGO WeDo 2.0</span><strong>Γερανός <span aria-hidden="true">↗</span></strong></div>
+        </a>
+        <a class="hero-refresh-project hero-refresh-spike" href="workshops/2026-2027/16-robotic-helicopter/index.html">
+          <img src="workshops/2026-2027/16-robotic-helicopter/cover.webp" alt="Ρομποτικό ελικόπτερο LEGO SPIKE Prime" width="1280" height="720" loading="eager" decoding="async">
+          <div class="hero-refresh-project-copy"><span>LEGO SPIKE Prime</span><strong>Ρομποτικό Ελικόπτερο <span aria-hidden="true">↗</span></strong></div>
+        </a>
+      </div>
+      <div class="hero-refresh-stats" aria-label="Το εργαστήριο σε αριθμούς">
+        <a href="#workshops"><strong>16</strong><span>Κατασκευές</span></a>
+        <a href="#programming-games"><strong>20</strong><span>Μαθήματα</span></a>
+        <a href="#programming-games"><strong>200</strong><span>Ερωτήσεις εξάσκησης</span></a>
       </div>
     </section>
 
