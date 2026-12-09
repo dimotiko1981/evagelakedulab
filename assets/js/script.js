@@ -42,10 +42,10 @@
 
   // Equipment choices appear automatically when an actual project uses them.
   // Future cards: data-equipment="microbit" or "tpbot microbit".
-  const equipmentNames = { wedo2:'LEGO WeDo 2.0', microbit:'micro:bit', tpbot:'TPBot' };
+  const equipmentNames = { wedo2:'LEGO WeDo 2.0', spike:'LEGO SPIKE Prime', microbit:'micro:bit', tpbot:'TPBot' };
   const equipmentValues = [...new Set(cards.flatMap(card =>
     (card.dataset.equipment || '').split(/\s+/).filter(Boolean)))];
-  const equipmentOrder = ['wedo2', 'microbit', 'tpbot'];
+  const equipmentOrder = ['wedo2', 'spike', 'microbit', 'tpbot'];
   equipmentValues.sort((a, b) => {
     const ia = equipmentOrder.indexOf(a), ib = equipmentOrder.indexOf(b);
     return (ia < 0 ? 100 : ia) - (ib < 0 ? 100 : ib);
