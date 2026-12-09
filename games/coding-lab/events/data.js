@@ -10,7 +10,7 @@ window.CODING_LESSON = {
       "params": "Χωρίς παράμετρο",
       "example": "Ξεκίνα την αρχική ακολουθία του ρομπότ.",
       "source": 11,
-      "image": "images/program-start.webp",
+      "image": "images/program-start.webp?v=2-dark-text",
       "kind": "Έναρξη προγράμματος"
     },
     {
@@ -21,7 +21,7 @@ window.CODING_LESSON = {
       "params": "Θύρα αισθητήρα · χρώμα",
       "example": "Στην εικόνα: θύρα A, κόκκινο.",
       "source": 11,
-      "image": "images/color.webp",
+      "image": "images/color.webp?v=2-dark-text",
       "kind": "Συμβάντα αισθητήρων"
     },
     {
@@ -32,7 +32,7 @@ window.CODING_LESSON = {
       "params": "Θύρα αισθητήρα · είδος συμβάντος",
       "example": "Στην εικόνα: θύρα A, pressed (πίεση).",
       "source": 11,
-      "image": "images/pressure.webp",
+      "image": "images/pressure.webp?v=2-dark-text",
       "kind": "Συμβάντα αισθητήρων"
     },
     {
@@ -43,7 +43,7 @@ window.CODING_LESSON = {
       "params": "Θύρα · σύγκριση · τιμή · μονάδα",
       "example": "Στην εικόνα: A, closer than, 8%. Η μονάδα της εικόνας είναι %, όχι cm.",
       "source": 12,
-      "image": "images/distance.webp",
+      "image": "images/distance.webp?v=2-dark-text",
       "kind": "Συμβάντα αισθητήρων"
     },
     {
@@ -54,7 +54,7 @@ window.CODING_LESSON = {
       "params": "Κατεύθυνση κλίσης",
       "example": "Δώσε κλίση στο Hub στην επιλεγμένη κατεύθυνση.",
       "source": 12,
-      "image": "images/tilted.webp",
+      "image": "images/tilted.webp?v=2-dark-text",
       "kind": "Συμβάντα Hub"
     },
     {
@@ -65,7 +65,7 @@ window.CODING_LESSON = {
       "params": "Πλευρά του Hub",
       "example": "Στην εικόνα: front is up (μπροστινή πλευρά προς τα πάνω).",
       "source": 12,
-      "image": "images/orientation.webp",
+      "image": "images/orientation.webp?v=2-dark-text",
       "kind": "Συμβάντα Hub"
     },
     {
@@ -76,7 +76,7 @@ window.CODING_LESSON = {
       "params": "Είδος κίνησης",
       "example": "Στην εικόνα: shaken (κούνημα).",
       "source": 13,
-      "image": "images/shaken.webp",
+      "image": "images/shaken.webp?v=2-dark-text",
       "kind": "Συμβάντα Hub"
     },
     {
@@ -87,7 +87,7 @@ window.CODING_LESSON = {
       "params": "Κουμπί · πάτημα ή απελευθέρωση",
       "example": "Στην εικόνα: left Button pressed.",
       "source": 13,
-      "image": "images/button.webp",
+      "image": "images/button.webp?v=2-dark-text",
       "kind": "Συμβάντα Hub"
     },
     {
@@ -98,7 +98,7 @@ window.CODING_LESSON = {
       "params": "Όριο χρονομέτρου",
       "example": "Στην εικόνα: when timer > 10.",
       "source": 13,
-      "image": "images/timer.webp",
+      "image": "images/timer.webp?v=2-dark-text",
       "kind": "Συνθήκες και χρόνος"
     },
     {
@@ -109,7 +109,7 @@ window.CODING_LESSON = {
       "params": "Λογική συνθήκη",
       "example": "Στο εξαγωνικό πεδίο τοποθετείς την πραγματική συνθήκη που θέλεις να ελέγξεις.",
       "source": 13,
-      "image": "images/condition.webp",
+      "image": "images/condition.webp?v=2-dark-text",
       "kind": "Συνθήκες και χρόνος"
     },
     {
@@ -120,7 +120,7 @@ window.CODING_LESSON = {
       "params": "Όνομα μηνύματος",
       "example": "Στην εικόνα: message1.",
       "source": 14,
-      "image": "images/receive.webp",
+      "image": "images/receive.webp?v=2-dark-text",
       "kind": "Μηνύματα"
     },
     {
@@ -131,7 +131,7 @@ window.CODING_LESSON = {
       "params": "Όνομα μηνύματος",
       "example": "Στην εικόνα: broadcast message1.",
       "source": 14,
-      "image": "images/broadcast.webp",
+      "image": "images/broadcast.webp?v=2-dark-text",
       "kind": "Μηνύματα"
     },
     {
@@ -142,7 +142,7 @@ window.CODING_LESSON = {
       "params": "Όνομα μηνύματος",
       "example": "Στην εικόνα: broadcast message1 and wait.",
       "source": 14,
-      "image": "images/broadcast-wait.webp",
+      "image": "images/broadcast-wait.webp?v=2-dark-text",
       "kind": "Μηνύματα"
     }
   ],
