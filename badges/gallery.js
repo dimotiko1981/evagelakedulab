@@ -118,8 +118,8 @@
       id: 'crane', prefix: 'crane', name: 'Γερανός',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Γερανός LEVEL 3 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Πέτυχε 10/10 σωστές απαντήσεις στο quiz του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
     }
   ];
