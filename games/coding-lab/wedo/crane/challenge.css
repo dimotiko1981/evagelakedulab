@@ -64,3 +64,27 @@
 
 /* Keep the result compact, with one clear action at the right on desktop. */
 @media(min-width:681px){.crane-test #test-result:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 18px}.crane-test #result-copy{grid-column:1/-1;margin-bottom:0}.crane-test #result-blocks{margin:0}.crane-test #test-result .test-primary{justify-self:end}.crane-test .test-reset{margin-top:13px}}
+
+/* v4: final polish — clearer viewer-facing direction labels and tab rendering. */
+.crane-test .test-progress,
+.crane-test .test-progress *{
+  -webkit-user-select:none;
+  user-select:none;
+  caret-color:transparent;
+  -webkit-tap-highlight-color:transparent;
+}
+.crane-test .test-progress span{
+  position:relative;
+  overflow:hidden;
+  outline:none !important;
+  box-shadow:none !important;
+  background-image:none !important;
+}
+.crane-test .test-progress span b{
+  min-width:18px;
+  text-align:center;
+}
+.crane-state-pill strong,
+#motor-dir{
+  letter-spacing:.01em;
+}
