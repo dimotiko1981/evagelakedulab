@@ -3,7 +3,7 @@
   'use strict';
   const KEY = 'evagelak-edulab-badges-v1';
   const targets = Object.freeze({
-    't-rex': 10, octopus: 6, basket: 8, frisbee: 8, 'electric-scooter': 8, 'smart-bin': 8, forklift: 8, 'forklift-2': 8, 'vintage-fighter': 8, 'robotic-launcher': 6, 'robotic-turtle': 8, crane: 10
+    't-rex': 10, octopus: 6, basket: 8, frisbee: 8, 'electric-scooter': 8, 'smart-bin': 8, forklift: 8, 'forklift-2': 8, 'vintage-fighter': 8, 'robotic-launcher': 6, 'robotic-turtle': 8, crane: 10, 'robotic-helicopter': 8
   });
 
   // The target displayed in the quiz and retry screen uses the same rule as award().

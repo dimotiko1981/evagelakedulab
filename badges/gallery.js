@@ -121,6 +121,14 @@
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
       quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
+    },
+    {
+      id: 'robotic-helicopter', prefix: 'helicopter', name: 'Ρομποτικό Ελικόπτερο',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η συλλεκτική κάρτα Ελικόπτερο LEVEL 2 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Ελικοπτέρου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      fallbackHref: '../assets/images/cards/robotic-helicopter-level2.webp'
     }
   ];
 
