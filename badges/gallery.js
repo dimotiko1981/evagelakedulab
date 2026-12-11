@@ -38,8 +38,8 @@
       id: 'frisbee', prefix: 'frisbee', name: 'Ρομποτικός Στόχος Frisbee',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Frisbee LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Πέτυχε τουλάχιστον 8/10 στο quiz του Frisbee για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Frisbee για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/frisbee-level2.webp?v=20261118'
     },
     {
