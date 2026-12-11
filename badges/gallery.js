@@ -14,8 +14,8 @@
       id: 't-rex', prefix: 'trex', name: 'Ρομποτικός T-Rex',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα T-Rex LEVEL 3 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Ολοκλήρωσε το quiz του T-Rex για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/t-rex-level3.webp'
     },
     {
