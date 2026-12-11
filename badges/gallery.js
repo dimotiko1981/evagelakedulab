@@ -70,8 +70,8 @@
       id: 'smart-bin', prefix: 'smartbin', name: 'Έξυπνος Κάδος',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Έξυπνος Κάδος LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Ολοκλήρωσε το quiz του Έξυπνου Κάδου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Έξυπνου Κάδου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/smart-bin-level2.webp'
     },
     {
