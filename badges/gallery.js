@@ -62,8 +62,8 @@
       id: 'electric-scooter', prefix: 'electricscooter', name: 'Ηλεκτρικό Scooter',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ηλεκτρικό Scooter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Ολοκλήρωσε το quiz του Ηλεκτρικού Scooter για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/electric-scooter-level2.webp?v=20261118b'
     }
     ,{
