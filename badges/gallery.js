@@ -22,8 +22,8 @@
       id: 'octopus', prefix: 'octopus', name: 'Ρομποτικό Χταπόδι',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ρομποτικό Χταπόδι LEVEL 1 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Ολοκλήρωσε το quiz του Χταποδιού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 1.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Χταποδιού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 1.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/octopus-level1.webp'
     },
     {
