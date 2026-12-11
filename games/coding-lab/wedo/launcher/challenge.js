@@ -9,15 +9,36 @@ function makeBlock(id,placed,i){const b=document.createElement('button');b.type=
 function renderBuild(){$('pool').replaceChildren(...shuffled.filter(k=>!order.includes(k)).map(k=>makeBlock(k,false)));$('stack').replaceChildren(...order.map((k,i)=>makeBlock(k,true,i)));if(!order.length){const p=document.createElement('p');p.className='empty-stack';p.textContent='Πρόσθεσε την πρώτη εντολή.';$('stack').append(p);}$('count').textContent=order.length+'/4';$('check').disabled=order.length!==4;$('build-feedback').textContent='';$('to-sim').hidden=true;}
 $('check').onclick=()=>{const good=order.join()===correct.join();$('build-feedback').dataset.correct=String(good);$('build-feedback').textContent=good?'Σωστά! Έφτιαξες την ακολουθία του πραγματικού προγράμματος.':'Η σειρά δεν είναι σωστή. Αναγνώρισε την αναμονή στην αρχή και τη στάση στο τέλος.';$('to-sim').hidden=!good;if(good)completeMission('build');};$('reset-build').onclick=()=>{order=[];renderBuild();};$('to-sim').onclick=()=>show('simulate');$('zoom-blocks').onclick=()=>{const on=document.body.classList.toggle('block-zoom');$('zoom-blocks').setAttribute('aria-pressed',String(on));$('zoom-blocks').textContent=on?'Κανονικό μέγεθος blocks':'Μεγέθυνση blocks';};renderBuild();
 
-const tests=[
- {phase:'idle',q:'Τι συμβαίνει όσο η απόσταση δεν αλλάζει;',instruction:'Παρατήρησε τον αισθητήρα και επίλεξε την αντίδραση του προγράμματος.',options:[['wait','◷','Παραμένει σε αναμονή'],['next','→','Προχωρά στην επόμενη εντολή']],correct:'wait',feedback:'Σωστά! Χωρίς μεταβολή, η αναμονή παραμένει ενεργή.'},
- {phase:'change',q:'Η απόσταση μεταβλήθηκε. Τι γίνεται με την αναμονή;',instruction:'Η είσοδος Any Distance Change ανιχνεύει τη μεταβολή.',options:[['wait','◷','Παραμένει σε αναμονή'],['next','→','Η συνθήκη αναμονής ικανοποιείται']],correct:'next',feedback:'Σωστά! Η συνθήκη αναμονής ικανοποιήθηκε.'},
- {phase:'stop',q:'Ποια εντολή δηλώνει τη στάση του κινητήρα;',instruction:'Αναγνώρισε το σύμβολο διακοπής της λειτουργίας.',options:[['power','↗','Ρύθμιση ισχύος'],['off','■','Motor Off — Στάση']],correct:'off',feedback:'Σωστά! Το Motor Off είναι η εντολή στάσης.'}
-];
-let step=0,selection=null,checked=false;
-function drawTest(){const x=tests[step];$('ls-console').dataset.phase=checked&&step===1?'changed':x.phase;$('ls-question').textContent=x.q;$('ls-instruction').textContent=x.instruction;$('ls-sensor').textContent=step===0?'Σταθερή απόσταση':step===1?'Μεταβολή απόστασης':'Τέλος δοκιμής';$('ls-motor').textContent=step===0?'Αναμονή':step===1?(checked?'Συνθήκη αληθής':'Έλεγχος συνθήκης'):'Στάση';$('ls-note').textContent=step===0?'Η συνθήκη δεν έχει ενεργοποιηθεί':step===1?'Ανίχνευση μεταβολής':'Εντολή Motor Off';$('ls-live').textContent=step===0?'Το σύστημα περιμένει':step===1?'Μεταβολή εισόδου':'Ο κινητήρας σε στάση';document.querySelectorAll('[data-step]').forEach(e=>{const n=Number(e.dataset.step);e.classList.toggle('is-done',n<step||(n===step&&checked));if(n===step)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});$('ls-options').replaceChildren(...x.options.map(([id,icon,label])=>{const b=document.createElement('button');b.type='button';b.className='ls-option';b.dataset.option=id;b.setAttribute('aria-pressed',String(selection===id));b.disabled=checked;const i=document.createElement('span');i.className='ls-option-icon';i.textContent=icon;const l=document.createElement('span');l.textContent=label;b.append(i,l);if(checked&&id===x.correct)b.dataset.result='correct';b.onclick=()=>{selection=id;$('ls-feedback').textContent='';drawTest();};return b;}));$('ls-check').disabled=!selection||checked;$('ls-check').hidden=checked;$('ls-next').hidden=!checked||step===2;$('to-debug').hidden=!checked||step!==2;}
-$('ls-check').onclick=()=>{if(!selection||checked)return;const x=tests[step];const good=selection===x.correct;$('ls-feedback').dataset.correct=String(good);$('ls-feedback').textContent=good?x.feedback:'Δοκίμασε ξανά. Παρατήρησε τη συνθήκη και το σύμβολο.';if(!good){document.querySelector('[data-option="'+selection+'"]').dataset.result='wrong';return;}checked=true;drawTest();if(step===2)completeMission('simulate');};
-$('ls-next').onclick=()=>{if(!checked||step===2)return;step++;selection=null;checked=false;$('ls-feedback').textContent='';drawTest();};$('ls-reset').onclick=()=>{step=0;selection=null;checked=false;$('ls-feedback').textContent='';drawTest();};drawTest();
+// Interactive distance scenario, deliberately separate from the original program.
+let distance=50, running=false, movement='idle', closeDone=false, farDone=false;
+function drawDistance(){
+ const c=$('ls-console');c.dataset.phase=movement;c.dataset.running=String(running);
+ $('ls-object').style.transform='translateX('+(-65+distance*.75)+'px)';
+ $('ls-distance').value=distance;$('ls-distance-label').textContent=distance<35?'Κοντά':distance>65?'Μακριά':'Μέτρια';
+ $('ls-distance').setAttribute('aria-valuetext',$('ls-distance-label').textContent);
+ $('ls-closer').disabled=distance===0;$('ls-further').disabled=distance===100;
+ $('ls-sensor').textContent=movement==='closer'?'Μείωση απόστασης':movement==='further'?'Αύξηση απόστασης':'Σταθερή απόσταση';
+ $('ls-motor').textContent=running?'Περιστροφή':'Στάση';$('ls-note').textContent=running?'Ο άξονας περιστρέφεται':'Ο άξονας είναι ακίνητος';
+ $('ls-live').textContent=running?'Κινητήρας ενεργός':movement==='idle'?'Έτοιμο για δοκιμή':'Κινητήρας σταματημένος';
+ $('ls-question').textContent=movement==='idle'?'Μετακίνησε το αντικείμενο':running?'Ο κινητήρας περιστρέφεται':'Ο κινητήρας σταμάτησε';
+ $('ls-instruction').textContent=movement==='idle'?'Δοκίμασε και τις δύο κινήσεις, παρατηρώντας τον κινητήρα.':running?'Η απόσταση μειώθηκε. Τώρα απομάκρυνε το αντικείμενο.':'Η απόσταση αυξήθηκε. Μπορείς να πλησιάσεις ξανά.';
+ $('ls-goal-close').textContent=(closeDone?'✓ ':'○ ')+'Προσέγγιση — περιστροφή';$('ls-goal-close').classList.toggle('done',closeDone);
+ $('ls-goal-far').textContent=(farDone?'✓ ':'○ ')+'Απομάκρυνση — στάση';$('ls-goal-far').classList.toggle('done',farDone);
+ const current=movement==='idle'?0:movement==='closer'?1:2;
+ document.querySelectorAll('[data-step]').forEach(e=>{const n=Number(e.dataset.step);e.classList.toggle('is-done',n===0&&movement!=='idle'||n===1&&closeDone||n===2&&farDone);if(n===current)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});
+ $('to-debug').hidden=!(closeDone&&farDone);
+}
+function changeDistance(next){
+ next=Math.max(0,Math.min(100,next));if(next===distance)return;
+ movement=next<distance?'closer':'further';distance=next;running=movement==='closer';
+ if(running)closeDone=true;else if(closeDone)farDone=true;
+ drawDistance();
+ if(closeDone&&farDone){$('ls-feedback').dataset.correct='true';$('ls-feedback').textContent='Σωστά! Δοκίμασες περιστροφή με μείωση απόστασης και στάση με αύξηση.';completeMission('simulate');}
+}
+$('ls-distance').oninput=e=>changeDistance(Number(e.target.value));
+$('ls-closer').onclick=()=>changeDistance(distance-25);
+$('ls-further').onclick=()=>changeDistance(distance+25);
+$('ls-reset').onclick=()=>{distance=50;running=false;movement='idle';closeDone=false;farDone=false;$('ls-feedback').textContent='';delete $('ls-feedback').dataset.correct;drawDistance();};drawDistance();
 let choice=null;const options=[...document.querySelectorAll('[data-choice]')];options.forEach(o=>o.onclick=()=>{choice=Number(o.dataset.choice);options.forEach(x=>{x.setAttribute('aria-pressed',String(x===o));delete x.dataset.result;});$('debug-feedback').textContent='';$('check-debug').disabled=false;});$('check-debug').onclick=()=>{if(choice===null)return;const good=choice===1;options.forEach(o=>{if(Number(o.dataset.choice)===choice)o.dataset.result=good?'correct':'wrong';});$('debug-feedback').dataset.correct=String(good);$('debug-feedback').textContent=good?'Σωστά! Η Οποιαδήποτε μεταβολή απόστασης ανιχνεύει προσέγγιση ή απομάκρυνση.':'Δοκίμασε ξανά. Θέλουμε και τις δύο μεταβολές, όχι μόνο μία.';if(good)completeMission('debug');};$('retry-debug').onclick=()=>{choice=null;options.forEach(o=>{o.setAttribute('aria-pressed','false');delete o.dataset.result;});$('check-debug').disabled=true;$('debug-feedback').textContent='';};
 
 // Mission progress is separate from the existing album ownership record.
