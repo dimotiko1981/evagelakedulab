@@ -94,8 +94,8 @@
       id: 'vintage-fighter', prefix: 'vintagefighter', name: 'Vintage Fighter Plane',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Vintage Fighter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Πέτυχε τουλάχιστον 8/10 στο quiz του Vintage Fighter Plane για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Vintage Fighter Plane για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/vintage-fighter-level2.webp'
     },
     {
