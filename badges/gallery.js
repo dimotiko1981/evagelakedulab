@@ -86,8 +86,8 @@
       id: 'forklift-2', prefix: 'forklift2', name: 'Ανυψωτικό Μηχάνημα II (Κλαρκ)',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Κλαρκ II LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Πέτυχε τουλάχιστον 8/10 στο quiz του δεύτερου Ανυψωτικού Μηχανήματος για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Ανυψωτικού Μηχανήματος II για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/forklift-2-level2.webp?v=tires-20261125'
     },
     {
