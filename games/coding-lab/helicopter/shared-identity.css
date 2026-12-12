@@ -1,0 +1,157 @@
+/* EVAGELAK EDU LAB · Shared challenge shell v1
+   Matches the Boxer challenge's site hierarchy while leaving the Helicopter
+   simulator, mission mechanics and Silver Level 2 card untouched. */
+body.lesson-page.flight-experience{background:#f6fafb;color:#17384b;}
+body.flight-experience .cl-header{background:#fff;border-bottom:1px solid #dce8ed;box-shadow:none;}
+body.flight-experience .brand-text strong{color:#14374c}
+body.flight-experience .brand-text small{color:#087b91}
+body.flight-experience .ws-back{color:#14617b!important;background:#f6fafb!important;border-color:#dbe7ed!important;}
+body.flight-experience .cl-footer{background:#fff;color:#6b8798;border-color:#dce7ec;}
+body.flight-experience .cl-main.wrap{width:min(1180px,calc(100% - 32px));max-width:1180px;padding:24px 0 42px;}
+/* The hero has the same density, palette and hierarchy as Boxer. Real-model image retained. */
+body.flight-experience .flight-hero{display:flex;align-items:center;min-height:316px;border:0;border-radius:24px;background:radial-gradient(ellipse at 18% 0%,#124061,transparent 58%),#071730;box-shadow:0 8px 28px #1224481b;}
+body.flight-experience .flight-hero::before{inset:0 35% 0 0;background:linear-gradient(100deg,#081832 8%,#091c36 72%,transparent);mask-image:none;z-index:1;}
+body.flight-experience .flight-hero::after{display:none}
+body.flight-experience .hero-stars{z-index:1;opacity:.34;mask-image:linear-gradient(90deg,black,transparent 57%);background-size:35px 36px}
+body.flight-experience .hero-radar,body.flight-experience .hero-decor,body.flight-experience .hero-meta{display:none}
+body.flight-experience .hero-main{width:53%;max-width:640px;z-index:4;padding:30px 0 30px clamp(22px,3.8vw,48px);}
+body.flight-experience .hero-overline{display:flex;align-items:center;gap:12px;color:#ffe46e;font-size:12px;letter-spacing:.13em;font-weight:850;}
+body.flight-experience .identity-label{display:inline-flex;align-items:center;min-height:24px;color:#152943;background:#ffda46;border-radius:6px;padding:6px 10px;font-size:11px;letter-spacing:.08em;font-weight:900;}
+body.flight-experience .hero-kicker{display:none}
+body.flight-experience .flight-hero h1{font-size:clamp(44px,5.5vw,73px);letter-spacing:-.047em;line-height:1.04;font-weight:900;margin:13px 0 11px;text-shadow:none;color:#fff;}
+body.flight-experience .flight-hero h1 span{display:block;color:#ffdd75;font-size:clamp(14px,1.3vw,17px);letter-spacing:.16em;line-height:1.35;margin-top:8px;font-weight:850;text-shadow:none;}
+body.flight-experience .flight-hero p{color:#daebff;font-size:clamp(14px,1.32vw,17px);line-height:1.5;max-width:475px;margin:0 0 19px;}
+body.flight-experience .hero-buttons{gap:11px}
+body.flight-experience .flight-cta,body.flight-experience .flight-outline{min-height:45px;padding:12px 19px;border-radius:12px;font-size:15px;letter-spacing:-.01em;line-height:1.25;font-weight:750;}
+body.flight-experience .flight-cta{color:#142238;background:linear-gradient(180deg,#ffe678,#ffca28);border-color:transparent;box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721;}
+body.flight-experience .flight-outline{color:#fff;background:#ffffff0e;border-color:#ffffff50;box-shadow:inset 0 0 0 1px #ffffff18;}
+body.flight-experience .hero-visual{position:absolute;inset:0 0 0 40%;margin:0;width:60%;height:100%;border:0;border-radius:0;transform:none;box-shadow:none;aspect-ratio:auto;background:#061b29;z-index:0;}
+body.flight-experience .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:55% 52%;transform:scale(1.02);filter:saturate(1.06) contrast(1.07);}
+body.flight-experience .flight-hero:hover .hero-visual img{transform:scale(1.04)}
+body.flight-experience .hero-visual::after{background:linear-gradient(90deg,#091c36 0%,#091c36bd 10%,#091c3600 42%),linear-gradient(0deg,#07173066,transparent 26%);}
+body.flight-experience .hero-visual-top,body.flight-experience .hero-visual-bottom,body.flight-experience .hero-scan{display:none}
+/* One shared horizontal mission strip: three compact navigation buttons and a compact card progress badge. */
+body.flight-experience .shared-mission-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 16px;}
+body.flight-experience .cl-tabs{display:flex;flex:1;align-items:center;gap:9px;margin:0;min-width:0;}
+body.flight-experience .cl-tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px 15px;border:1px solid #d5e4eb;border-radius:13px;background:#fff;color:#2e5066;box-shadow:none;letter-spacing:-.018em;font-size:15px;font-weight:750;white-space:nowrap;}
+body.flight-experience .cl-tab b{width:29px;height:29px;display:grid;place-items:center;border:0;border-radius:9px;background:#e9f2f6;color:#2d566f;font-size:13px;font-weight:850;flex:none;}
+body.flight-experience .cl-tab span{font-size:15px;font-weight:750;white-space:nowrap;line-height:1.25;}
+body.flight-experience .cl-tab[aria-pressed=true]{color:#fff;background:#163a52;border-color:#163a52;box-shadow:0 3px 10px #12344a1a;}
+body.flight-experience .cl-tab[aria-pressed=true] b{color:#18344c;background:#ffda46;}
+body.flight-experience .cl-tab.is-done b{color:#0c4a3e;background:#5ef0be;border:0}
+body.flight-experience .cl-tab:hover{transform:none;border-color:#98b9c9}
+body.flight-experience .cl-tab[aria-pressed=true]:hover{border-color:#163a52}
+/* Keep the existing IDs/HTML progress element so badge persistence continues to work. */
+body.flight-experience .reward-progress{position:relative;display:grid;grid-template-columns:37px minmax(0,1fr);grid-template-rows:auto auto;gap:1px 9px;width:210px;min-width:210px;min-height:54px;height:54px;padding:6px 10px;margin:0;border:1px solid #ecd7a6;border-radius:13px;background:#fffaf0;color:#483413;box-shadow:none;overflow:visible;}
+body.flight-experience .reward-progress::after{display:none}
+body.flight-experience .reward-card-teaser{position:static;grid-row:1/3;grid-column:1;width:36px;height:41px;transform:none;filter:none;align-self:center;}
+body.flight-experience .reward-card-teaser img{width:29px;height:40px;object-fit:contain;filter:drop-shadow(0 1px 2px #91734350);}
+body.flight-experience .reward-progress-head{display:flex;align-items:center;justify-content:space-between;gap:5px;grid-row:1;grid-column:2;}
+body.flight-experience .reward-progress-head>div{min-width:0}
+body.flight-experience .reward-progress h2{color:#483413;font-size:12px;line-height:1.2;margin:0;white-space:nowrap;letter-spacing:-.02em;}
+body.flight-experience .reward-progress .section-label{display:none}
+body.flight-experience .reward-progress-head>strong{color:#483413;font-size:17px;font-weight:900;white-space:nowrap;line-height:1.1;}
+body.flight-experience .reward-progress progress{grid-row:2;grid-column:2;width:100%;height:5px;margin:2px 0 0;border-radius:5px;}
+body.flight-experience .reward-progress progress::-webkit-progress-bar{background:#eadfc4}
+body.flight-experience .reward-progress progress::-webkit-progress-value{background:#efad17}
+body.flight-experience .reward-progress .reward-steps,body.flight-experience .reward-progress #reward-status,body.flight-experience .reward-progress #reward-jump{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);padding:0;margin:0;border:0;}
+/* Shared white learning panels. Dark surfaces are retained inside the simulator/program workstation. */
+body.flight-experience .cl-panel{background:#fff;border:1px solid #d5e4eb;border-radius:20px;box-shadow:0 5px 25px #12344a08;color:#12344a;min-width:0;padding:clamp(16px,2.05vw,26px);}
+body.flight-experience .cl-panel h2{color:#12344a;font-size:clamp(21px,2.4vw,29px);font-weight:850;line-height:1.22;letter-spacing:-.03em;}
+body.flight-experience .cl-panel>p,body.flight-experience .cl-muted,body.flight-experience .cl-panel .hint{color:#466074;line-height:1.56}
+body.flight-experience .mission-section-intro{display:none}
+body.flight-experience #build .build-grid{margin:19px 0;gap:17px;}
+body.flight-experience #build .build-grid>div{border:0;background:#f0f6f9;padding:16px;border-radius:16px;box-shadow:none;}
+body.flight-experience #build .build-grid>div:nth-child(2){background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff;}
+body.flight-experience #build .build-grid h3{color:#17384b;font-size:17px;font-weight:850;margin:0 0 7px;}
+body.flight-experience #build .build-grid>div:nth-child(2) h3{color:#fff}
+body.flight-experience #build .build-grid .hint{font-size:13px;color:#50657b;margin:0 0 9px;}
+body.flight-experience #build .build-grid>div:nth-child(2) .hint{color:#b4d2e3}
+body.flight-experience #build #pool{background:transparent;border:0;padding:0;gap:7px;}
+body.flight-experience #build #pool .block-choice{border:1px solid #cfdee6;border-radius:11px;background:#fff;min-height:65px;padding:8px 10px;color:#1c3e55;}
+body.flight-experience #build #stack{background:#071a304f!important;border:1px dashed #5e86a2!important;border-radius:11px;padding:9px;gap:7px;}
+body.flight-experience #build #stack .block-choice{border:1px dashed #5e86a2;border-radius:11px;background:#0b2943;color:#fff;min-height:63px;}
+body.flight-experience #build #stack .block-label,body.flight-experience #build #stack .step-number{color:#c0e0f1;}
+body.flight-experience #build #stack .empty-stack{background:#0b2943!important;border-color:#5e86a2!important;color:#b7d1e4!important}
+body.flight-experience .cl-panel .cl-actions .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:11px;min-height:42px;font-size:14px;font-weight:750;background:#163e5a;color:#fff;border:1px solid #163e5a;}
+body.flight-experience .cl-panel .cl-actions .btn:disabled{opacity:.52}
+body.flight-experience .cl-panel .cl-actions #reset-build,body.flight-experience .cl-panel .cl-actions #retry-debug{background:#eaf3f8;color:#193e5b;border-color:#eaf3f8;}
+body.flight-experience .cl-panel .cl-feedback{color:#426074}
+body.flight-experience #zoom-blocks{background:#eaf3f8;color:#193e5b;border:0;min-height:38px;border-radius:10px;font-weight:750}
+body.flight-experience #simulate .flight-panel .flight-controls{background:linear-gradient(155deg,#102c3e,#0a2332)}
+/* Hub ports are a disclosure under the correct mission, not a competing page-wide toolbar. */
+body.flight-experience .hub-details{margin:15px 0 18px;border:1px solid #d5e4eb;border-radius:12px;background:#f0f6f9;}
+body.flight-experience .hub-details summary{padding:10px 14px;cursor:pointer;color:#1b4058;font-size:14px;font-weight:800;}
+body.flight-experience .hub-details .ports{padding:2px 12px 12px;margin:0;display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));}
+body.flight-experience .hub-details .ports-label{display:none}
+body.flight-experience .hub-details .ports>div:not(.ports-label){background:#fff;border:1px solid #d5e4eb;color:#38586b;padding:9px;border-radius:10px;box-shadow:none;}
+body.flight-experience .hub-details .ports>div:not(.ports-label) b{background:#d6b649;color:#071823}
+body.flight-experience .hub-details .ports>div:nth-last-child(-n+2) b{background:#39cfe0}
+/* Debug becomes a teaching panel with an embedded emergency display. */
+body.flight-experience #debug{background:#fff;border-color:#d5e4eb;color:#17384b;}
+body.flight-experience #debug>h2{color:#12344a}
+body.flight-experience #debug>p{color:#466074}
+body.flight-experience #debug .debug-danger-banner{background:#fff3f5;border:1px solid #f0c4cf;box-shadow:none;}
+body.flight-experience #debug .debug-danger-banner strong{color:#8e3043}
+body.flight-experience #debug .debug-danger-banner small{color:#9e5864}
+body.flight-experience #debug .debug-danger-banner>span{border-color:#cc687e;color:#a2384e}
+body.flight-experience #debug .cl-option{background:#f0f6f9;border:1px solid #d4e4eb;color:#17384b;min-height:86px;box-shadow:none;}
+body.flight-experience #debug .cl-option[aria-pressed=true]{border:2px solid #d3a93b;background:#fff9e6;}
+body.flight-experience #debug .cl-option[data-result=correct]{border-color:#1aaa79;background:#e6fff6;color:#12654f}
+body.flight-experience #debug .cl-option[data-result=wrong]{border-color:#d36056;background:#fff4f3;color:#a53629}
+body.flight-experience .helicopter-reward:not([hidden]){background:#f6fafb;border:1px solid #cbdce4;color:#12344a;box-shadow:none}
+body.flight-experience .helicopter-reward h2{color:#12344a}
+body.flight-experience .helicopter-reward p{color:#466074}
+/* Boxer-like mobile order: image first, content underneath, then progress and three tabs. */
+@media(max-width:850px){
+ body.flight-experience .cl-main.wrap{width:calc(100% - 24px)!important;padding:13px 0 42px;}
+ body.flight-experience .flight-hero{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:auto;}
+ body.flight-experience .flight-hero::before{display:none}
+ body.flight-experience .hero-main{width:100%;max-width:none;padding:17px 19px 23px;background:#071730;}
+ body.flight-experience .hero-visual{position:relative;inset:auto;width:100%;height:auto;min-height:185px;aspect-ratio:16/9;align-self:stretch;border-radius:0;margin:0;transform:none;}
+ body.flight-experience .hero-visual img{object-fit:cover;object-position:55% 50%;transform:none}
+ body.flight-experience .flight-hero:hover .hero-visual img{transform:none}
+ body.flight-experience .hero-visual::after{background:linear-gradient(0deg,#071730 0%,transparent 23%);}
+ body.flight-experience .hero-overline{font-size:11px;gap:10px}
+ body.flight-experience .flight-hero h1{font-size:clamp(36px,8.5vw,51px);line-height:1.08;margin:11px 0 9px}
+ body.flight-experience .flight-hero h1 span{font-size:12px;letter-spacing:.15em;margin-top:3px}
+ body.flight-experience .flight-hero p{font-size:14px;margin-bottom:16px;line-height:1.5}
+ body.flight-experience .flight-cta,body.flight-experience .flight-outline{font-size:13px;padding:10px 13px;min-height:42px;}
+ body.flight-experience .shared-mission-head{flex-direction:column-reverse;align-items:stretch;gap:10px;margin:10px 0 13px}
+ body.flight-experience .reward-progress{width:100%;height:41px;min-height:41px;grid-template-columns:29px minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;padding:5px 10px;}
+ body.flight-experience .reward-card-teaser{width:25px;height:31px}
+ body.flight-experience .reward-card-teaser img{width:23px;height:30px}
+ body.flight-experience .reward-progress h2{font-size:13px}
+ body.flight-experience .reward-progress progress{height:5px}
+ body.flight-experience .cl-tabs{gap:6px;width:100%}
+ body.flight-experience .cl-tab{flex:1;display:grid;justify-items:center;gap:5px;min-width:0;min-height:66px;padding:7px 3px;border-radius:12px}
+ body.flight-experience .cl-tab b{width:25px;height:25px;font-size:12px}
+ body.flight-experience .cl-tab span{font-size:12px;white-space:normal;text-align:center;line-height:1.15}
+ body.flight-experience .cl-panel{padding:15px;border-radius:18px}
+ body.flight-experience .cl-panel h2{font-size:24px}
+ body.flight-experience #build .build-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:15px 0}
+ body.flight-experience #build .build-grid>div{padding:7px;border-radius:12px}
+ body.flight-experience #build .build-grid h3{font-size:13px;line-height:1.15}
+ body.flight-experience #build .build-grid .hint{font-size:11px}
+ body.flight-experience #build #pool .block-choice{padding:6px 4px;min-height:63px}
+ body.flight-experience #build #stack{padding:5px;}
+ body.flight-experience #build #stack .block-choice{padding:5px;min-height:64px}
+ body.flight-experience .hub-details .ports{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:360px){body.flight-experience .cl-tab span{font-size:11px}body.flight-experience .flight-hero h1{font-size:35px}body.flight-experience .hero-visual{min-height:170px}}
+@media(prefers-reduced-motion:reduce){body.flight-experience .flight-hero *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* QA corrections: maintain Boxer max width, make labels legible, hide offscreen progress artifacts. */
+body.lesson-page.flight-experience .cl-main.wrap{width:min(1180px,calc(100% - 32px))!important;max-width:1180px!important;}
+body.flight-experience #build #pool .block-choice .block-label{color:#1c3e55!important;}
+body.flight-experience #build #pool .block-choice .step-number{color:#4d7084!important;}
+body.flight-experience #build #stack .block-choice .block-label{color:#c0e0f1!important;}
+body.flight-experience #build #stack .block-choice .step-number{color:#ffe49e!important;}
+body.flight-experience #build a,body.flight-experience #simulate a:not(.flight-cta):not(.flight-outline){color:#1d5575;}
+body.flight-experience .reward-progress-head{min-width:0}
+body.flight-experience .reward-progress #reward-count{font-variant-numeric:tabular-nums;}
+@media(max-width:850px){body.lesson-page.flight-experience .cl-main.wrap{width:calc(100% - 24px)!important;}}
+
+/* Last contrast pass in the shared light mission panels. */
+body.flight-experience #simulate .flight-disclaimer{color:#527083!important;}
+body.flight-experience .flight-mission-check .hint{color:#d4eef5}
