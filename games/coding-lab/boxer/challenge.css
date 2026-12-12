@@ -316,3 +316,35 @@ body:has(dialog[open]){overflow:hidden}
  #lamps i{width:8px;height:8px}
  .timer{padding-left:0}
 }
+
+/* Boxer: reorder blocks in the build mission without altering the ring or other missions. */
+#boxer #slots .slot-entry{
+ display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;min-width:0;
+ border-radius:12px;transition:opacity .15s,background .15s,outline .15s;
+}
+#boxer #slots .slot-entry.solved{grid-template-columns:minmax(0,1fr)}
+#boxer #slots .slot-entry .slot-btn{width:100%;min-width:0;min-height:76px}
+#boxer #slots .slot-actions{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+#boxer #slots .slot-actions:empty{pointer-events:none}
+#boxer #slots .slot-actions button{
+ display:grid;place-items:center;min-height:30px;width:36px;padding:0;
+ border-radius:7px;border:1px solid #5b86a4;
+ background:#183d59;color:#e5f7ff;
+ font:800 18px/1 system-ui,sans-serif;cursor:pointer;
+ touch-action:manipulation;user-select:none;
+}
+#boxer #slots .slot-actions button:not(:disabled):hover{background:#275c7e;border-color:#78ccea}
+#boxer #slots .slot-actions button:disabled{opacity:.33;cursor:default}
+#boxer #slots .slot-actions .slot-grip{
+ color:#ffe16e;font-size:21px;cursor:grab;touch-action:none;
+}
+#boxer #slots .slot-actions .slot-grip:active{cursor:grabbing}
+#boxer #slots .slot-entry.dragging{opacity:.6}
+#boxer #slots .slot-entry.drop-target{outline:2px solid #ffd956;outline-offset:2px;background:#ffe3651a}
+@media(max-width:680px){
+ #boxer #slots .slot-entry{grid-template-columns:minmax(0,1fr) 31px;gap:3px}
+ #boxer #slots .slot-actions{gap:3px}
+ #boxer #slots .slot-actions button{width:31px;min-height:26px;font-size:17px}
+ #boxer #slots .slot-actions .slot-grip{font-size:19px}
+ #boxer #slots .slot-entry .slot-btn{min-height:83px}
+}

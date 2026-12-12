@@ -91,11 +91,64 @@
   ];
   let picked=[], solved=false;
   const choices={};
+  // Reorder already placed program blocks without deleting them.
+  // Arrows are keyboard/touch accessible; pointer drag is initiated only on the grip.
+  function moveBlock(from, to, origin='up'){
+    if(solved || from<0 || to<0 || from>=picked.length || to>=picked.length || from===to)return;
+    const [item]=picked.splice(from,1);
+    picked.splice(to,0,item);
+    renderBuild();
+    const target=$('slots').querySelectorAll('.slot-entry')[to];
+    const newFocus=target?.querySelector(origin==='down'?'.move-down':origin==='drag'?'.slot-grip':'.move-up');
+    if(newFocus) newFocus.focus({preventScroll:true});
+    message('build','Η εντολή «'+words[item]+'» μετακινήθηκε στη θέση '+(to+1)+'.'+(picked.length===5?' Πάτησε «Έλεγχος» για να δοκιμάσεις το πρόγραμμα.':''));
+  }
+  function installDrag(grip,entry,id){
+    let drag=null;
+    const hit=(x,y)=>{
+      const target=document.elementFromPoint(x,y)?.closest?.('#slots .slot-entry');
+      return target?.dataset.block||null;
+    };
+    const highlight=id=>{
+      all('#slots .slot-entry').forEach(el=>el.classList.toggle('drop-target',!!id&&el.dataset.block===id&&id!==drag?.id));
+    };
+    const cleanup=()=>{
+      entry.classList.remove('dragging');
+      all('#slots .slot-entry').forEach(el=>el.classList.remove('drop-target'));
+      drag=null;
+    };
+    grip.addEventListener('pointerdown',e=>{
+      if(solved||(e.pointerType==='mouse'&&e.button!==0))return;
+      drag={id,pointerId:e.pointerId,to:id};
+      entry.classList.add('dragging');
+      grip.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.pointerId)return;
+      const target=hit(e.clientX,e.clientY);
+      if(target)drag.to=target;
+      highlight(target);
+    });
+    grip.addEventListener('pointerup',e=>{
+      if(!drag||e.pointerId!==drag.pointerId)return;
+      const destination=hit(e.clientX,e.clientY)||drag.to;
+      const from=picked.indexOf(id),to=picked.indexOf(destination);
+      cleanup();
+      if(from!==-1&&to!==-1&&from!==to)moveBlock(from,to,'drag');
+      else grip.focus({preventScroll:true});
+    });
+    grip.addEventListener('pointercancel',cleanup);
+    grip.addEventListener('lostpointercapture',()=>{if(drag)cleanup()});
+  }
   function renderBuild(index=-1){
     order.forEach(id=>choices[id].disabled=picked.includes(id));
     $('slots').replaceChildren();
     order.forEach((_,i)=>{
       const id=picked[i];
+      const entry=document.createElement('div');
+      entry.className='slot-entry'+(solved?' solved':'');
+      if(id)entry.dataset.block=id;
       const slot=button('slot-btn',()=>{
         if(!id||solved)return;
         picked.splice(i,1);renderBuild();choices[id].focus({preventScroll:true});
@@ -107,12 +160,33 @@
         slot.setAttribute('aria-label','Βήμα '+(i+1)+'. '+words[id]+(solved?'':'. Αφαίρεση'));
       }else slot.append(label('span',i===picked.length?'Επόμενο block':'—'));
       if(i===index)slot.classList.add('problem');
-      $('slots').append(slot);
+      entry.append(slot);
+      if(!solved){
+        const actions=document.createElement('div');
+        actions.className='slot-actions';
+        if(id){
+          const up=button('slot-move move-up',()=>moveBlock(picked.indexOf(id),picked.indexOf(id)-1,'up'));
+          up.textContent='↑';up.title='Μετακίνηση πάνω';
+          up.setAttribute('aria-label','Μετακίνησε την εντολή '+(i+1)+' μία θέση πάνω');
+          up.disabled=i===0;
+          const grip=button('slot-grip',()=>{});
+          grip.textContent='⋮⋮';grip.title='Σύρε για αλλαγή σειράς';
+          grip.setAttribute('aria-label','Σύρε την εντολή '+(i+1)+' για αλλαγή σειράς');
+          installDrag(grip,entry,id);
+          const down=button('slot-move move-down',()=>moveBlock(picked.indexOf(id),picked.indexOf(id)+1,'down'));
+          down.textContent='↓';down.title='Μετακίνηση κάτω';
+          down.setAttribute('aria-label','Μετακίνησε την εντολή '+(i+1)+' μία θέση κάτω');
+          down.disabled=i===picked.length-1;
+          actions.append(up,grip,down);
+        }
+        entry.append(actions);
+      }
+      $('slots').append(entry);
     });
     $('clear').disabled=!picked.length;
     $('placed').textContent=picked.length+'/5';
     $('check').disabled=picked.length!==5||solved;$('check').hidden=solved;$('to-game').hidden=!solved;
-    if(!solved)message('build',picked.length===5?'Έτοιμο το πρόγραμμα. Πάτησε «Έλεγχος» για να το δοκιμάσεις.':'Πάτησε μια εντολή στο πρόγραμμά σου για να την αφαιρέσεις.');
+    if(!solved)message('build',picked.length===5?'Έτοιμο το πρόγραμμα. Μπορείς να αλλάξεις τη σειρά με ↑ ↓ ή ⋮⋮ και να πατήσεις «Έλεγχος».':'Πάτησε block για αφαίρεση ή χρησιμοποίησε ↑ ↓ και ⋮⋮ για μετακίνηση.');
   }
   function setupBuild(){
     picked=[];solved=false;$('pool').replaceChildren();
