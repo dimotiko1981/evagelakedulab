@@ -198,3 +198,72 @@ body.flight-experience #build .reorder-feedback{font-size:12px;min-height:1.3em;
  body.flight-experience #build .build-grid h3{font-size:15px;}
  body.flight-experience #build .build-grid .hint{font-size:12px;}
 }
+
+
+/* ===== Boxer UI parity pass for Helicopter ===== */
+body.flight-experience #helicopter{--night:#071730;--ink:#12344a;--line:#d5e4eb;--sky:#2edffc;--pink:#ff4384;--gold:#ffda46;color:var(--ink)}
+body.flight-experience #helicopter h1,body.flight-experience #helicopter h2,body.flight-experience #helicopter h3,body.flight-experience #helicopter p{color:inherit}
+body.flight-experience #helicopter .button-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.flight-experience #helicopter :is(button,a){font:inherit;line-height:1.25;font-weight:750;transition:background .16s,box-shadow .16s,transform .15s;border:0;cursor:pointer}
+body.flight-experience #helicopter :is(button,a):focus-visible{outline:3px solid #e79218;outline-offset:3px}
+body.flight-experience #helicopter :is(button,a):not(:disabled):active{transform:translateY(2px)}
+body.flight-experience #helicopter :is(.gold,.ghost,.primary,.soft){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:12px 19px;font-size:15px;border-radius:12px;text-align:center;white-space:nowrap;letter-spacing:-.01em;text-decoration:none}
+body.flight-experience #helicopter .gold{color:#142238;background:linear-gradient(180deg,#ffe678,#ffca28)!important;box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721;border:0!important}
+body.flight-experience #helicopter .ghost{color:#fff;background:#ffffff0e!important;box-shadow:inset 0 0 0 1px #ffffff50;border:0!important}
+body.flight-experience #helicopter .soft{color:#193e5b;background:#eaf3f8!important;min-height:40px;padding:10px 15px;border:0!important;box-shadow:none!important}
+body.flight-experience #helicopter .primary{color:#fff;background:#163e5a!important;border:0!important}
+body.flight-experience #helicopter :is(.primary,.gold):disabled{opacity:.52}
+body.flight-experience #helicopter .primary span{background:#ffffff20;font-size:13px;border-radius:5px;padding:3px 5px}
+@media(hover:hover){body.flight-experience #helicopter :is(.gold,.ghost,.primary,.soft,.cl-tab):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}body.flight-experience #helicopter .ghost:hover{background:#ffffff24!important}body.flight-experience #helicopter .soft:hover{background:#d6e5ec!important}}
+
+/* Reward card tile closer to Boxer medal button */
+body.flight-experience #reward-shell{cursor:default}
+body.flight-experience #reward-shell .reward-card-teaser span{display:none}
+body.flight-experience #reward-shell .reward-progress-head h2{font-size:13px!important;font-weight:800!important;letter-spacing:-.01em}
+body.flight-experience #reward-shell .reward-progress-head>strong{font-size:18px!important;letter-spacing:-.05em}
+body.flight-experience #reward-shell:hover{border-color:#e3c775;box-shadow:0 4px 14px #c08a1e18}
+
+/* Boxer-like mission/build shell */
+body.flight-experience #build .mission-top,body.flight-experience #simulate .brief{display:flex;align-items:center;justify-content:space-between;gap:16px}
+body.flight-experience #build .mission-top h2,body.flight-experience #simulate .brief h2{margin:0}
+body.flight-experience #build .mission-top p,body.flight-experience #simulate .brief p{margin-top:5px}
+body.flight-experience #build .workspace{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.flight-experience #build .bin{border-radius:16px;padding:15px;min-width:0;background:#f0f6f9}
+body.flight-experience #build .bin.code{background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff}
+body.flight-experience #build .bin-heading{margin-bottom:10px;padding:0 4px;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+body.flight-experience #build .bin-heading h3{font-size:17px;letter-spacing:-.02em;margin:0}
+body.flight-experience #build .bin-heading .hint{font-size:13px;font-weight:670;color:#50657b;padding:5px 0;background:none;margin:0}
+body.flight-experience #build .code .bin-heading .hint{color:#d1f6ff}
+body.flight-experience #build .foot-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+body.flight-experience #build .message{font-size:15px;font-weight:600;max-width:75ch}
+body.flight-experience #build .cl-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+body.flight-experience #build #pool,body.flight-experience #build #stack{display:grid;gap:7px}
+body.flight-experience #build #pool .block-choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:5px 10px;background:#fff;color:#1c3e55;border:1px solid #cfdee6;border-radius:11px;min-height:76px;text-align:left}
+body.flight-experience #build #stack{border:0!important;background:none!important;padding:0!important}
+body.flight-experience #build #stack .block-choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:5px 10px;background:#071a304f;color:#fff;border:1px dashed #5e86a2;border-radius:11px;min-height:76px;text-align:left}
+body.flight-experience #build .block-choice img{display:block;min-width:0;width:auto;height:auto;max-height:62px;max-width:53%;flex-shrink:1}
+body.flight-experience #build .block-choice .block-label{font-size:14px;line-height:1.33;flex:1}
+body.flight-experience #build .stack-entry .block-choice .block-label{color:#c0e0f1}
+body.flight-experience #build .empty-stack{display:grid;place-items:center;min-height:76px;border:1px dashed #5e86a2;border-radius:11px;color:#b7d1e4;background:#0b2943}
+body.flight-experience #build .foot-actions .cl-feedback{margin:0;color:#426074}
+
+/* Align action buttons across all panels */
+body.flight-experience #helicopter .cl-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body.flight-experience #helicopter .cl-actions .btn.primary,
+body.flight-experience #helicopter .cl-actions .btn.gold,
+body.flight-experience #helicopter .cl-actions .btn.soft,
+body.flight-experience #helicopter .cl-actions a.primary,
+body.flight-experience #helicopter .cl-actions a.soft{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+body.flight-experience #build #check,body.flight-experience #debug #check-debug{background:#163e5a!important;color:#fff;border:0!important}
+body.flight-experience #build #reset-build,body.flight-experience #debug #retry-debug,body.flight-experience #helicopter .cl-actions a.soft{background:#eaf3f8!important;color:#193e5b;border:0!important}
+body.flight-experience #build #to-sim,body.flight-experience #simulate [data-go="debug"]{background:linear-gradient(180deg,#ffe678,#ffca28)!important;color:#142238;border:0!important;box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721}
+
+/* Program / guide buttons remain visually consistent */
+body.flight-experience .heli-guide-soft,body.flight-experience .heli-guide-hero-link,body.flight-experience #zoom-blocks{color:#193e5b!important;background:#eaf3f8!important;border-radius:12px!important}
+
+/* Mobile parity */
+@media(max-width:850px){
+ body.flight-experience #build .workspace{grid-template-columns:1fr;gap:12px}
+ body.flight-experience #build .bin{padding:12px}
+ body.flight-experience #build .bin-heading h3{font-size:15px}
+}
