@@ -441,13 +441,21 @@
     $(id).showModal();
     if(id==='guide'){$('guide').scrollTop=0;$('scroll-code').scrollTop=0;$('scroll-code').scrollLeft=0}
     if(id==='prize'){
+      // Remove remnants from an earlier award before playing a new single burst.
+      $('prize-confetti-layer')?.replaceChildren();
       [523,659,784,1046].forEach((hz,i)=>tone(hz,.51,i*.13));
       if(!motion.matches&&Element.prototype.animate){
         for(let i=0;i<32;i++){
           const flake=document.createElement('i');flake.setAttribute('aria-hidden','true');
           flake.style.cssText='position:absolute;top:-1%;left:'+(i*31%100)+'%;width:7px;height:11px;pointer-events:none;background:'+['#ffde55','#43e7ff','#ff67aa','#fff'][i%4];
-          $('prize').append(flake);
-          const animation=flake.animate([{transform:'translateY(0)'},{transform:'translateY('+$('prize').clientHeight+'px) rotate(620deg)',opacity:0}],{duration:1200+i%6*150,delay:i*21});
+          // Animate inside the clipped overlay, NOT the scrollable dialog.
+          const layer=$('prize-confetti-layer');
+          if(!layer)continue;
+          layer.append(flake);
+          const animation=flake.animate([
+            {transform:'translate3d(0,0,0) rotate(0deg)',opacity:1},
+            {transform:'translate3d(0,'+Math.max(240,layer.clientHeight+30)+'px,0) rotate(620deg)',opacity:0}
+          ],{duration:1200+i%6*150,delay:i*21,fill:'forwards'});
           animation.onfinish=()=>flake.remove();
         }
       }
@@ -458,7 +466,10 @@
   all('[data-guide]').forEach(btn=>btn.onclick=()=>openDialog('guide'));
   all('#boxer .close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   // Resume the ring only after the overlay closes, including Escape and backdrop dismissal.
-  all('#boxer dialog').forEach(dialog=>dialog.addEventListener('close',kick));
+  all('#boxer dialog').forEach(dialog=>dialog.addEventListener('close',()=>{
+    if(dialog.id==='prize')$('prize-confetti-layer')?.replaceChildren();
+    kick();
+  }));
   $('reward').onclick=()=>openDialog(done.size===3?'prize':'road');
   $('scale').onclick=()=>{
     const large=$('scroll-code').classList.toggle('large');

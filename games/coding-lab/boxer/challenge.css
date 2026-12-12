@@ -354,3 +354,64 @@ body:has(dialog[open]){overflow:hidden}
 #boxer #prize::backdrop{background:#03132ee0;backdrop-filter:none}
 #boxer #prize .foil{backface-visibility:hidden;transform:rotate(-4deg) translateZ(0)}
 #boxer #prize .foil::after{pointer-events:none;backface-visibility:hidden;will-change:transform}
+
+
+/* Boxer award dialog / stable modal geometry (v3)
+   The confetti formerly lived directly in the scrollable <dialog>, so moving
+   absolute elements could enlarge its scroll overflow and jitter its painting.
+   Isolate flakes in a clipping, layout-neutral layer instead. */
+html:has(#boxer){scrollbar-gutter:stable;}
+#boxer #prize{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  isolation:isolate;
+  contain:paint;
+}
+#boxer #prize::backdrop{
+  background:rgba(3,19,46,.88)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#boxer #prize .prize-body{
+  position:relative;
+  z-index:1;
+}
+#boxer #prize .close{z-index:5;}
+#boxer #prize .prize-confetti-layer{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden;
+  z-index:4;
+  isolation:isolate;
+  pointer-events:none;
+  contain:layout paint style;
+}
+#boxer #prize .prize-confetti-layer>i{
+  position:absolute;
+  top:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+/* Keep the card itself static: no transform compositing or infinite effects. */
+#boxer #prize .foil{
+  transform:rotate(-4deg)!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  flex-shrink:0;
+}
+#boxer #prize .foil img{
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  backface-visibility:visible;
+}
+/* The light sweep is only a single short pass, not a forever-loop. */
+#boxer #prize[open] .foil::after{
+  animation:shine 1.3s .25s 1 both!important;
+  pointer-events:none;
+  will-change:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  #boxer #prize[open] .foil::after{animation:none!important;opacity:0!important;}
+}
