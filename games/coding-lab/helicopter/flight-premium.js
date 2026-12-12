@@ -81,7 +81,48 @@
     const panel=$(id);
     if(panel)requestAnimationFrame(()=>panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   };
+  // Interactive earned-card badge: same replay action as the Boxer reward button.
+  const rewardBadge=document.querySelector('.flight-experience .reward-progress');
+  const rewardReopen=document.createElement('button');
+  rewardReopen.type='button';rewardReopen.id='reward-reopen';rewardReopen.hidden=true;
+  rewardReopen.setAttribute('aria-label','Δες την ασημένια κάρτα LEVEL 2');
+  rewardReopen.title='Δες την κάρτα σου';
+  rewardBadge?.append(rewardReopen);
+  rewardReopen.addEventListener('click',()=>window.flightPrizeOpen?.());
+  const prizeModal=$('flight-prize');
+  const confettiLayer=document.createElement('div');confettiLayer.className='silver-confetti';
+  confettiLayer.setAttribute('aria-hidden','true');prizeModal?.append(confettiLayer);
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function clearConfetti(){confettiLayer.replaceChildren();}
+  function throwSilverConfetti(){
+    clearConfetti();
+    if(reducedMotion.matches || !Element.prototype.animate)return;
+    const palette=['#eef8ff','#bde9fa','#6acde7','#ffe8a3','#90e0cf','#ffffff'];
+    const num=matchMedia('(max-width:680px)').matches?26:36;
+    const h=Math.max(340,prizeModal?.clientHeight||480);
+    for(let i=0;i<num;i++){
+      const piece=document.createElement('i');
+      const left=(i*41+Math.random()*18)%100;
+      piece.style.setProperty('--left',left+'%');
+      piece.style.setProperty('--width',(5+i%4)+'px');
+      piece.style.setProperty('--height',(9+i%5)+'px');
+      piece.style.setProperty('--color',palette[i%palette.length]);
+      confettiLayer.append(piece);
+      const drift=(i%2?-1:1)*(18+(i*19%45));
+      const a=piece.animate([
+        {transform:'translate3d(0,-12px,0) rotate(0deg)',opacity:0,offset:0},
+        {transform:'translate3d('+Math.round(drift*.4)+'px,'+Math.round(h*.25)+'px,0) rotate(150deg)',opacity:.95,offset:.21},
+        {transform:'translate3d('+drift+'px,'+(h+28)+'px,0) rotate(640deg)',opacity:0,offset:1}
+      ],{duration:1300+i%6*150,delay:i*21,easing:'ease-in',fill:'forwards'});
+      a.onfinish=()=>piece.remove();
+    }
+  }
+  prizeModal?.addEventListener('close',clearConfetti);
   window.flightRewardUpdate = (completed,earned) => {
+    rewardReopen.hidden=!earned;
+    rewardBadge?.classList.toggle('is-earned',earned);
+    const title=$('reward-progress-title');
+    if(title)title.textContent=earned?'Δες την κάρτα ↗':'Κάρτα LEVEL 2';
     document.querySelectorAll('.flight-experience [data-tab]').forEach(btn=>{
       const marker=document.querySelector('[data-reward-step="'+btn.dataset.tab+'"]');
       btn.classList.toggle('is-done',Boolean(marker?.classList.contains('done')));
@@ -91,8 +132,13 @@
   };
   window.flightPrizeOpen = () => {
     const modal=$('flight-prize');
-    if(modal&&!modal.open){try{modal.showModal();}catch(_){}}
-    beep(750,.1);setTimeout(()=>beep(950,.12),110);setTimeout(()=>beep(1220,.22),240);
+    if(!modal)return;
+    if(!modal.open){try{modal.showModal();}catch(_){return;}}
+    throwSilverConfetti();
+    // Boxer's four-note reward fanfare, respecting the existing sound ON/OFF toggle.
+    [523,659,784,1046].forEach((hz,i)=>setTimeout(()=>{
+      if(modal.open)beep(hz,.51,'sine',.065);
+    },i*130));
   };
   $('prize-close')?.addEventListener('click',()=>$('flight-prize').close());
   $('flight-prize')?.addEventListener('click',e=>{if(e.target===$('flight-prize'))$('flight-prize').close();});
