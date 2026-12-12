@@ -1,0 +1,143 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Challenge 02 — Πυγμάχος | EVAGELAK CODING LAB</title><link rel="icon" href="../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="challenge.css?v=1"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../spike/challenges.html">← Πίσω</a></div></header>
+<main id="boxer" class="wrap">
+  <section id="intro" aria-labelledby="boxer-title">
+    <div id="showcase">
+      <canvas id="ring" width="1280" height="600" role="img" aria-label="Ο ρομποτικός Πυγμάχος με γαλάζιο και ροζ γάντι κάτω από έναν κινούμενο στόχο."></canvas>
+    </div>
+    <div class="intro-text">
+      <div class="overline"><span>CHALLENGE 02</span> SPIKE PRIME</div>
+      <h1 id="boxer-title">Πυγμάχος</h1>
+      <p>Δύο γάντια, ένας στόχος, 30 δευτερόλεπτα. <br>Πόσους πόντους μπορείς να μαζέψεις;</p>
+      <div class="button-row">
+        <button class="gold" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Μπες στο ρινγκ</button>
+        <button class="ghost" data-guide>Η κατασκευή</button>
+      </div>
+    </div>
+  </section>
+  <div id="mission-head">
+    <nav aria-label="Αποστολές Challenge" id="missions">
+      <button data-tab="build" aria-controls="build" aria-pressed="true"><b>01</b><span>Συνθέτω</span></button>
+      <button data-tab="simulate" aria-controls="simulate" aria-pressed="false"><b>02</b><span>Δοκιμάζω</span></button>
+      <button data-tab="debug" aria-controls="debug" aria-pressed="false"><b>03</b><span>Βρες το λάθος</span></button>
+    </nav>
+    <button id="reward" aria-label="Πρόοδος για τη χρυσή κάρτα">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="medal" x2=".8" y2="1"><stop stop-color="#ffe380"/><stop offset=".46" stop-color="#fff5c3"/><stop offset="1" stop-color="#d99314"/></linearGradient></defs>
+        <path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#60401d" stroke="#dc9d31" stroke-width="2"/>
+        <path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#medal)"/>
+        <path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#273447"/>
+        <path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#medal)"/>
+      </svg><span><strong id="reward-label">Κάρτα LEVEL 3</strong><span id="meter" aria-hidden="true"><i></i><i></i><i></i></span></span><b id="reward-count" aria-live="polite">0/3</b>
+    </button>
+  </div>
+  <section class="mission" id="build" aria-labelledby="title-build">
+    <div class="mission-top">
+      <div><h2 id="title-build">Βάλε τις εντολές στη σειρά</h2>
+      <p>Μετά το 3, 2, 1 τι γίνεται; Πάτησε με τη σωστή σειρά τα 5 blocks που ελέγχουν τον γύρο.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα ↗</button>
+    </div>
+    <div class="workspace">
+      <div class="bin">
+        <div class="bin-heading"><h3>Εντολές SPIKE</h3><span>Πάτησε για προσθήκη</span></div>
+        <div id="pool"></div>
+      </div>
+      <div class="bin code">
+        <div class="bin-heading"><h3>Το πρόγραμμά μου</h3><button id="clear" disabled>↺ Από την αρχή</button></div>
+        <div id="slots"></div>
+      </div>
+    </div>
+    <div class="foot-actions"><p id="build-msg" class="message" role="status">Πάτησε μια εντολή στο πρόγραμμά σου για να την αφαιρέσεις.</p>
+    <div class="button-row"><button class="primary" id="check" disabled>Έλεγχος <span id="placed">0/5</span></button><button class="gold" data-go="simulate" id="to-game" hidden>Στο ρινγκ →</button></div></div>
+  </section>
+  <section id="simulate" aria-labelledby="title-simulate" hidden>
+    <div class="brief"><div><h2 id="title-simulate">Πέτυχε τον στόχο</h2><p>Σε 30″ μάζεψε <b>5 πόντους</b> ή περισσότερους, με τουλάχιστον μία επιτυχία από κάθε γάντι.</p></div><button class="soft" data-guide>Θύρες Hub</button></div>
+    <div id="arena" tabindex="-1">
+      <div class="hud">
+        <div class="stat"><span>Σκορ</span><strong id="score">00</strong></div>
+        <div class="stat timer"><span>Χρόνος</span><strong id="clock">0:30</strong></div>
+        <div class="stat"><span>Ρεκόρ</span><strong id="record">00</strong></div>
+        <div id="lamps" aria-label="Εκκίνηση με 4 LED στη θύρα A"><b>A</b><i></i><i></i><i></i><i></i></div>
+        <button id="pause" aria-label="Παύση" title="Παύση" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></svg></button>
+        <button id="sound" aria-label="Ήχος" title="Ήχος" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></g></svg></button>
+      </div>
+      <div class="time-track"><i id="timebar"></i></div>
+      <div id="stage">
+        <div id="scene"></div>
+        <div id="countdown" hidden role="status"><span id="digits"></span></div>
+        <div id="screen" hidden>
+          <div class="end-card">
+            <h3 id="round-title">Παύση</h3><p id="round-desc" role="status"></p>
+            <div class="button-row"><button id="continue" class="gold">Συνέχεια</button><button class="ghost" id="retry">Νέος γύρος</button></div>
+          </div>
+        </div>
+      </div>
+      <div id="playbar">
+        <div id="ready"><p id="ready-note">Πάτησε το γάντι στην πλευρά του στόχου ή το αντίστοιχο βελάκι.</p><button id="start" class="gold" disabled>Φόρτωση…</button></div>
+        <div id="controls" hidden>
+          <button class="glove left" id="left"><kbd>←</kbd><span>Αριστερό <small>· E</small></span><b id="lcount">0</b></button>
+          <span id="cue" role="status">Ετοιμάσου</span>
+          <button class="glove right" id="right"><b id="rcount">0</b><span>Δεξί <small>· C</small></span><kbd>→</kbd></button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Η προσομοίωση δίνει λίγο περισσότερο χρόνο για να διαλέξεις γάντι. Στην κατασκευή το μοτέρ D αλλάζει θέση με παύση 0,3″. Ο αισθητήρας F μετρά μία επαφή κάθε φορά.</p>
+  </section>
+  <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
+    <div class="mission-top"><div><h2 id="title-debug">Μία επαφή, δύο πόντοι;</h2>
+    <p>Κρατάς το κουμπί πατημένο. Ο F βλέπει μαύρο δύο φορές στην ίδια επαφή και το σκορ ανεβαίνει διπλά. Ποιο block λείπει μετά την εμφάνιση του σκορ;</p></div></div>
+    <div class="debug-grid">
+      <div class="lab">
+        <h3>Αισθητήρας χρώματος <b>F</b></h3>
+        <div class="readings" id="readings">
+          <div><i></i>Μαύρο<b>+1</b></div><div><i></i>Μαύρο<b>+1</b></div><div><i></i>Κενό<b>0</b></div><div><i></i>Μαύρο<b>+1</b></div>
+        </div>
+        <div class="lab-result"><strong>2 επαφές</strong><span>→</span><strong id="points">3 πόντοι</strong></div>
+        <div class="sequence"><img src="blocks/score.svg" alt="Αύξησε το σκορ κατά 1"><span>Ήχος και εμφάνιση σκορ</span><div id="missing">+ Πρόσθεσε το block που λείπει</div></div>
+      </div>
+      <div class="fix"><h3>Διάλεξε εντολή</h3><div id="options"></div></div>
+    </div>
+    <div class="foot-actions"><p id="debug-msg" class="message" role="status">Ρώτησε τον εαυτό σου πότε τελειώνει μια επαφή.</p><div class="button-row"><button class="soft" id="debug-replay" hidden>Δοκίμασε ξανά</button><button class="primary" id="next" hidden>Συνέχεια →</button></div></div>
+  </section>
+  <p id="save-note" hidden role="status">Η πρόοδος κρατιέται μόνο όσο αυτή η σελίδα είναι ανοιχτή. Μπορείς να κατεβάσεις την κάρτα μόλις την κερδίσεις.</p>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Ο Πυγμάχος σου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="guide-body">
+      <div class="model"><img src="../../../workshops/2026-2027/17-robotic-boxer/cover.webp" width="1280" height="720" alt="Πραγματική κατασκευή Πυγμάχου SPIKE Prime με τον κινούμενο στόχο">
+      <dl>
+        <div><dt>A</dt><dd>4 LED εκκίνησης · αισθητήρας απόστασης</dd></div>
+        <div><dt>E</dt><dd>Αριστερό γάντι · 35°</dd></div>
+        <div><dt>C</dt><dd>Δεξί γάντι · 325°</dd></div>
+        <div><dt>D</dt><dd>Στόχος · 20° ή 340° · ταχύτητα 60%</dd></div>
+        <div><dt>F</dt><dd>Αισθητήρας χρώματος · μαύρο</dd></div>
+      </dl></div>
+      <p>Τα γάντια κινούνται με ταχύτητα 20% και επιστρέφουν στις 0° μετά από 0,1″. Για να μετρήσει ο πόντος, ο αισθητήρας F πρέπει να βλέπει μαύρο ενώ είναι πατημένο ένα από τα δύο κουμπιά του Hub.</p>
+      <a class="soft" id="workshop" href="../../../workshops/2026-2027/17-robotic-boxer/index.html">Δες την κατασκευή →</a>
+      <div class="program-title"><h3>Boxer.llsp3</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
+      <div id="scroll-code" tabindex="0"><img src="../../../workshops/2026-2027/17-robotic-boxer/program.svg" width="921" height="1319" alt="Το πλήρες πρόγραμμα του Πυγμάχου σε Word Blocks"></div>
+    </div>
+  </dialog>
+  <dialog id="prize" aria-labelledby="prize-title">
+    <button class="close" aria-label="Κλείσιμο">×</button>
+    <div class="prize-body">
+      <div class="foil"><img src="../../../assets/images/cards/robotic-boxer-level3.webp" alt="Συλλεκτική κάρτα Πυγμάχος LEVEL 3 GOLD" width="1260" height="1760"></div>
+      <div class="prize-info">
+        <div class="overline">SPIKE PRIME · LEVEL 3</div>
+        <h2 id="prize-title">Η χρυσή κάρτα είναι δική σου!</h2>
+        <p>Ολοκλήρωσες και τις 3 αποστολές του Πυγμάχου.</p>
+        <a class="gold" href="../../../assets/images/cards/robotic-boxer-level3.webp" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp">Λήψη κάρτας ↓</a>
+        <a class="ghost" id="album" href="../../../badges/index.html#boxer-card">Στο άλμπουμ μου →</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="road" aria-labelledby="road-title"><div class="dialog-top"><h2 id="road-title">Χρυσή κάρτα · LEVEL 3</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="road-body"><p>Κέρδισε την κάρτα του Πυγμάχου ολοκληρώνοντας και τις 3 αποστολές.</p>
+      <button data-go="build"><b>01</b> Φτιάξε το πρόγραμμα <span></span></button>
+      <button data-go="simulate"><b>02</b> Παίξε έναν γύρο <span></span></button>
+      <button data-go="debug"><b>03</b> Διόρθωσε το σκορ <span></span></button>
+    </div>
+  </dialog>
+</main>
+<footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+<script src="../../../assets/js/badges.js?v=boxer-1"></script>
+<script src="arena.js?v=1"></script>
+<script src="challenge.js?v=1"></script>
+</body></html>

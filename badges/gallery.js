@@ -129,6 +129,14 @@
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Ελικοπτέρου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
       quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/robotic-helicopter-level2.webp'
+    },
+    {
+      id: 'robotic-boxer', prefix: 'boxer', name: 'Ρομποτικός Πυγμάχος',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η συλλεκτική κάρτα Πυγμάχος LEVEL 3 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές για να κερδίσεις τη χρυσή κάρτα του Πυγμάχου.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      fallbackHref: '../assets/images/cards/robotic-boxer-level3.webp'
     }
   ];
 

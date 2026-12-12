@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-2 -2 256 68" width="256" height="68"><style>
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-wrap: break-word;
+}
+.blocklyPath {
+  stroke-width: 1px;
+}
+.blocklyText {
+  fill: rgb(255, 255, 255);
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+[data-category='flipperlight'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.12), 1px -1px 0 rgba(0, 0, 0, 0.12),
+    -1px 1px 0 rgba(0, 0, 0, 0.12), 1px 1px 0 rgba(0, 0, 0, 0.12);
+}
+[data-category='sounds'] .blocklyText,
+[data-category='flippersound'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flipperevents'] .blocklyText,
+[data-category='events'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.42), 1px -1px 0 rgba(0, 0, 0, 0.42),
+    -1px 1px 0 rgba(0, 0, 0, 0.42), 1px 1px 0 rgba(0, 0, 0, 0.42);
+}
+[data-category='operators'] .blocklyText{
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flippermotor'] .blocklyText,
+[data-category='flippermoremotor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.16), 1px -1px 0 rgba(0, 0, 0, 0.16),
+    -1px 1px 0 rgba(0, 0, 0, 0.16), 1px 1px 0 rgba(0, 0, 0, 0.16);
+}
+[data-category='flippermove'] .blocklyText,
+[data-category='flippermoremove'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.21), 1px -1px 0 rgba(0, 0, 0, 0.21),
+    -1px 1px 0 rgba(0, 0, 0, 0.21), 1px 1px 0 rgba(0, 0, 0, 0.21);
+}
+[data-category='flippercontrol'] .blocklyText,
+[data-category='control'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.39), 1px -1px 0 rgba(0, 0, 0, 0.39),
+    -1px 1px 0 rgba(0, 0, 0, 0.39), 1px 1px 0 rgba(0, 0, 0, 0.39);
+}
+[data-category='flippersensors'] .blocklyText,
+[data-category='flippermoresensors'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.37), 1px -1px 0 rgba(0, 0, 0, 0.37),
+    -1px 1px 0 rgba(0, 0, 0, 0.37), 1px 1px 0 rgba(0, 0, 0, 0.37);
+}
+[data-category='flippermusic'] .blocklyText,
+[data-category='weather'] .blocklyText,
+[data-category='linegraphmonitor'] .blocklyText,
+[data-category='bargraphmonitor'] .blocklyText,
+[data-category='displaymonitor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.27), 1px -1px 0 rgba(0, 0, 0, 0.27),
+    -1px 1px 0 rgba(0, 0, 0, 0.27), 1px 1px 0 rgba(0, 0, 0, 0.27);
+}
+.blocklyDropdownText {
+  fill: rgb(255, 255, 255) !important;
+}
+
+.blocklyEditableText &gt; .blocklyText:not(.blocklyDropdownText),
+.blocklyFlyoutButton &gt; .blocklyText {
+  text-shadow: none;
+}
+
+.blocklyNonEditableText &gt; text, .blocklyEditableText &gt; text {
+  fill: rgb(87, 94, 117);
+}
+.scratchCommentForeignObject {
+  background-color: #fff9d9;
+}
+.scratchCommentTextarea {
+  color: #a9983e;
+  background-color: #fff9d9;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.scratchCommentText {
+  font-size: 16px;
+  fill: #fff9d9;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+}
+.scratchCommentBody {
+  background-color: #fff9d9; }
+.scratchCommentTopBar {
+  fill: #fff2ae;
+  fill-opacity: 0.1}
+.scratchCommentRect {
+  fill: #fff2ae; }
+.scratchWorkspaceCommentBorder {
+  stroke: #fff2ae; }
+.scratchCommentTopBar ~ use, .scratchCommentTopBar ~ image {
+  opacity: 0.4; }
+.scratchCommentTarget {
+  display: none;
+}
+.scratchCommentResizeSE, .scratchCommentResizeSW {
+  fill: transparent;
+}
+.blocklyResizeLine {
+  stroke: #888;
+  stroke-width: 1;
+}
+.blocklyText{font-family:Arial,Helvetica,sans-serif!important;fill:#0a2335!important;text-shadow:none!important;font-weight:600;letter-spacing:-.5px}</style><defs><image height="12px" width="12px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAABYUlEQVR4AXyQTUsCYRSFh9cEZyBoMYlEwjAMtE0QRIQCo6UQQovWQUoiRjXLDPoHgtGmj3UfmxAkCYxEWplgFEZrZ9BFVlRmiDPdM2AgDMI9w73nOZc7vIzjODYrSROKxzM54/VO2QlMogyyTJbl8XVVlc5yubl8sbhUrlY3ypXKliXq4YGpqZSELHMZBr8ai136/P4LWVH2RVFURbd70xL18MDWEolTwTRdbD4cFpjDMU3nRtaY06n4AwGeXefzn91utzQyTZAyt3el0hejM51CoZA2TfOXfNsCo8yuq9//YQ+t1vd2PP6s6/qebZpMMGSQxbNyvmazvRgKneAs8aGCB4YMgLVwznF9odf7OMhkkoZhvAJA1FseGDLwrAU097reOcpmtcdaLYkZeqnXU/DAMEP/CxieGo33lWj0RtO0HVJ6ORK5ggc20NACmQYnCO2FYPCY/vvQ4Pk3y6PPoP4AAAD//xcquaEAAAAGSURBVAMADq2xHG7CEdgAAAAASUVORK5CYII=" id="3308f57c1c3b7dc0c1290ae0f8efdfc592828eb6"/><image height="40px" width="40px" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgaWQ9ImRzbUljb24iPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgMikiIGlkPSJJY29uLzQ4L21vdG9yIiBzdHJva2Utd2lkdGg9IjEiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PGNpcmNsZSBpZD0iQmciIGZpbGw9IiNGRkYiIGN4PSIyMiIgY3k9IjIyIiByPSIyMSIvPjxwYXRoIGQ9Ik0yMiAwYzEyLjE1IDAgMjIgOS44NSAyMiAyMnMtOS44NSAyMi0yMiAyMlMwIDM0LjE1IDAgMjIgOS44NSAwIDIyIDB6bTAgMS41QzEwLjY5NiAxLjUgMS41IDEwLjY5NiAxLjUgMjJTMTAuNjk2IDQyLjUgMjIgNDIuNSA0Mi41IDMzLjMwNCA0Mi41IDIyIDMzLjMwNCAxLjUgMjIgMS41em0wIDI2Ljc1YTUuNzUgNS43NSAwIDExMCAxMS41IDUuNzUgNS43NSAwIDAxMC0xMS41em0tMTItMTJhNS43NSA1Ljc1IDAgMTEwIDExLjUgNS43NSA1Ljc1IDAgMDEwLTExLjV6bTI0IDBhNS43NSA1Ljc1IDAgMTEwIDExLjUgNS43NSA1Ljc1IDAgMDEwLTExLjV6bS0xMi4xMzIgMS43NTdsLjExNi0uMDA3YTEgMSAwIDAxLjk5NC44ODNsLjAwNi4xMTd2MS45N0gyNWExIDEgMCAwMS45OTMuODg0bC4wMDcuMTE3YTEgMSAwIDAxLS44ODMuOTkzbC0uMTE3LjAwNy0yLjAxNi0uMDAxVjI1YTEgMSAwIDAxLS44ODMuOTkzbC0uMTE3LjAwN2ExIDEgMCAwMS0uOTkzLS44ODNMMjAuOTg0IDI1di0yLjAzaC0yLjAxNWExIDEgMCAwMS0uOTkzLS44ODNsLS4wMDctLjExNmExIDEgMCAwMS44ODMtLjk5NGwuMTE3LS4wMDYgMi4wMTUtLjAwMVYxOWExIDEgMCAwMS44ODQtLjk5M2wuMTE2LS4wMDd6TTIyIDQuMjVhNS43NSA1Ljc1IDAgMTEwIDExLjUgNS43NSA1Ljc1IDAgMDEwLTExLjV6IiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9IiMwMDc4Q0MiLz48L2c+PC9zdmc+" id="e5349cb807d401c372ed132c057a170bc9cbb96f"/></defs><g data-id="guD.2X,S|1Z?x,^*.phU" class="blocklyDraggable" data-shapes="stack" data-category="flippermotor"><path class="blocklyPath blocklyBlockBackground" stroke="#0062A6" fill="#0090F5" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 247.07870483398438 a 4,4 0 0,1 4,4 v 48  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id=",pwjYIq(z[JB*A#qO|}l" data-shapes="argument round" transform="translate(65,12)"><path class="blocklyPath blocklyBlockBackground" stroke="#0062A6" fill="#0078CC" fill-opacity="1" d="m 0,0 m 16,0 H 78.47685241699219 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 2) " style="cursor: default;"><text class="blocklyText blocklyDropdownText" x="29.238426208496094" y="16" dominant-baseline="middle" dy="0" text-anchor="middle">D+C+E</text><use xlink:href="#3308f57c1c3b7dc0c1290ae0f8efdfc592828eb6" transform="translate(62.47685241699219,11)"/></g></g><g transform="translate(8, 12) "><use xlink:href="#e5349cb807d401c372ed132c057a170bc9cbb96f"/></g><g transform="translate(56, 8) "><line stroke="#0078CC" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><path class="blocklyPath" style="visibility: hidden" d="" fill="#0062A6"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="37.800926208496094" transform="translate(167.4768524169922, 28) ">stop motor</text></g></svg>
