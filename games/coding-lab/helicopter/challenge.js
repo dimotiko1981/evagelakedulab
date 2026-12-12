@@ -88,21 +88,58 @@ $('zoom-blocks').onclick=()=>{const on=document.body.classList.toggle('block-zoo
 const progressKey='evagelak-edulab-challenge-helicopter-v1';
 const missionIds=['build','simulate','debug'];
 const missionNames={build:'Συνθέτω',simulate:'Δοκιμάζω',debug:'Βρες το λάθος'};
-let missions=new Set();let progressSaved=true;let sessionAward=false;
+let missions=new Set();let progressSaved=true;let sessionAward=false;let rewardPanelOpen=false;
 try{const raw=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(raw))missions=new Set(raw.filter(x=>missionIds.includes(x)));}catch(e){progressSaved=false;}
 function albumOwns(){return Boolean(window.EduLabBadges?.unlocked('robotic-helicopter'));}
+function setRewardPanel(open,{focusClose=false,scrollIntoView=false}={}){
+ rewardPanelOpen=Boolean(open);
+ const earned=albumOwns()||sessionAward||missions.size===missionIds.length;
+ $('helicopter-reward').hidden=!(earned&&rewardPanelOpen);
+ const shell=$('reward-shell');
+ shell?.setAttribute('aria-expanded',String(earned&&rewardPanelOpen));
+ const close=$('reward-close');
+ if(close)close.setAttribute('aria-expanded',String(earned&&rewardPanelOpen));
+ if(earned&&rewardPanelOpen&&scrollIntoView){$('helicopter-reward').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ if(earned&&rewardPanelOpen&&focusClose){setTimeout(()=>close?.focus({preventScroll:true}),40);}
+}
+function bindRewardToggle(){
+ const shell=$('reward-shell');
+ if(!shell||shell.dataset.bound==='1')return;
+ shell.dataset.bound='1';
+ const activate=()=>{const earned=shell.getAttribute('aria-disabled')!=='true';if(!earned)return;setRewardPanel(!rewardPanelOpen,{focusClose:rewardPanelOpen?false:true,scrollIntoView:true});};
+ shell.addEventListener('click',activate);
+ shell.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+ $('reward-close')?.addEventListener('click',()=>{setRewardPanel(false);shell.focus({preventScroll:true});});
+}
 function renderReward(){
  const count=missions.size, all=count===missionIds.length;
  if(all&&!albumOwns()&&window.EduLabBadges){window.EduLabBadges.award('robotic-helicopter',count,missionIds.length);sessionAward=true;}
  const owned=albumOwns(), earned=owned||sessionAward||all;
+ const shell=$('reward-shell');
  $('reward-count').textContent=count+'/3';$('reward-meter').value=count;
  document.querySelectorAll('[data-reward-step]').forEach(x=>{const done=missions.has(x.dataset.rewardStep);x.classList.toggle('done',done);x.textContent=(done?'✓ ':'○ ')+missionNames[x.dataset.rewardStep];});
  $('reward-status').textContent=earned?(owned?'Η συλλεκτική κάρτα βρίσκεται στο άλμπουμ σου!':'Η κάρτα ξεκλειδώθηκε για αυτή την επίσκεψη.'):'Η συλλεκτική κάρτα είναι κλειδωμένη.';
  if(!progressSaved)$('reward-status').textContent+=' Η πρόοδος δεν μπορεί να αποθηκευτεί σε αυτόν τον browser.';
- $('reward-jump').hidden=!earned;$('helicopter-reward').hidden=!earned;window.flightRewardUpdate?.(missions.size,earned);
- if(earned){if(!$('reward-image').hasAttribute('src'))$('reward-image').src='../../../assets/images/cards/robotic-helicopter-level2.webp';$('reward-message').textContent=all?'Συγχαρητήρια! Ολοκλήρωσες και τις τρεις αποστολές του Ελικοπτέρου.':'Η κάρτα σου είχε ήδη κερδηθεί. Μπορείς να ολοκληρώσεις και το Challenge!';$('reward-storage-note').textContent=owned?'Η κάρτα είναι αποθηκευμένη στο συλλεκτικό άλμπουμ αυτού του browser.':'Δεν ήταν δυνατή η αποθήκευση στο άλμπουμ. Μπορείς να κατεβάσεις την κάρτα τώρα.';}
+ $('reward-jump').hidden=!earned;
+ if(shell){
+   shell.classList.toggle('earned',earned);
+   shell.classList.toggle('locked',!earned);
+   shell.setAttribute('aria-disabled',String(!earned));
+   shell.setAttribute('title',earned?'Πάτησε για να δεις / κρύψεις τη συλλεκτική κάρτα.':'Ολοκλήρωσε τις 3 αποστολές για να δεις την κάρτα.');
+ }
+ const rewardTitle=$('reward-progress-title');
+ if(rewardTitle)rewardTitle.textContent=earned?'Δες την κάρτα':'Κάρτα LEVEL 2';
+ window.flightRewardUpdate?.(missions.size,earned);
+ if(earned){
+   if(!$('reward-image').hasAttribute('src'))$('reward-image').src='../../../assets/images/cards/robotic-helicopter-level2.webp';
+   $('reward-message').textContent=all?'Συγχαρητήρια! Ολοκλήρωσες και τις τρεις αποστολές του Ελικοπτέρου.':'Η κάρτα σου είχε ήδη κερδηθεί. Μπορείς να ολοκληρώσεις και το Challenge!';
+   $('reward-storage-note').textContent=owned?'Η κάρτα είναι αποθηκευμένη στο συλλεκτικό άλμπουμ αυτού του browser.':'Δεν ήταν δυνατή η αποθήκευση στο άλμπουμ. Μπορείς να κατεβάσεις την κάρτα τώρα.';
+ }
+ if(!earned)rewardPanelOpen=false;
+ setRewardPanel(rewardPanelOpen);
+ bindRewardToggle();
 }
-function completeMission(id){if(!missionIds.includes(id))return;const wasAll=missions.size===3;missions.add(id);try{const old=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(old))old.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));localStorage.setItem(progressKey,JSON.stringify([...missions]));progressSaved=true;}catch(e){progressSaved=false;}renderReward();if(!wasAll&&missions.size===3){window.flightPrizeOpen?.();$('helicopter-reward').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
+function completeMission(id){if(!missionIds.includes(id))return;const wasAll=missions.size===3;missions.add(id);try{const old=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(old))old.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));localStorage.setItem(progressKey,JSON.stringify([...missions]));progressSaved=true;}catch(e){progressSaved=false;}renderReward();if(!wasAll&&missions.size===3){window.flightPrizeOpen?.();setRewardPanel(false);$('reward-shell')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
 renderReward();window.addEventListener('storage',e=>{if(e.key===progressKey){try{const raw=JSON.parse(e.newValue||'[]');if(Array.isArray(raw))raw.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));}catch(_){}renderReward();}else if(e.key==='evagelak-edulab-badges-v1')renderReward();});
 
 const flightKey='evagelak-edulab-challenge-helicopter-flight-v1';

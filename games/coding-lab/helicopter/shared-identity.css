@@ -267,3 +267,57 @@ body.flight-experience .heli-guide-soft,body.flight-experience .heli-guide-hero-
  body.flight-experience #build .bin{padding:12px}
  body.flight-experience #build .bin-heading h3{font-size:15px}
 }
+
+
+/* ===== Reward button / card toggle fixes ===== */
+body.flight-experience #helicopter .cl-actions .btn:disabled,
+body.flight-experience #helicopter .primary:disabled,
+body.flight-experience #helicopter .gold:disabled,
+body.flight-experience #helicopter .soft:disabled{
+  opacity:1!important;
+  background:#d3e2ea!important;
+  color:#5e798b!important;
+  border-color:#d3e2ea!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+body.flight-experience #helicopter .cl-actions .btn:disabled span{background:#ffffff40;color:inherit}
+
+body.flight-experience #reward-shell{
+  cursor:default;
+  user-select:none;
+  transition:background .18s, box-shadow .18s, border-color .18s, transform .15s;
+}
+body.flight-experience #reward-shell[aria-disabled='false']{cursor:pointer}
+body.flight-experience #reward-shell.locked{background:#fffaf0;border-color:#ecd7a6}
+body.flight-experience #reward-shell.earned{
+  background:linear-gradient(180deg,#ffe99a 0%, #ffd453 100%);
+  border-color:#e2b33a;
+  box-shadow:0 3px 0 #cb8610,0 8px 18px #d79b1826;
+  color:#3a2b0c;
+}
+body.flight-experience #reward-shell.earned .reward-progress-head h2,
+body.flight-experience #reward-shell.earned .reward-progress-head>strong{color:#3a2b0c!important}
+body.flight-experience #reward-shell .reward-card-teaser{
+  width:36px;height:36px;align-self:center;display:grid;place-items:center;
+}
+body.flight-experience #reward-shell .reward-toggle-icon{
+  display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  background:#18344c;color:#ffda46;font-size:17px;line-height:1;
+  box-shadow:inset 0 0 0 2px #f6dea0;
+}
+body.flight-experience #reward-shell .reward-progress-head h2{white-space:nowrap}
+body.flight-experience #reward-shell.earned:hover{filter:brightness(1.03);transform:translateY(-1px)}
+body.flight-experience #reward-shell[aria-expanded='true']{box-shadow:0 3px 0 #cb8610,0 10px 22px #d79b1833,inset 0 0 0 2px #fff0b8}
+
+body.flight-experience #helicopter-reward[hidden]{display:none!important}
+body.flight-experience .helicopter-reward:not([hidden]){margin-top:18px}
+body.flight-experience .reward-panel-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}
+body.flight-experience .reward-close{min-height:40px!important;padding:10px 14px!important}
+body.flight-experience .reward-close.soft{background:#eaf3f8!important;color:#193e5b!important}
+body.flight-experience .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+@media(max-width:850px){
+  body.flight-experience #reward-shell{width:100%;min-width:0}
+  body.flight-experience #reward-shell .reward-progress-head h2{font-size:14px!important}
+}
