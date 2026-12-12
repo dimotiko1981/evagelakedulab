@@ -83,12 +83,6 @@
   };
   // Interactive earned-card badge: same replay action as the Boxer reward button.
   const rewardBadge=document.querySelector('.flight-experience .reward-progress');
-  const rewardReopen=document.createElement('button');
-  rewardReopen.type='button';rewardReopen.id='reward-reopen';rewardReopen.hidden=true;
-  rewardReopen.setAttribute('aria-label','Δες την ασημένια κάρτα LEVEL 2');
-  rewardReopen.title='Δες την κάρτα σου';
-  rewardBadge?.append(rewardReopen);
-  rewardReopen.addEventListener('click',()=>window.flightPrizeOpen?.());
   const prizeModal=$('flight-prize');
   const confettiLayer=document.createElement('div');confettiLayer.className='silver-confetti';
   confettiLayer.setAttribute('aria-hidden','true');prizeModal?.append(confettiLayer);
@@ -119,10 +113,9 @@
   }
   prizeModal?.addEventListener('close',clearConfetti);
   window.flightRewardUpdate = (completed,earned) => {
-    rewardReopen.hidden=!earned;
     rewardBadge?.classList.toggle('is-earned',earned);
     const title=$('reward-progress-title');
-    if(title)title.textContent=earned?'Δες την κάρτα ↗':'Κάρτα LEVEL 2';
+    if(title)title.textContent=earned?'Δες την κάρτα':'Κάρτα LEVEL 2';
     document.querySelectorAll('.flight-experience [data-tab]').forEach(btn=>{
       const marker=document.querySelector('[data-reward-step="'+btn.dataset.tab+'"]');
       btn.classList.toggle('is-done',Boolean(marker?.classList.contains('done')));
@@ -168,7 +161,7 @@
   const style=document.createElement('style');style.textContent='.flight-guide-link{display:inline-flex;margin:5px 0 0;color:#a1edf0;font-size:12px;font-weight:800;text-underline-offset:4px}.flight-guide-link:hover{color:#ffda8b}';
   document.head.append(style);
   document.querySelector('#build .mission-section-intro')?.insertAdjacentElement('afterend',guide);
-  window.flightRewardUpdate(document.querySelectorAll('[data-reward-step].done').length, !$('helicopter-reward').hidden);
+  window.flightRewardUpdate(document.querySelectorAll('[data-reward-step].done').length, $('reward-shell')?.getAttribute('aria-disabled')==='false');
   // Initial values are read from the existing simulation; no duplicate state machine.
   window.flightVisualUpdate({phase:'wait',distance:5,color:'clear',ready:false,a:0,b:0});
 })();
