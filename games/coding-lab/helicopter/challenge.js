@@ -7,8 +7,71 @@ function show(id){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.tab));document.querySelectorAll('[data-go]').forEach(t=>t.onclick=()=>show(t.dataset.go));
 const labels={'green':'Περίμενε πράσινο στο F','speed-a':'Ταχύτητα κινητήρα A: 20%','speed-b':'Ταχύτητα κινητήρα B: 30%','start-a':'Εκκίνηση A δεξιόστροφα','start-b':'Εκκίνηση B δεξιόστροφα'};
 const correct=['green','speed-a','speed-b','start-a','start-b'];const shuffled=['start-b','speed-a','green','start-a','speed-b'];let order=[];
-function makeBlock(id,placed,i){let b=document.createElement('button');b.type='button';b.className='block-choice';b.dataset.block=id;b.setAttribute('aria-label',(placed?'Αφαίρεσε: ':'Πρόσθεσε: ')+labels[id]);if(placed){let n=document.createElement('span');n.className='step-number';n.textContent='Εντολή '+(i+1);b.append(n);}let im=document.createElement('img');im.src='blocks/'+id+'.svg?v=5-readable';im.alt=labels[id];const view=document.createElement('div');view.className='block-viewport';view.append(im);b.append(view);const note=document.createElement('small');note.className='block-label';note.textContent=labels[id];b.append(note);b.onclick=()=>{order=placed?order.filter(k=>k!==id):[...order,id];renderBuild();};return b;}
-function renderBuild(){ $('pool').replaceChildren(...shuffled.filter(k=>!order.includes(k)).map(k=>makeBlock(k,false)));$('stack').replaceChildren(...order.map((k,i)=>makeBlock(k,true,i)));if(!order.length){let p=document.createElement('p');p.className='empty-stack';p.textContent='Πρόσθεσε την πρώτη εντολή.';$('stack').append(p);} $('count').textContent=order.length+'/5';$('check').disabled=order.length!==5;$('build-feedback').textContent='';$('to-sim').hidden=true;}
+// Ordered program: the same blocks may be moved at any time before checking.
+// Move controls work with keyboard, mouse, and tablets; the drag grip accepts pointer gestures.
+function moveBlock(from,to){
+ if(from<0||to<0||from>=order.length||to>=order.length||from===to)return;
+ const [item]=order.splice(from,1);order.splice(to,0,item);
+ renderBuild();
+ const status=$('reorder-feedback');
+ if(status)status.textContent=`Η εντολή «${labels[item]}» μετακινήθηκε στη θέση ${to+1}.`;
+}
+function makeBlock(id,placed,i){
+ const b=document.createElement('button');b.type='button';b.className='block-choice';
+ b.dataset.block=id;
+ b.setAttribute('aria-label',(placed?'Αφαίρεσε: ':'Πρόσθεσε: ')+labels[id]);
+ if(placed){const n=document.createElement('span');n.className='step-number';n.textContent='Εντολή '+(i+1);b.append(n);}
+ const im=document.createElement('img');im.src='blocks/'+id+'.svg?v=5-readable';im.alt=labels[id];
+ const view=document.createElement('div');view.className='block-viewport';view.append(im);b.append(view);
+ const note=document.createElement('small');note.className='block-label';note.textContent=labels[id];b.append(note);
+ b.onclick=()=>{order=placed?order.filter(k=>k!==id):[...order,id];renderBuild();};
+ if(!placed)return b;
+ const row=document.createElement('div');row.className='stack-entry';row.dataset.block=id;row.append(b);
+ const actions=document.createElement('div');actions.className='stack-reorder-controls';actions.setAttribute('aria-label','Μετακίνηση της εντολής');
+ const up=document.createElement('button');up.type='button';up.className='stack-move';up.textContent='↑';
+ up.title='Μετακίνηση πάνω';up.setAttribute('aria-label',`Μετακίνησε την εντολή ${i+1} πάνω`);up.disabled=i===0;
+ up.onclick=()=>moveBlock(order.indexOf(id),order.indexOf(id)-1);
+ const grip=document.createElement('button');grip.type='button';grip.className='stack-grip';grip.textContent='⋮⋮';
+ grip.title='Σύρε για αλλαγή σειράς';grip.setAttribute('aria-label',`Σύρε την εντολή ${i+1} για αλλαγή σειράς`);
+ installDrag(grip,row,id);
+ const down=document.createElement('button');down.type='button';down.className='stack-move';down.textContent='↓';
+ down.title='Μετακίνηση κάτω';down.setAttribute('aria-label',`Μετακίνησε την εντολή ${i+1} κάτω`);down.disabled=i===order.length-1;
+ down.onclick=()=>moveBlock(order.indexOf(id),order.indexOf(id)+1);
+ actions.append(up,grip,down);row.append(actions);return row;
+}
+function installDrag(grip,row,id){
+ let dragging=null;
+ function findTarget(x,y){const el=document.elementFromPoint(x,y);const match=el?.closest?.('#stack .stack-entry');return match?.dataset.block||null;}
+ function highlight(target){document.querySelectorAll('#stack .stack-entry').forEach(el=>el.classList.toggle('stack-drop-target',Boolean(target&&el.dataset.block===target&&target!==id)));}
+ function cleanup(){row.classList.remove('stack-dragging');highlight(null);dragging=null;}
+ grip.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  dragging={pointerId:e.pointerId,to:id};row.classList.add('stack-dragging');
+  grip.setPointerCapture?.(e.pointerId);e.preventDefault();
+ });
+ grip.addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==dragging.pointerId)return;
+  const target=findTarget(e.clientX,e.clientY);if(target)dragging.to=target;
+  highlight(target||null);
+ });
+ grip.addEventListener('pointerup',e=>{
+  if(!dragging||e.pointerId!==dragging.pointerId)return;
+  const to=findTarget(e.clientX,e.clientY)||dragging.to;
+  const fromIndex=order.indexOf(id),toIndex=order.indexOf(to);
+  cleanup();if(fromIndex>=0&&toIndex>=0&&fromIndex!==toIndex)moveBlock(fromIndex,toIndex);
+  else grip.focus();
+ });
+ grip.addEventListener('pointercancel',cleanup);
+ grip.addEventListener('lostpointercapture',()=>{if(dragging)cleanup();});
+}
+function renderBuild(){
+ $('pool').replaceChildren(...shuffled.filter(k=>!order.includes(k)).map(k=>makeBlock(k,false)));
+ $('stack').replaceChildren(...order.map((k,i)=>makeBlock(k,true,i)));
+ if(!order.length){const p=document.createElement('p');p.className='empty-stack';p.textContent='Πρόσθεσε την πρώτη εντολή.';$('stack').append(p);}
+ $('count').textContent=order.length+'/5';$('check').disabled=order.length!==5;
+ $('build-feedback').textContent='';$('build-feedback').dataset.correct='';$('to-sim').hidden=true;
+ if($('reorder-feedback'))$('reorder-feedback').textContent='';
+}
 $('check').onclick=()=>{let good=order.join()===correct.join();$('build-feedback').dataset.correct=String(good);$('build-feedback').textContent=good?'Σωστά! Αναπαρήγαγες την ακολουθία εκκίνησης του πραγματικού προγράμματος.':'Η σειρά διαφέρει από το πραγματικό πρόγραμμα. Ξεκίνα με την αναμονή πράσινου, μετά όρισε A και B και ενεργοποίησέ τα με τη σειρά.';$('to-sim').hidden=!good;if(good)completeMission('build');};$('reset-build').onclick=()=>{order=[];renderBuild();};$('to-sim').onclick=()=>show('simulate');renderBuild();
 const states={wait:{title:'Αναμονή',a:0,b:0,m:'9000909090009000909090009',power:'#ff000c',note:'Περιμένει πράσινο χρώμα στη θύρα F.'},start:{title:'Εκκίνηση ελίκων',a:20,b:30,m:'0090009990909090090000900',power:'#00cb54',note:'Περιμένει απόσταση μεγαλύτερη από 20 cm.'},flight:{title:'Πτήση',a:100,b:100,m:'0090009990999990999000900',power:'#00cb54',note:'Αναμονή 3 δευτερολέπτων πριν τον έλεγχο προσγείωσης.'},landing:{title:'Προσγείωση',a:15,b:20,m:'0090000900909090999000900',power:'#ffe360',note:'Περιμένει απόσταση μικρότερη από 8 cm.'},landed:{title:'Τερματισμός ελίκων',a:0,b:0,m:'0000000009000909090009000',power:'#00a845',note:'Μετά από 1 δευτερόλεπτο, επιστρέφει στην αρχή του forever.'},emergency:{title:'Emergency Stop',a:0,b:0,m:'9000909090009000909090009',power:'#ff000c',note:'Η κύρια ακολουθία έχει διακοπεί. Το πράσινο δεν την επανεκκινεί. Χρειάζεται επανεκκίνηση.'}};
 let phase='wait',distance=5,color='clear',ready=false,timer=null;

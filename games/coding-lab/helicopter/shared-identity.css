@@ -155,3 +155,46 @@ body.flight-experience .reward-progress #reward-count{font-variant-numeric:tabul
 /* Last contrast pass in the shared light mission panels. */
 body.flight-experience #simulate .flight-disclaimer{color:#527083!important;}
 body.flight-experience .flight-mission-check .hint{color:#d4eef5}
+
+/* Helicopter build: isolate step labels from the global home-page .step-number
+   rule (position:absolute; top/right), which caused yellow text to leak out of cards. */
+body.lesson-page.flight-experience #build .step-number{
+ position:static!important;inset:auto!important;display:block;width:auto;z-index:auto;
+ margin:0;padding:0;transform:none;line-height:1.35;
+}
+/* Reorder toolbar: consistent with the site's light training panels. */
+body.flight-experience #build #stack .stack-entry{
+ display:grid;grid-template-columns:minmax(0,1fr) 35px;align-items:stretch;gap:6px;min-width:0;
+ border-radius:11px;transition:box-shadow .16s,background .16s;
+}
+body.flight-experience #build #stack .stack-entry .block-choice{width:100%;min-width:0;}
+body.flight-experience #build #stack .stack-reorder-controls{
+ display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;
+}
+body.flight-experience #build #stack .stack-reorder-controls button{
+ display:grid;place-items:center;min-height:30px;width:35px;padding:0;border-radius:7px;
+ background:#e9f4f9;color:#13445d;border:1px solid #aacad9;font:inherit;
+ font-size:17px;font-weight:850;cursor:pointer;line-height:1;touch-action:manipulation;
+}
+body.flight-experience #build #stack .stack-reorder-controls button:hover:not(:disabled){background:#d4eef5;border-color:#65a7c2;}
+body.flight-experience #build #stack .stack-reorder-controls button:focus-visible{outline:3px solid #e4ad43;outline-offset:1px;}
+body.flight-experience #build #stack .stack-reorder-controls button:disabled{opacity:.33;cursor:not-allowed;}
+body.flight-experience #build #stack .stack-reorder-controls .stack-grip{font-size:19px;cursor:grab;touch-action:none;user-select:none;}
+body.flight-experience #build #stack .stack-reorder-controls .stack-grip:active{cursor:grabbing;}
+body.flight-experience #build #stack .stack-entry.stack-dragging{opacity:.6;}
+body.flight-experience #build #stack .stack-entry.stack-drop-target{outline:2px solid #e6b747;outline-offset:2px;background:#d1f6fc19;}
+body.flight-experience #build .reorder-feedback{font-size:12px;min-height:1.3em;color:#b8e3f2;margin:5px 0 0;}
+@media(max-width:680px){
+ body.flight-experience #build #stack .stack-entry{grid-template-columns:minmax(0,1fr) 34px;gap:4px;}
+ body.flight-experience #build #stack .stack-reorder-controls button{width:34px;min-height:30px;}
+}
+
+/* On narrow phones show full-size readable LEGO blocks instead of squeezing both
+   workspaces into 2 columns. Tablets retain the approved two-column layout. */
+@media(max-width:600px){
+ body.flight-experience #build .build-grid{grid-template-columns:minmax(0,1fr);gap:12px;}
+ body.flight-experience #build .build-grid>div{padding:12px;}
+ body.flight-experience #build #stack{padding:9px;}
+ body.flight-experience #build .build-grid h3{font-size:15px;}
+ body.flight-experience #build .build-grid .hint{font-size:12px;}
+}
