@@ -408,7 +408,9 @@
   let visible=true;
   function loop(now){
     anim=0;
-    if(document.hidden||!artReady)return;
+    // Freeze the animated ring while a modal is open. Repainting a live canvas
+    // underneath a blurred dialog backdrop can cause visible flicker/jitter.
+    if(document.hidden||!artReady||document.querySelector('#boxer dialog[open]'))return;
     const playing=tab==='simulate'&&active();
     if(playing)update(now);
     if(now-lastDraw>=(playing?14:38) || !active()&&playing){
@@ -434,7 +436,9 @@
     if(id==='simulate')fitGame();
   }
   function openDialog(id){
-    pause();$(id).showModal();
+    pause();
+    if(anim){cancelAnimationFrame(anim);anim=0;}
+    $(id).showModal();
     if(id==='guide'){$('guide').scrollTop=0;$('scroll-code').scrollTop=0;$('scroll-code').scrollLeft=0}
     if(id==='prize'){
       [523,659,784,1046].forEach((hz,i)=>tone(hz,.51,i*.13));
@@ -453,6 +457,8 @@
   all('[data-go]').forEach(btn=>btn.onclick=()=>{btn.closest('dialog')?.close();show(btn.dataset.go)});
   all('[data-guide]').forEach(btn=>btn.onclick=()=>openDialog('guide'));
   all('#boxer .close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  // Resume the ring only after the overlay closes, including Escape and backdrop dismissal.
+  all('#boxer dialog').forEach(dialog=>dialog.addEventListener('close',kick));
   $('reward').onclick=()=>openDialog(done.size===3?'prize':'road');
   $('scale').onclick=()=>{
     const large=$('scroll-code').classList.toggle('large');

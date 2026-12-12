@@ -170,7 +170,7 @@ body:has(dialog[open]){overflow:hidden}
 .prize-body{display:flex;align-items:center;gap:32px;padding:40px}
 .foil{position:relative;width:45%;flex-shrink:0;overflow:hidden;border-radius:6%;box-shadow:0 10px 30px #0008;transform:rotate(-4deg)}
 .foil:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8,transparent 65%);transform:translateX(-140%)}
-#prize[open] .foil:after{animation:shine 3.8s .2s infinite}
+#prize[open] .foil:after{animation:shine 1.9s .2s 1 both}
 @keyframes shine{0%{transform:translateX(-140%)}50%,100%{transform:translateX(140%)}}
 #boxer #prize-title{margin:12px 0;font-size:clamp(24px,3.2vw,36px);line-height:1.15}
 #boxer #prize p{color:#d4e4f5;margin-bottom:14px}
@@ -348,3 +348,9 @@ body:has(dialog[open]){overflow:hidden}
  #boxer #slots .slot-actions .slot-grip{font-size:19px}
  #boxer #slots .slot-entry .slot-btn{min-height:83px}
 }
+
+/* Prize overlay stability: keep the card on a stable compositing layer.
+   The shine still plays once; the confetti and award melody are unchanged. */
+#boxer #prize::backdrop{background:#03132ee0;backdrop-filter:none}
+#boxer #prize .foil{backface-visibility:hidden;transform:rotate(-4deg) translateZ(0)}
+#boxer #prize .foil::after{pointer-events:none;backface-visibility:hidden;will-change:transform}
