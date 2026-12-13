@@ -429,6 +429,160 @@
 }
 @media(prefers-reduced-motion:reduce){#main-menu .nav-link,#main-menu .nav-option,#main-menu .nav-chevron{transition:none!important}}
 </style>
+
+<style id="homepage-button-system-v7">
+/* Professional button system — same restrained language as the navigation dropdowns. */
+:root{
+  --ui-btn-bg:#ffffff;
+  --ui-btn-border:#cad9de;
+  --ui-btn-text:#294654;
+  --ui-btn-hover:#f4f8f9;
+  --ui-btn-hover-text:#096b7d;
+  --ui-btn-active:#ebf4f5;
+  --ui-btn-shadow:0 1px 2px rgba(23,57,74,.04);
+}
+
+/* Main CTA links and utility buttons */
+.workshop-action,
+.btn.btn-academy-home,
+.workshop-reset,
+.workshop-page-btn,
+.modal-done,
+.workshop-modal .modal-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 14px;
+  border:1px solid var(--ui-btn-border);
+  border-radius:4px;
+  background:var(--ui-btn-bg);
+  color:var(--ui-btn-text);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.35;
+  letter-spacing:0;
+  text-decoration:none;
+  box-shadow:var(--ui-btn-shadow);
+  transform:none;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.workshop-action:hover,
+.btn.btn-academy-home:hover,
+.workshop-reset:hover,
+.workshop-page-btn:hover,
+.modal-done:hover,
+.workshop-modal .modal-close:hover{
+  background:var(--ui-btn-hover);
+  color:var(--ui-btn-hover-text);
+  border-color:var(--ui-btn-border);
+  box-shadow:0 3px 10px rgba(23,57,74,.08);
+  transform:none;
+}
+.workshop-action:focus-visible,
+.btn.btn-academy-home:focus-visible,
+.workshop-reset:focus-visible,
+.workshop-page-btn:focus-visible,
+.modal-done:focus-visible,
+.workshop-modal .modal-close:focus-visible,
+.workshops-section .filters .filter-chip:focus-visible,
+#main-menu .nav-link:focus-visible,
+#main-menu .nav-option:focus-visible,
+#main-menu .nav-choice>summary:focus-visible{
+  outline:2px solid #087e94;
+  outline-offset:2px;
+}
+
+/* Keep CTA arrow compact */
+.workshop-action span[aria-hidden="true"],
+.btn.btn-academy-home span[aria-hidden="true"]{font-size:14px;line-height:1;opacity:.8}
+
+/* Pagination and reset */
+.workshop-pagination{gap:10px}
+.workshop-page-btn[disabled],
+.workshop-reset[disabled]{opacity:.5;cursor:not-allowed;background:#fbfcfc;color:#80939d;box-shadow:none}
+.workshop-page-btn[disabled]:hover,
+.workshop-reset[disabled]:hover{background:#fbfcfc;color:#80939d;box-shadow:none}
+
+/* Filter chips use the same design language, just smaller and grouped */
+.workshops-section .filters{
+  gap:6px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.workshops-section .filters .filter-chip{
+  min-height:40px;
+  padding:10px 14px;
+  border:1px solid var(--ui-btn-border);
+  border-radius:4px;
+  background:var(--ui-btn-bg);
+  color:var(--ui-btn-text);
+  font-size:13px;
+  font-weight:650;
+  box-shadow:var(--ui-btn-shadow);
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.workshops-section .filters .filter-chip:hover{
+  background:var(--ui-btn-hover);
+  color:var(--ui-btn-hover-text);
+  border-color:var(--ui-btn-border);
+  box-shadow:0 3px 10px rgba(23,57,74,.08);
+}
+.workshops-section .filters .filter-chip.active,
+.workshops-section .filters .filter-chip[aria-pressed="true"]{
+  background:var(--ui-btn-active);
+  color:var(--ui-btn-hover-text);
+  border-color:#b9ced5;
+  box-shadow:inset 0 0 0 1px rgba(8,126,148,.03),0 2px 8px rgba(23,57,74,.06);
+  font-weight:700;
+}
+
+/* Special handling for the close button */
+.workshop-modal .modal-close{
+  width:40px;
+  min-width:40px;
+  padding:0;
+  font-size:20px;
+  font-weight:500;
+}
+
+/* Mobile menu trigger should stay simple but aligned */
+.menu-toggle{
+  border:1px solid var(--ui-btn-border);
+  border-radius:4px;
+  background:#fff;
+  box-shadow:var(--ui-btn-shadow);
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.menu-toggle:hover{background:var(--ui-btn-hover);border-color:var(--ui-btn-border);box-shadow:0 3px 10px rgba(23,57,74,.08)}
+.menu-toggle:focus-visible{outline:2px solid #087e94;outline-offset:2px}
+
+/* Small spacing fixes */
+.section-card .btn.btn-academy-home{margin-top:2px}
+
+@media(max-width:900px){
+  .workshop-action,
+  .btn.btn-academy-home,
+  .workshop-reset,
+  .workshop-page-btn,
+  .modal-done,
+  .workshops-section .filters .filter-chip{min-height:44px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .workshop-action,
+  .btn.btn-academy-home,
+  .workshop-reset,
+  .workshop-page-btn,
+  .modal-done,
+  .workshop-modal .modal-close,
+  .workshops-section .filters .filter-chip,
+  .menu-toggle{transition:none!important}
+}
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
