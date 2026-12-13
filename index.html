@@ -583,6 +583,32 @@
 }
 </style>
 
+<style id="homepage-filter-state-fix-v8">
+/* Same border and padding in every state; remove legacy overlapping tick. */
+#workshops .filters .filter-chip,
+#workshops .filters .filter-chip:hover,
+#workshops .filters .filter-chip.active,
+#workshops .filters .filter-chip[aria-pressed="true"] {
+  border:1px solid #cad9de;
+  border-radius:4px;
+  padding:10px 14px;
+  font-weight:650;
+  box-shadow:none;
+  text-shadow:none;
+  transform:none;
+}
+#workshops .filters .filter-chip.active,
+#workshops .filters .filter-chip[aria-pressed="true"] {
+  background:#eaf4f5;
+  border:1px solid #9dbfc6;
+  color:#096b7d;
+}
+#workshops .filters .filter-chip::before,
+#workshops .filters .filter-chip::after {
+  content:none;
+  display:none;
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
