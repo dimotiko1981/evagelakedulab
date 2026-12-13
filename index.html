@@ -371,14 +371,16 @@
   @media(prefers-reduced-motion:reduce){.album-card-track{animation:none!important;transform:none!important}.album-card-marquee{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.album-card-group[aria-hidden="true"]{display:none}.homepage-collectible-card{transition:none}}
 </style>
     <style id="coding-home-intro-style">
-    #programming-games .coding-preview{width:100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0;perspective:none}
-    #programming-games .lab-tile{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:clamp(12px,2vw,20px);background:#17384b;border:1px solid #416373;border-radius:14px;color:#fff;text-decoration:none;box-shadow:0 6px 16px #00101e33}
-    #programming-games .lab-tile:hover,#programming-games .lab-tile:focus-visible{background:#21495d;outline:2px solid #9de3e8;outline-offset:2px}
-    #programming-games .lab-tile small{font-size:11px;color:#b9d8e2;font-weight:800;letter-spacing:.06em}
-    #programming-games .lab-tile strong{font-size:clamp(14px,2vw,19px);line-height:1.3}
-    #programming-games .lab-tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:9px;padding:0}
-    #programming-games .lab-tile span{font-size:12px;color:#d4edf1}
-    @media(max-width:380px){#programming-games .coding-preview{grid-template-columns:1fr}}
+    #programming-games .coding-preview{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;position:relative;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;perspective:none;gap:0}
+    #programming-games .coding-photo-track{display:flex;width:272%;align-items:center;animation:coding-photo-pass 18s linear infinite;will-change:transform}
+    #programming-games .coding-photo-group{display:flex;flex:0 0 50%;min-width:0;align-items:center;gap:12px;padding:0 6px;box-sizing:border-box}
+    #programming-games .coding-photo{display:block;flex:1 1 0;min-width:0;overflow:hidden;border-radius:10px;text-decoration:none}
+    #programming-games .coding-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:10px}
+    #programming-games .coding-preview:hover .coding-photo-track{animation-play-state:paused}
+    #programming-games .coding-preview:focus-within .coding-photo-track{animation:none;transform:none;width:200%}
+    #programming-games .coding-photo:focus-visible{outline:2px solid #9de3e8;outline-offset:-3px}
+    @keyframes coding-photo-pass{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){#programming-games .coding-photo-track{animation:none;transform:none;width:200%;will-change:auto}#programming-games .coding-photo-group[aria-hidden="true"]{display:none}}
   </style>
 <style id="homepage-catalog-first">
 /* Direct entry to the catalog. Only its top spacing is adjusted. */
@@ -530,10 +532,7 @@
           <a class="btn btn-academy-home" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
           <p class="card-home-note">Μελέτη και εξάσκηση στον υπολογιστή ή στο tablet.</p>
         </div>
-        <div class="album-home-showcase coding-preview">
-          <a class="lab-tile" href="games/index.html#wedo"><small>PROGRAMMING BLOCKS</small><img src="games/coding-lab/images/wedo-cover.webp" alt="LEGO Education WeDo 2.0" width="1280" height="720"><strong>LEGO WeDo 2.0</strong><span>Βιβλιοθήκη εντολών →</span></a>
-          <a class="lab-tile" href="games/index.html#spike"><small>WORD BLOCKS</small><img src="games/coding-lab/images/spike-cover.webp" alt="LEGO Education SPIKE Prime" width="1280" height="720"><strong>LEGO SPIKE Prime</strong><span>Μελέτη και εξάσκηση →</span></a>
-        </div>
+        <div class="album-home-showcase coding-preview" role="region" aria-label="Εξοπλισμός εργαστηρίου προγραμματισμού"><div class="coding-photo-track"><div class="coding-photo-group"><a class="coding-photo" href="games/index.html#wedo" aria-label="Εργαστήριο LEGO Education WeDo 2.0"><img src="games/coding-lab/images/wedo-cover.webp" alt="LEGO Education WeDo 2.0" width="1280" height="720" loading="lazy" decoding="async"></a><a class="coding-photo" href="games/index.html#spike" aria-label="Εργαστήριο LEGO Education SPIKE Prime"><img src="games/coding-lab/images/spike-cover.webp" alt="LEGO Education SPIKE Prime" width="1280" height="720" loading="lazy" decoding="async"></a></div><div class="coding-photo-group" aria-hidden="true"><a class="coding-photo" href="games/index.html#wedo" tabindex="-1"><img src="games/coding-lab/images/wedo-cover.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></a><a class="coding-photo" href="games/index.html#spike" tabindex="-1"><img src="games/coding-lab/images/spike-cover.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></a></div></div></div>
       </div>
     </section>
   </main>
