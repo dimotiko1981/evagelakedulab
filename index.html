@@ -387,107 +387,42 @@
 #workshops-title{font-size:clamp(2.25rem,3.6vw,3.6rem);font-weight:900;margin:12px 0;line-height:1.2;letter-spacing:-.035em}
 @media(max-width:680px){#workshops-title{font-size:clamp(1.75rem,6.8vw,2.25rem)}#workshops{padding-top:22px}}
 </style>
-<style id="homepage-navigation-premium">
-/* Editorial navigation: existing brand, photography and color palette. */
-#top.site-header{background:#fff;border-bottom:1px solid #dce8eb;box-shadow:0 3px 14px #14374708}
+<style id="premium-dropdown-v5">
+/* Quiet, compact editorial navigation. */
+#top.site-header{background:#fff;border-bottom:1px solid #e4ecee;box-shadow:0 2px 8px #18394a05}
 #top .nav-shell{gap:24px}
 #main-menu .nav-choice{position:relative;margin:0;min-width:0}
-#main-menu .nav-choice>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+#main-menu .nav-choice>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
 #main-menu .nav-choice>summary::-webkit-details-marker{display:none}
-#main-menu .nav-chevron{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;transition:transform .18s}
+#main-menu .nav-chevron{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;color:#82939a;transition:transform .16s}
 #main-menu .nav-choice[open] .nav-chevron{transform:rotate(225deg);margin-bottom:0}
-#main-menu .nav-link:focus-visible,#main-menu .nav-options a:focus-visible{outline:2px solid #087e94;outline-offset:3px}
-#main-menu .nav-options{background:#fff;border:1px solid #d7e5e9;border-radius:16px;padding:14px;box-shadow:0 20px 50px #122f4424,0 3px 8px #122f440a;z-index:5}
-#main-menu .nav-options-title{font-size:11px;font-weight:800;letter-spacing:.105em;text-transform:uppercase;color:#627e8b;margin:0 0 12px 3px;display:block}
-#main-menu .nav-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#main-menu .nav-option{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce7ea;border-radius:10px;background:#fff;color:#17384b;text-decoration:none;transition:box-shadow .18s,border-color .18s,transform .18s}
-#main-menu .nav-option:hover{border-color:#9bbdc5;box-shadow:0 5px 16px #16394a13;transform:translateY(-2px)}
-#main-menu .nav-option img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#edf3f4}
-#main-menu .nav-option-label{display:flex;flex-direction:column;gap:5px;padding:12px 12px 13px;border-top:3px solid #31b44b}
-#main-menu .nav-option.spike .nav-option-label{border-top-color:#f4cb33}
-#main-menu .nav-option-label strong{font-size:14px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
-#main-menu .nav-option-label small{font-size:11px;font-weight:600;line-height:1.4;color:#536d7a}
+#main-menu .nav-link:focus-visible,#main-menu .nav-option:focus-visible{outline:2px solid #087e94;outline-offset:2px}
+#main-menu .nav-options{box-sizing:border-box;background:#fff;border:1px solid #dfe8eb;border-radius:10px;padding:5px;box-shadow:0 8px 24px #17394a12,0 2px 5px #17394a08;z-index:5}
+#main-menu .nav-option-grid{display:grid;grid-template-columns:1fr;gap:2px}
+#main-menu .nav-option{display:block;color:#26424e;text-decoration:none;border:0;border-radius:5px;background:transparent;transition:background .15s,color .15s}
+#main-menu .nav-option:hover,#main-menu .nav-option:focus-visible{background:#f0f6f7;color:#096b7d}
+#main-menu .nav-option-label{display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:40px;box-sizing:border-box}
+#main-menu .nav-option-label::before{content:"";width:5px;height:5px;border-radius:50%;background:#61976b;flex-shrink:0}
+#main-menu .nav-option.spike .nav-option-label::before{background:#c2a048}
+#main-menu .nav-option-label strong{font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0;white-space:nowrap}
 @media(min-width:901px){
  #main-menu{gap:8px;align-items:center}
- #main-menu .nav-link,#main-menu .nav-link.current,#main-menu .nav-link:hover,#main-menu .nav-choice[open]>summary{min-height:44px;padding:11px 15px;border:1px solid transparent;border-radius:8px;background:transparent;box-shadow:none;color:#213e50;font-size:14px;font-weight:750;line-height:1.3;letter-spacing:-.012em;transform:none;transition:background .18s,color .18s,border-color .18s}
+ #main-menu .nav-link,#main-menu .nav-link.current,#main-menu .nav-link:hover,#main-menu .nav-choice[open]>summary{min-height:40px;padding:10px 13px;border:1px solid transparent;border-radius:7px;background:transparent;box-shadow:none;color:#294654;font-size:14px;font-weight:650;line-height:1.3;letter-spacing:-.01em;transform:none;transition:background .15s,color .15s}
  #main-menu .nav-link::after{display:none}
- #main-menu .nav-link.current,#main-menu .nav-link:hover,#main-menu .nav-choice[open]>summary{background:#eaf5f6;border-color:#dbeaec;color:#096b7d}
- #main-menu>a:last-child{margin-left:7px;background:#14394a;color:#fff;border-color:#14394a;padding-inline:18px}
- #main-menu>a:last-child:hover{background:#205366;color:#fff;border-color:#205366}
- #main-menu .nav-options{position:absolute;top:calc(100% + 13px);right:0;width:438px}
+ #main-menu .nav-link.current,#main-menu .nav-link:hover,#main-menu .nav-choice[open]>summary{background:#f0f6f7;color:#096b7d}
+ #main-menu .nav-options{position:absolute;top:calc(100% + 6px);left:0;width:205px}
+ #main-menu>a:last-child{margin-left:5px;border:1px solid #dce7ea;color:#294654;padding-inline:14px}
+ #main-menu>a:last-child:hover{background:#f0f6f7;color:#096b7d}
 }
 @media(max-width:900px){
- #main-menu.open{max-height:calc(100dvh - 74px);overflow-y:auto;padding:16px 20px 22px;gap:6px;border-bottom:1px solid #dce8eb}
+ #main-menu.open{max-height:calc(100dvh - 74px);overflow-y:auto;padding:12px 20px 16px;gap:3px;border-bottom:1px solid #e4ecee}
+ #main-menu .nav-link,#main-menu .nav-link.current{font-size:14px;min-height:44px;background:transparent;color:#294654;box-shadow:none;border:0}
  #main-menu .nav-choice>summary{justify-content:space-between}
- #main-menu .nav-link{font-size:15px;min-height:48px}
- #main-menu .nav-choice[open]>summary{background:#eaf5f6;color:#096b7d}
- #main-menu .nav-options{position:static;padding:11px;margin:6px 0 10px;box-shadow:none;background:#f6fafb;border-radius:12px}
- #main-menu .nav-option-label{padding:10px 8px;gap:3px}
- #main-menu .nav-option-label strong{font-size:12px}
- #main-menu .nav-option-label small{font-size:10px}
- #main-menu>a:last-child{background:#14394a;color:#fff;margin-top:3px;padding-inline:14px}
+ #main-menu .nav-choice[open]>summary{background:#f0f6f7;color:#096b7d}
+ #main-menu .nav-options{position:static;width:auto;margin:3px 0 7px 12px;padding:3px 0 3px 9px;border:0;border-left:1px solid #dfe8eb;border-radius:0;box-shadow:none}
+ #main-menu .nav-option-label{min-height:44px;padding:10px 9px}
 }
-@media(max-width:340px){#main-menu .nav-option-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#main-menu .nav-option,#main-menu .nav-chevron,#main-menu .nav-link{transition:none!important}}
-</style>
-<style id="premium-dropdown-v3">
-/* Precision-finished navigation; only the existing navigation is restyled. */
-#main-menu{--nav-metal:#91b4be;--nav-dark:#0a2330;--nav-glow:#91d6df}
-#main-menu .nav-choice>summary.nav-link,
-#main-menu .nav-choice>summary.nav-link:hover,
-#main-menu .nav-choice[open]>summary.nav-link{
- position:relative;min-height:46px;padding:12px 17px;border-radius:10px;
- background:linear-gradient(180deg,#315565 0%,#1d3e4e 47%,#122f3e 49%,#0b2634 100%);
- color:#f5fbfc;border:1px solid #6b909e;
- box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 0 #061a26,0 3px 6px #0a26302b;
- font-weight:800;letter-spacing:-.01em;transition:box-shadow .18s,border-color .18s,background .18s;
-}
-#main-menu .nav-choice>summary.nav-link:hover,#main-menu .nav-choice[open]>summary.nav-link{
- background:linear-gradient(180deg,#417486 0%,#265365 47%,#194151 49%,#102e3d 100%);border-color:#75c5d4;
- box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -2px 0 #071f2d,0 0 0 2px #8dd0df42,0 4px 10px #092b3c35;
-}
-#main-menu .nav-chevron{width:8px;height:8px;color:#c3edf2;border-width:2px;margin-left:4px}
-#main-menu .nav-options{box-sizing:border-box;position:absolute;isolation:isolate;right:0;top:calc(100% + 15px);width:480px;padding:18px;
- background:linear-gradient(145deg,#214757 0%,#102f3e 32%,#0a222f 85%);border:1px solid #71939e;border-radius:16px;
- box-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 3px #ffffff08,0 20px 46px #0d293e50,0 4px 12px #0c2e3c2b;
-}
-#main-menu .nav-options::before{content:"";position:absolute;top:-7px;right:35px;width:12px;height:12px;background:#1a3b4b;border-top:1px solid #71939e;border-left:1px solid #71939e;transform:rotate(45deg);z-index:-1}
-#main-menu .nav-options-title{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.16em;color:#d0e3e8;margin:0 2px 14px;font-weight:800}
-#main-menu .nav-options-title::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#71939e90,transparent)}
-#main-menu .nav-option-grid{gap:12px}
-#main-menu .nav-option{--accent:#69d98b;--edge:#4c9467;--cap1:#246a49;--cap2:#123c2a;position:relative;display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:11px;background:#0a202b;color:#fff;box-shadow:inset 0 1px 0 #ffffff30,0 5px 12px #00000038;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
-#main-menu .nav-option.spike{--accent:#ffdd65;--edge:#b99a45;--cap1:#6c571d;--cap2:#3b2e0d}
-#main-menu .nav-option:hover,#main-menu .nav-option:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent),0 8px 18px #00000055;transform:translateY(-2px)}
-#main-menu .nav-option img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;border-radius:0;background:#0b2837}
-#main-menu .nav-option-label{gap:8px;padding:12px 12px 13px;border-top:2px solid var(--accent);background:linear-gradient(180deg,#1d3a47,#102a37);flex:1}
-#main-menu .nav-option.spike .nav-option-label{border-top-color:var(--accent)}
-#main-menu .nav-option-label strong{font-size:15px;line-height:1.35;letter-spacing:-.02em;color:#f5fafc;font-weight:800}
-#main-menu .nav-option-label small{display:flex;align-items:center;justify-content:center;text-align:center;min-height:33px;padding:6px 6px;border:1px solid var(--edge);border-radius:6px;background:linear-gradient(180deg,var(--cap1),var(--cap2));box-shadow:inset 0 1px 0 #ffffff22,inset 0 -1px 0 #0005;color:#fff;font-size:11px;font-weight:800;line-height:1.3}
-#main-menu .nav-option:hover .nav-option-label small{border-color:var(--accent);color:var(--accent)}
-#main-menu .nav-choice>summary:focus-visible,#main-menu .nav-option:focus-visible{outline:2px solid #9de3e8;outline-offset:3px}
-@media(max-width:900px){
- #main-menu .nav-choice>summary.nav-link{min-height:48px;width:100%;justify-content:space-between}
- #main-menu .nav-options{position:static;width:100%;margin:8px 0 12px;padding:12px;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff30,0 5px 14px #0b28372b}
- #main-menu .nav-options::before{display:none}
- #main-menu .nav-option-grid{gap:9px}
- #main-menu .nav-option-label{padding:9px 8px;gap:7px}
- #main-menu .nav-option-label strong{font-size:12px}
- #main-menu .nav-option-label small{font-size:10px;min-height:35px}
-}
-@media(max-width:340px){#main-menu .nav-option-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#main-menu .nav-option,#main-menu .nav-choice>summary{transition:none!important}}
-</style>
-<style id="premium-dropdown-v4">
-/* Compact, text-only equipment choices. No image or card previews. */
-#main-menu .nav-options{width:290px;padding:12px;border-radius:12px;top:calc(100% + 10px)}
-#main-menu .nav-options-title{margin:0 2px 10px;letter-spacing:.11em}
-#main-menu .nav-option-grid{grid-template-columns:1fr;gap:8px}
-#main-menu .nav-option{display:block;min-height:48px;box-sizing:border-box;border-radius:8px;background:linear-gradient(180deg,var(--cap1),var(--cap2));box-shadow:inset 0 1px 0 #ffffff35,inset 0 -2px 0 #0004,0 3px 6px #0003}
-#main-menu .nav-option-label,#main-menu .nav-option.spike .nav-option-label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 14px;border:0;border-left:3px solid var(--accent);box-sizing:border-box;background:none}
-#main-menu .nav-option-label strong{font-size:14px;letter-spacing:0;line-height:1.35;color:#fff}
-#main-menu .nav-option-label::after{content:"";width:7px;height:7px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);margin-right:3px;flex-shrink:0}
-#main-menu .nav-option:hover,#main-menu .nav-option:focus-visible{transform:none;filter:brightness(1.13)}
-@media(max-width:900px){#main-menu .nav-options{width:100%;padding:11px}#main-menu .nav-option-label strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#main-menu .nav-link,#main-menu .nav-option,#main-menu .nav-chevron{transition:none!important}}
 </style>
 </head>
 <body>
@@ -503,14 +438,14 @@
         <a class="nav-link current" href="#workshops">Κατασκευές</a>
         <details class="nav-choice">
           <summary class="nav-link">Εντολές <span class="nav-chevron" aria-hidden="true"></span></summary>
-          <div class="nav-options"><span class="nav-options-title">Επίλεξε εξοπλισμό</span><div class="nav-option-grid">
+          <div class="nav-options"><div class="nav-option-grid">
             <a class="nav-option wedo" href="games/coding-lab/wedo/commands.html"><span class="nav-option-label"><strong>LEGO WeDo 2.0</strong></span></a>
             <a class="nav-option spike" href="games/coding-lab/spike/commands.html"><span class="nav-option-label"><strong>LEGO SPIKE Prime</strong></span></a>
           </div></div>
         </details>
         <details class="nav-choice">
           <summary class="nav-link">Challenges <span class="nav-chevron" aria-hidden="true"></span></summary>
-          <div class="nav-options"><span class="nav-options-title">Επίλεξε εξοπλισμό</span><div class="nav-option-grid">
+          <div class="nav-options"><div class="nav-option-grid">
             <a class="nav-option wedo" href="games/coding-lab/wedo/challenges.html"><span class="nav-option-label"><strong>LEGO WeDo 2.0</strong></span></a>
             <a class="nav-option spike" href="games/coding-lab/spike/challenges.html"><span class="nav-option-label"><strong>LEGO SPIKE Prime</strong></span></a>
           </div></div>
