@@ -1,0 +1,43 @@
+/* EVAGELAK EDU LAB | Robotics Design System 3.0 — projects only. */
+body:has(.ws-project-nav){background:#F7F9FA!important;color:#102C3A;--ws-ink:#102C3A;--ws-text:#506570;--ws-navy:#102C3A;--ws-cyan:#087C8C;--ws-border:#DCE4E8;--ws-soft:#F7F9FA;font-family:Inter,system-ui,sans-serif}
+body:has(.ws-project-nav) .ws-wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+body:has(.ws-project-nav) .ws-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #DCE4E8}
+body:has(.ws-project-nav) .ws-topbar .ws-brand{font-size:13px;font-weight:750;letter-spacing:.045em;color:#102C3A}
+body:has(.ws-project-nav) .ws-topbar a.ws-back{font:600 13px/1.35 Inter,system-ui,sans-serif!important;border-radius:4px!important;border:1px solid #CAD9DE!important;background:#fff!important;color:#294654!important;margin:0 0 0 auto;min-height:40px;box-shadow:none!important}
+body:has(.ws-project-nav) .ws-topbar a.ws-back:hover{background:#E8F2F3!important;color:#087C8C!important}
+.ws-page .ws-heading{padding:0;scroll-margin-top:68px}
+body:has(.ws-project-nav) .ws-page .ws-heading h1{font-size:clamp(28px,3.8vw,42px);font-weight:720;letter-spacing:-.04em;line-height:1.16;color:#102C3A;margin:0 0 12px}
+body:has(.ws-project-nav) .ws-page .ws-kicker{font-size:11px;font-weight:650;letter-spacing:.075em;color:#60737F;margin:30px 0 10px}
+body:has(.ws-project-nav) .ws-kicker::before{width:7px;height:7px;box-shadow:none!important}
+body:has(.ws-project-nav) .ws-page .ws-intro{font-size:15px;line-height:1.75;color:#506570;max-width:84ch;margin:0 0 23px}
+.ws-project-nav{position:sticky;top:0;z-index:20;display:flex;align-items:stretch;gap:8px;min-width:0;background:#fff;border:1px solid #DCE4E8;border-radius:6px;margin:0 0 20px;padding:0 8px;box-shadow:0 3px 12px #102C3A08;box-sizing:border-box}
+.ws-project-tabs{display:flex;align-items:stretch;gap:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#CAD9DE transparent}
+.ws-project-tabs a,.ws-project-nav .ws-project-challenge{display:flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:46px;padding:10px 12px;box-sizing:border-box;text-decoration:none!important;white-space:nowrap;font:600 12.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;border-bottom:2px solid transparent;color:#506570;background:transparent;transition:background .15s,color .15s,border-color .15s}
+.ws-project-tabs a:hover{color:#087C8C;background:#F7F9FA}
+.ws-project-tabs a[aria-current="location"]{color:#087C8C;border-bottom-color:#087C8C;background:#F2F8F8}
+.ws-project-nav .ws-project-challenge{align-self:center;min-height:34px;padding:7px 12px;border:1px solid #102C3A;border-radius:4px;background:#102C3A;color:#fff;box-shadow:none}
+.ws-project-nav .ws-project-challenge:hover{background:#214654;border-color:#214654;color:#fff}
+.ws-project-nav a:focus-visible{outline:2px solid #087C8C;outline-offset:-3px}
+body:has(.ws-project-nav) .ws-page h2[id]{scroll-margin-top:78px}
+body:has(.ws-project-nav) .ws-page :is(.ws-panel,.ws-card){background:#fff;border:1px solid #DCE4E8;border-radius:8px;box-shadow:0 2px 6px #102C3A06;padding:clamp(18px,2.4vw,27px);min-width:0}
+body:has(.ws-project-nav) .ws-page .ws-card.ws-mission{background:#fff;border-left-width:3px}
+body:has(.ws-project-nav) .ws-page .ws-section-intro{gap:10px;margin-bottom:14px}
+body:has(.ws-project-nav) .ws-page .ws-section-intro h2{color:#102C3A;font-weight:700;font-size:clamp(18px,2vw,22px);line-height:1.3;letter-spacing:-.02em}
+body:has(.ws-project-nav) .ws-page .ws-icon{border-radius:6px;background:#E8F2F3;color:#087C8C;box-shadow:none}
+body:has(.ws-project-nav) .ws-page .ws-stage{border-radius:8px;box-shadow:none;isolation:isolate}
+body:has(.ws-project-nav) .ws-page .ws-stage::before{display:none}
+body:has(.ws-project-nav) .ws-page .ws-stage figcaption{font-weight:600;letter-spacing:.04em}
+body:has(.ws-project-nav) .ws-page .ws-material{background:#F7F9FA;border:1px solid #DCE4E8;border-radius:7px;box-shadow:none}
+body:has(.ws-project-nav) .ws-page .ws-program-area{background:#F7F9FA;border-color:#DCE4E8;border-radius:7px;box-shadow:none}
+body:has(.ws-project-nav) .ws-page :is(.ws-action,.ws-program-link,.ws-video-lock-submit,.ws-video-lock-cancel){border-radius:4px!important;box-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-weight:650!important;transform:none!important}
+body:has(.ws-project-nav) .ws-page :is(.ws-action,.ws-program-link){border:1px solid #102C3A!important;background:#102C3A!important;color:white!important;min-height:40px;text-decoration:none!important}
+body:has(.ws-project-nav) .ws-page :is(.ws-action,.ws-program-link):hover{background:#214654!important;border-color:#214654!important}
+body:has(.ws-project-nav) .ws-page .ws-program-link:not(.ws-action){background:white!important;color:#294654!important;border-color:#CAD9DE!important}
+body:has(.ws-project-nav) .ws-page .ws-program-link:not(.ws-action):hover{background:#E8F2F3!important;color:#087C8C!important}
+body:has(.ws-project-nav) .ws-page .ws-video-lock-cancel{background:white!important;color:#294654!important;border:1px solid #CAD9DE!important}
+body:has(.ws-project-nav) .ws-footer{border-top:1px solid #DCE4E8;padding-top:16px;color:#60737F}
+@media(max-width:750px){body:has(.ws-project-nav) .ws-wrap{width:calc(100% - 32px)}.ws-project-nav{padding:0 5px;gap:5px}.ws-project-tabs a{padding:10px 9px;font-size:12px}.ws-project-nav .ws-project-challenge{font-size:12px;padding:7px 9px}.ws-project-nav{margin-bottom:15px}}
+@media(max-width:450px){body:has(.ws-project-nav) .ws-topbar{padding:12px 0}.ws-project-nav{border-radius:4px}.ws-project-tabs a{min-height:44px}.ws-project-nav .ws-project-challenge{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.ws-project-nav a{transition:none!important}}
+body:has(.ws-project-nav) .ws-crane-hero .ws-video-panel:has(.ws-video-pending) .ws-showcase{justify-content:center}
+body:has(.ws-project-nav) .ws-crane-hero .ws-video-panel:has(.ws-video-pending) .ws-video-pending{margin:0;color:#506570;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:6px;font-weight:600}
