@@ -1,0 +1,16 @@
+/* EVAGELAK EDU LAB · Technical Specifications v6.0 */
+.ws-page .edl-specs{margin:0 0 23px;padding:17px 20px 15px;background:#fff;border:1px solid #DCE4E8;border-radius:6px;color:#102C3A;box-shadow:none;min-width:0}
+.ws-page .edl-specs .edl-spec-title{margin:0 0 14px;padding:0;color:#60737F;font:650 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.085em;text-transform:uppercase}
+.ws-page .edl-specs .edl-spec-grid{display:grid;grid-template-columns:repeat(var(--spec-columns,5),minmax(0,1fr));gap:14px 0;margin:0;padding:0}
+.ws-page .edl-specs .edl-spec-item{min-width:0;margin:0;padding:0 14px;border-left:1px solid #E5EBEE}
+.ws-page .edl-specs .edl-spec-item:first-child{padding-left:0;border-left:0}
+.ws-page .edl-specs .edl-spec-item:last-child{padding-right:0}
+.ws-page .edl-specs dt{margin:0 0 5px;color:#60737F;font-size:11px;font-weight:550;line-height:1.35;letter-spacing:0;text-transform:none}
+.ws-page .edl-specs dd{margin:0;color:#102C3A;font-size:14px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;letter-spacing:-.012em}
+.ws-page .edl-specs .edl-spec-level{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ws-page .edl-specs .edl-spec-level::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tier);border:1px solid #102C3A22;flex:0 0 auto}
+.ws-page .edl-specs .edl-spec-tags{display:flex;align-items:baseline;gap:7px 10px;flex-wrap:wrap;border-top:1px solid #E5EBEE;margin:14px 0 0;padding:12px 0 0}
+.ws-page .edl-specs .edl-spec-tag-label{font-size:10px;font-weight:650;letter-spacing:.045em;color:#60737F;margin-right:3px}
+.ws-page .edl-specs .edl-spec-tag{color:#405661;font-size:11px;font-weight:550;line-height:1.5;padding:3px 8px;border:1px solid #E0E7EA;border-radius:3px;background:#F7F9FA}
+@media(max-width:1000px){.ws-page .edl-specs .edl-spec-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}.ws-page .edl-specs .edl-spec-item{border-left:0;padding:0 10px 0 0}}
+@media(max-width:540px){.ws-page .edl-specs{padding:14px;margin-bottom:18px}.ws-page .edl-specs .edl-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.ws-page .edl-specs .edl-spec-item{padding:0}.ws-page .edl-specs dd{font-size:13px}.ws-page .edl-specs .edl-spec-tags{gap:6px}.ws-page .edl-specs .edl-spec-tag-label{flex-basis:100%}.ws-page .edl-specs .edl-spec-tag{font-size:10.5px}}
