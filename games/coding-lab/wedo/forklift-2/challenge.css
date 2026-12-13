@@ -1,49 +1,489 @@
-.ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.ports>div{display:flex;align-items:center;gap:10px;border:1px solid #d4e3e9;background:#fff;border-radius:12px;padding:12px;font-size:13px}.ports b{display:grid;place-items:center;flex:0 0 34px;height:34px;background:#17384b;color:white;border-radius:9px;font-size:17px}.build-grid,.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.hint{font-size:13px;color:#40596a;line-height:1.55}.block-list{display:grid;gap:8px;align-content:start;min-height:150px;padding:12px;border:1px solid #d4e3e9;border-radius:12px;background:#f6fafb}.stack{background:#edf5f7;border-style:dashed}.block-choice{border:1px solid #d3e2e8;border-radius:9px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;padding:7px;text-align:left;color:#17384b;font:inherit}.block-choice img{display:block;width:auto;max-width:100%;height:auto;max-height:45px;object-fit:contain;object-position:left}.block-choice span{flex:none;font-size:12px;font-weight:800}.block-choice:focus-visible,.color:focus-visible{outline:3px solid #3daec1;outline-offset:2px}.empty-stack{padding:20px;text-align:center;color:#617786}.console{background:#17384b;border-radius:15px;padding:18px;color:#fff;min-width:0}.console-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.console h3{margin:4px 0;color:#fff}.console small{color:#b8dce4;font-size:11px;font-weight:800;letter-spacing:.07em}.console #power{width:24px;height:24px;border:2px solid #fff;border-radius:50%;flex:none}.heli-scene{position:relative;background:#102b38;border-radius:10px;margin:12px 0;overflow:hidden}.heli-scene svg{width:100%;display:block}.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#071e2a;padding:6px;border-radius:5px;width:62px;position:absolute;top:8px;right:8px}.matrix i{aspect-ratio:1;border-radius:2px;background:#34515e}.matrix i.on{background:#fff}.motor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.motor-grid>div{border-radius:8px;background:#21495b;padding:12px;min-width:0}.motor-grid strong{display:block;color:white;font-size:26px}.meter{height:6px;background:#102b38;border-radius:99px;overflow:hidden}.meter i{height:100%;display:block;background:#19a7da;transition:width .2s}.console p{font-size:13px;color:#d8eaf0;min-height:3em;margin:12px 0 0}.controls{padding:12px 2px}.controls label{display:flex;justify-content:space-between;gap:8px}.controls output{font-weight:800;color:#126b80}.controls input{width:100%;accent-color:#126b80;margin:12px 0}.range-labels{display:flex;justify-content:space-between;font-size:11px;color:#40596a}.color-buttons{display:grid;gap:8px;margin:10px 0 18px}.color{border:2px solid transparent;border-radius:9px;font:inherit;font-weight:800;padding:11px;cursor:pointer;color:#fff}.green{background:#197443}.red{background:#b62d3e}.neutral{background:#e8f0f3;color:#17384b}.color[aria-pressed=true]{outline:2px solid #17384b;outline-offset:2px}.debug-stack{display:grid;justify-items:start;background:#f1f5f7;border:1px solid #d4e3e9;border-radius:12px;padding:16px;margin:16px 0;gap:0}.debug-stack img{max-width:100%;height:auto;max-height:62px}.source-note{font-size:13px}.lesson-page .cl-actions .btn{width:auto}.lesson-page .cl-actions .btn[hidden]{display:none!important}#rotor-a,#rotor-b{transform-box:fill-box;transform-origin:center}#rotor-a.running{animation:rotor .35s infinite linear}#rotor-b.running{animation:tail .32s infinite linear}@keyframes rotor{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.14)}}@keyframes tail{to{transform:rotate(360deg)}}@media(max-width:680px){.ports{grid-template-columns:repeat(2,minmax(0,1fr))}.build-grid,.sim-grid{grid-template-columns:1fr}.block-list{min-height:90px}.block-choice img{max-height:40px}.console{padding:12px}}@media(prefers-reduced-motion:reduce){#rotor-a,#rotor-b{animation:none!important}.meter i{transition:none}}
-.active-condition{display:grid;gap:7px;margin:12px 0}.active-condition img{max-width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left}.block-choice img{min-width:0;flex-shrink:1}.stack .block-choice img{max-width:calc(100% - 24px)}.block-choice{flex-wrap:wrap}.direction-note{font-size:11px;color:#40596a}.active-condition:has(img[hidden]){display:none}
-/* v6: compact vector layout; shared height tokens from challenge-blocks.css. */
-.lesson-page:has(.build-grid) .cl-main.wrap{width:min(1440px,calc(100% - 48px));max-width:1440px}
-.build-grid>div,.sim-grid>div{min-width:0}
-.lesson-page .block-list{padding:6px;gap:6px;min-width:0}
-.lesson-page .block-choice{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:2px;padding:6px 9px;width:100%;min-width:0;overflow:hidden}
-.lesson-page .block-viewport{display:block;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:0}
-.lesson-page .block-choice[data-block] .block-viewport img,.lesson-page .stack .block-choice[data-block] .block-viewport img,.lesson-page .active-condition .block-viewport img,.lesson-page .debug-stack .block-viewport img{display:block;width:auto;height:var(--challenge-block-height,72px);max-width:none;max-height:none;object-fit:contain;object-position:left;flex:none}
-.lesson-page .block-choice[data-block="green"] .block-viewport img{height:var(--challenge-block-height,72px)}
-.lesson-page .block-label{font-size:13px;line-height:1.25;font-weight:700;color:#17384b;white-space:normal}
-.lesson-page .stack .step-number{font-size:12px;color:#40596a}
-.lesson-page .debug-stack{justify-items:stretch;min-width:0;gap:4px}
-.lesson-page .active-condition{min-width:0;max-width:100%}
-#zoom-blocks{font:inherit;font-weight:700;font-size:13px;border:1px solid #126b80;background:white;color:#126b80;padding:7px 12px;border-radius:8px;cursor:pointer;margin:0 0 12px}
-#zoom-blocks[aria-pressed=true]{background:#126b80;color:white}
-.block-scroll-note{font-size:13px;color:#40596a;margin:5px 0 12px}
-.lesson-page.block-zoom .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .stack .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .active-condition .block-viewport img,.lesson-page.block-zoom .debug-stack .block-viewport img{height:var(--challenge-block-zoom-height,104px);width:auto;max-width:none;max-height:none}
-@media(max-width:850px){.build-grid{grid-template-columns:1fr}}
-@media(max-width:680px){.lesson-page:has(.build-grid) .cl-main.wrap{width:calc(100% - 24px)}.lesson-page .block-choice{padding:5px 7px}.lesson-page .block-list{padding:5px}.lesson-page .block-choice[data-block] .block-viewport img,.lesson-page .stack .block-choice[data-block] .block-viewport img,.lesson-page .active-condition .block-viewport img,.lesson-page .debug-stack .block-viewport img{height:var(--challenge-block-height,60px)}.lesson-page.block-zoom .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .stack .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .active-condition .block-viewport img,.lesson-page.block-zoom .debug-stack .block-viewport img{height:var(--challenge-block-zoom-height,90px)}}
+/* WeDo 2.0 • Load Control */
+html{scroll-padding-top:0;scroll-behavior:auto}
+#forklift2{--night:#071730;--ink:#12344a;--line:#d5e4eb;--sky:#2edffc;--pink:#ff4384;--gold:#ffda46;color:var(--ink);padding:24px 0 42px;max-width:1180px}
+#forklift2 h1,#forklift2 h2,#forklift2 h3,#forklift2 p{margin:0;color:inherit}
+#forklift2 h2{font-size:clamp(21px,2.4vw,29px);line-height:1.22}
+#forklift2 h3{font-size:17px;letter-spacing:-.02em}
+#forklift2 p{font-size:16px;line-height:1.56;color:#466074}
+#forklift2 button,#forklift2 a{font:inherit;line-height:1.25;font-weight:750;transition:background .16s,box-shadow .16s,transform .15s;border:0;cursor:pointer;touch-action:manipulation}
+#forklift2 button:disabled{cursor:default}
+#forklift2 :is(button,a):focus-visible{outline:3px solid #e79218;outline-offset:3px}
+#forklift2 :is(button,a):not(:disabled):active{transform:translateY(2px)}
+#forklift2 .button-row{display:flex;align-items:center;gap:12px;flex-shrink:0;flex-wrap:wrap}
+#forklift2 :is(.gold,.ghost,.primary,.soft){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:12px 19px;font-size:15px;border-radius:12px;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+#forklift2 .gold{color:#142238;background:linear-gradient(180deg,#ffe678,#ffca28);box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721}
+#forklift2 .gold svg{width:17px;height:17px}
+#forklift2 .ghost{color:#fff;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff50}
+#forklift2 .soft{color:#193e5b;background:#eaf3f8;min-height:40px;padding:10px 15px}
+#forklift2 .primary{color:white;background:#163e5a}
+#forklift2 :is(.primary,.gold):disabled{opacity:.52}
+#forklift2 .primary span{background:#ffffff20;font-size:13px;border-radius:5px;padding:3px 5px}
+@media(hover:hover){
+ #forklift2 :is(.gold,.ghost,.primary,.soft,.signals button):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}
+ #forklift2 .ghost:hover{background:#ffffff24}
+ #forklift2 .soft:hover{background:#d6e5ec}
+}
+/* Intro and status */
+#intro{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:#091c36;color:white;display:flex;align-items:center;min-height:clamp(296px,28vw,342px);box-shadow:0 8px 28px #1224481b}
+#showcase,#scene{position:absolute;inset:0;overflow:hidden}
+#showcase{left:37%;z-index:-1}
+#showcase:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091c36 0%,#091c36b0 9%,transparent 29%)}
+#intro:before{content:"";position:absolute;inset:0 49% 0 0;background:linear-gradient(90deg,#081832 1%,#091c36 69%,transparent 99%);pointer-events:none}
+#intro:after{content:"";position:absolute;inset:0 48% 0 0;background:radial-gradient(circle,#78e9fe26 1px,transparent 1.4px) 2px 2px/10px 10px;mask-image:linear-gradient(90deg,black,transparent 31%,transparent 66%,black 83%,transparent);pointer-events:none;opacity:.65}
+#lift{width:100%;height:100%;object-fit:cover;display:block}
+#showcase #lift{object-position:44% 50%}
+.intro-text{position:relative;padding:32px clamp(22px,3.8vw,48px);z-index:1;max-width:53%}
+.overline{display:flex;align-items:center;gap:13px;font-size:12px;line-height:1.3;font-weight:850;letter-spacing:.13em;color:#ffe46e}
+.overline span{display:inline-block;background:var(--gold);color:#152943;padding:6px 10px;border-radius:6px;letter-spacing:.08em;font-size:11px}
+#forklift2 h1{font-size:clamp(36px,4.1vw,53px);letter-spacing:-.047em;line-height:1.04;margin:14px 0 12px;font-weight:900}
+#forklift2 .intro-text p{color:#daebff;font-size:clamp(15px,1.42vw,18px);line-height:1.55}
+.intro-text .button-row{margin-top:23px}
+#mission-head,#missions,#missions button,#reward{display:flex;align-items:center;gap:10px}
+#mission-head{margin:17px 0;justify-content:space-between;scroll-margin-top:12px}
+#missions{flex:1}
+#missions button{padding:10px 16px;min-height:54px;background:#fff;border-radius:13px;border:1px solid var(--line);color:#2e5066;justify-content:center;letter-spacing:-.018em}
+#missions button b,.road-body button b{width:29px;height:29px;display:grid;place-items:center;background:#e9f2f6;border-radius:9px;font-size:13px;font-weight:850}
+#missions button[aria-pressed=true]{color:white;background:#163a52;border-color:#163a52;box-shadow:0 3px 10px #12344a1a}
+#missions button[aria-pressed=true] b{background:#ffda46;color:#18344c}
+#missions button.done b,.road-body button.done b{background:#5ef0be;color:#0c4a3e}
+#forklift2 #reward{background:#f0f7ff;color:#29405a;padding:7px 15px;border-radius:13px;border:1px solid #bfd3e3}
+#reward svg{width:33px;height:38px}
+#reward strong{display:block;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+#reward-count{font-size:18px;letter-spacing:-.05em}
+#meter{display:flex;gap:3px;margin-top:5px}
+#meter i{height:5px;flex:1;border-radius:2px;background:#cedce8}
+#meter .done{background:#3295bb}
+/* Code missions */
+.mission,.brief{padding:clamp(16px,2.05vw,26px);background:white;box-shadow:0 5px 25px #12344a08;border:1px solid var(--line);border-radius:20px}
+.mission-top,.foot-actions,.brief,.bin-heading,.program-title,.lab-result,.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#forklift2 .mission-top p,#forklift2 .brief p{margin-top:5px}
+.workspace,.debug-grid{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bin,.lab,.fix{border-radius:16px;padding:15px;min-width:0;background:#f0f6f9}
+.bin-heading{margin-bottom:10px;padding:0 4px;min-height:30px}
+#forklift2 .bin-heading span,#forklift2 .bin-heading button{font-size:13px;font-weight:670;color:#50657b;padding:5px 0;background:none}
+#forklift2 .bin-heading button{color:#d1f6ff}
+#forklift2 .bin-heading button:disabled{opacity:.6}
+.code,.lab{background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff}
+#forklift2 .message,#forklift2 #save-note{font-size:15px;font-weight:600;max-width:75ch}
+#forklift2 .message.good{color:#00734d}
+#forklift2 .message.bad,#forklift2 #save-note{color:#a53629}
+#save-note{padding:15px}
+#forklift2 .fix-btn.bad{border-color:#d36056;background:#fff4f3}
+#forklift2 .fix-btn.good{border-color:#1aaa79;background:#e6fff6}
+#forklift2 .fix-btn:disabled:not(.good){opacity:.6}
+#forklift2.playing #intro{display:none}
+#forklift2.playing #mission-head{margin-top:0}
+.brief{padding:0 2px 14px;background:none;border:0;box-shadow:none}
+#forklift2 .brief h2{font-size:23px}
+#forklift2 dialog{padding:0;border:none;border-radius:21px;box-shadow:0 20px 90px #00112c66;max-height:92dvh;max-width:94vw;background:#fff;color:var(--ink);width:850px;overscroll-behavior:contain}
+#forklift2 dialog::backdrop{background:#03132ed9;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-top{position:sticky;top:0;background:#fff;padding:14px 22px;z-index:3;border-bottom:1px solid var(--line)}
+#forklift2 .dialog-top h2{font-size:22px}
+#forklift2 .close{background:#e8f0f5;color:#18344c;font-size:27px;font-weight:400;line-height:1;flex-shrink:0}
+.guide-body,.road-body{padding:20px}
+.model{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.model img,#scroll-code img,.foil img{height:auto;max-width:100%;display:block}
+.model img{border-radius:15px}
+.model dl{margin:0;display:grid;gap:10px}
+.model dl div{display:flex;align-items:center;gap:12px}
+.model dt{color:white;background:#143956;border-radius:9px;font-weight:850;font-size:16px;flex-shrink:0;width:34px;height:34px;display:grid;place-items:center}
+.model dd{margin:0;font-size:15px;line-height:1.3;font-weight:650}
+#forklift2 .guide-body p{margin:16px 0}
+#scroll-code{overflow:auto;max-height:56vh;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+#scroll-code.large img{width:1290px;max-width:none}
+#forklift2 #road{width:470px}
+#forklift2 .road-body button{margin:12px 0 0;padding:13px;width:100%;background:#eef6fa;color:#143953;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px}
+.road-body button span{margin-left:auto;color:#00734d}
+#forklift2 #prize{width:720px;color:white;background:radial-gradient(circle at 30% 52%,#7eafde70,transparent 58%),linear-gradient(125deg,#142d49,#08142c)}
+#prize .close{position:absolute;right:14px;top:14px;z-index:2;background:#ffffff1a;color:white}
+.prize-body{display:flex;align-items:center;gap:32px;padding:40px}
+.foil{position:relative;width:45%;flex-shrink:0;overflow:hidden;border-radius:6%;box-shadow:0 10px 30px #0008;transform:rotate(-4deg)}
+.foil:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8,transparent 65%);transform:translateX(-140%)}
+#prize[open] .foil:after{animation:shine 1.3s .25s 1 both}
+@keyframes shine{0%{transform:translateX(-140%)}50%,100%{transform:translateX(140%)}}
+#forklift2 #prize-title{margin:12px 0;font-size:clamp(24px,3.2vw,36px);line-height:1.15}
+#forklift2 #prize p{color:#d4e4f5;margin-bottom:14px}
+.prize-info a{margin-top:10px;width:100%}
+@media(max-width:1000px){
+ #missions button{padding:10px;gap:7px;font-size:15px}
+ #missions{gap:6px}
+ .intro-text{max-width:56%}
+ #forklift2 .intro-text .button-row{gap:9px}
+ #forklift2 .intro-text button{padding:11px 14px}
+ #forklift2 .bin-heading span{display:none}
+}
+@media(max-width:860px){
+ #forklift2{width:calc(100% - 32px);padding-top:16px}
+ #forklift2 #reward{padding:5px 10px}
+ #reward>span{display:none}
+ .intro-text{padding:28px 20px}
+ #intro{min-height:270px}
+ #showcase{left:40%}
+ #forklift2 .intro-text button{padding:10px 11px;font-size:14px}
+ .bin,.lab,#forklift2 .fix{padding:11px}
+ .workspace,.debug-grid{gap:10px}
+ #forklift2 .slot-btn{gap:5px}
+ .bin-heading{gap:3px}
+ #forklift2 .bin-heading h3{font-size:15px}
+ #forklift2 .bin-heading button{font-size:12px}
+ .foot-actions,.mission-top{flex-wrap:wrap;gap:8px}
+ #forklift2 .mission-top .soft{font-size:13px;min-height:32px;padding:5px 12px}
+ #forklift2 .lab{padding:13px}
+}
+@media(max-width:680px){
+ #forklift2{width:calc(100% - 22px);padding-top:12px}
+ #intro{flex-direction:column;align-items:stretch;border-radius:18px}
+ #intro:after,#intro:before{display:none}
+ #showcase{position:relative;left:0;height:clamp(197px,59vw,300px);width:100%}
+ #showcase:after{background:linear-gradient(transparent 85%,#091c36)}
+ #showcase #lift{object-position:center}
+ .intro-text{max-width:100%;background:linear-gradient(#091c36,#081730);padding:4px 19px 21px}
+ .overline{gap:10px;font-size:10px}
+ .overline span{font-size:10px;padding:4px 7px}
+ #forklift2 h1{font-size:34px;margin:6px 0}
+ #forklift2 .intro-text p{font-size:14px;line-height:1.45}
+ .intro-text .button-row{margin-top:14px}
+ #forklift2 .intro-text button{font-size:13px;min-height:41px}
+ #mission-head{flex-direction:column-reverse;align-items:stretch;gap:9px;margin:11px 0}
+ #forklift2 #reward{width:100%;padding:5px 11px;gap:8px}
+ #reward>span{display:flex;align-items:center;gap:12px;flex:auto}
+ #meter{flex:auto;margin:0}
+ #reward svg{width:24px;height:27px}
+ #reward-count{font-size:15px}
+ #missions button{flex-direction:column;width:33.33%;font-size:13px;padding:6px 1px;gap:4px;line-height:1.2;white-space:nowrap;letter-spacing:-.03em}
+ #missions button b{width:25px;height:23px;border-radius:7px;font-size:12px}
+ .mission{padding:14px 11px}
+ #forklift2 .mission-top p,#forklift2 .brief p,#forklift2 .message,#forklift2 .guide-body p{font-size:14px;line-height:1.45}
+ #forklift2 .foot-actions .button-row{width:100%;gap:7px}
+ #forklift2 .foot-actions button{flex:1;white-space:normal;padding:11px}
+ .debug-grid,.model{grid-template-columns:100%;gap:12px}
+ .brief{gap:4px}
+ #forklift2 .brief .soft{font-size:12px;padding:9px;white-space:normal;max-width:65px}
+ .dialog-top,.road-body,.guide-body{padding:14px}
+ .prize-body{flex-direction:column;gap:17px;padding:22px 18px;text-align:center}
+ .prize-info .overline{justify-content:center}
+ .foil{width:min(50%,28svh)}
+ #forklift2 #prize-title{margin:6px 0}
+ #forklift2 #prize p{font-size:14px;margin:0}
+}
+@media(max-width:360px){
+ #forklift2 .intro-text{padding-inline:11px}
+ #forklift2 .intro-text button{padding:8px;font-size:12px}
+ #missions button{font-size:11.6px}
+}
+@media(prefers-reduced-motion:reduce){#forklift2 *{transition:none!important;animation:none!important}}
+.program-title{margin-top:16px}
+#console{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(346px,1fr);gap:14px;scroll-margin-top:8px}
+#dashboard{min-width:0;background:#081c36;color:white;border:1px solid #20354d;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px #17395614}
+#forklift2 #sound{margin-left:auto;display:grid;place-items:center;background:#ffffff13;color:white;border:1px solid #ffffff36;width:42px;height:42px;border-radius:11px;flex-shrink:0}
+#sound svg{height:20px;width:20px}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+#scene{position:relative;min-height:0;flex:auto;inset:auto;overflow:hidden;aspect-ratio:2.06;isolation:isolate;width:100%;background:#122c47}
+html:has(#forklift2){scrollbar-gutter:stable;}
+#forklift2 #prize{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  isolation:isolate;
+  contain:paint;
+}
+#forklift2 #prize::backdrop{
+  background:rgba(3,19,46,.88)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#forklift2 #prize .prize-body{
+  position:relative;
+  z-index:1;
+}
+#forklift2 #prize .close{z-index:5;}
+#forklift2 #prize .prize-confetti-layer{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden;
+  z-index:4;
+  isolation:isolate;
+  pointer-events:none;
+  contain:layout paint style;
+}
+#forklift2 #prize .prize-confetti-layer>i{
+  position:absolute;
+  top:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+/* Keep the card itself static: no transform compositing or infinite effects. */
+#forklift2 #prize .foil{
+  transform:rotate(-4deg)!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  flex-shrink:0;
+}
+#forklift2 #prize .foil img{
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  backface-visibility:visible;
+}
+/* The light sweep is only a single short pass, not a forever-loop. */
+#forklift2 #prize[open] .foil::after{
+  animation:shine 1.3s .25s 1 both!important;
+  pointer-events:none;
+  will-change:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  #forklift2 #prize[open] .foil::after{animation:none!important;opacity:0!important;}
+}
+#forklift2 #reward,#forklift2 #reward.earned,#forklift2 #prize .gold{color:#19374d;background:linear-gradient(116deg,#f7f9fc,#d7e1ea 45%,#bacbd8);border:1px solid #91a5b6;box-shadow:0 3px 0 #91a5b6,0 6px 15px #758fa731}
+#meter i{background:#bdcbd5}
+#meter i.done{background:#49718b}
+#forklift2 #reward.earned{box-shadow:0 3px 0 #839eb3,0 4px 17px #83a2bf56}
+#forklift2 .intro-text .button-row{row-gap:14px}
+#forklift2 #prize .ghost{width:100%;margin-top:10px}
+#forklift2 #guide .soft{margin:4px 6px 4px 0}
+#forklift2{--key:#ffda46;--mint:#52edc9;--icon:clamp(52px,5.3vw,68px)}
+#showcase #lift{object-fit:cover}
+#forklift2 .intro-text{max-width:48%}
+#forklift2 .intro-text p{max-width:35ch;color:#d4e4f6;font-weight:500;line-height:1.45}
+#lift-title em{display:block;color:#62ebcc;margin-top:8px;font-size:.57em;letter-spacing:-.03em}
+#forklift2 .intro-text .button-row{gap:10px;margin-top:20px}
+#forklift2 .mission-top>.soft{flex-shrink:0}
+#forklift2 .mission-top p{max-width:73ch}
+.workspace{grid-template-columns: minmax(265px,1fr) minmax(0,1.92fr)}
+#pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#forklift2 :is(.block-choice,.slot-btn,.fix-btn){position:relative;display:flex;align-items:center;justify-content:center;border-radius:12px}
+#forklift2 :is(.block-choice,.fix-btn){background:white;flex-direction:column;border:1px solid #d5e4ec;color:#193e5b;box-shadow:0 2px 0 #d9e8f0;min-height:110px;padding:8px;gap:6px;font-size:14px}
+#forklift2 .block-choice{cursor:grab}
+#forklift2 :is(.block-choice,.fix-btn):hover:enabled{border-color:#00ab86;box-shadow:0 3px 0 #5eddbf}
+#forklift2 :is(.block-choice,.fix-btn):disabled{opacity:.52}
+#forklift2 .fix-btn.good{background:#d6fff0;border-color:#00aa79;opacity:1}
+#forklift2 .fix-btn.bad{background:#ffdfda;border-color:#de5a52}
+.motor,.event-icon{display:inline-flex;flex-direction:column;width:var(--icon);flex-shrink:0;align-items:center;position:relative;border-radius:8px;background:#fff;user-select:none}
+.motor img,.event-icon img,.flow>img{display:block;width:var(--icon);border-radius:8px;pointer-events:none}
+.motor b,.event-icon strong{display:block;color:#122433;line-height:1.05;font-size:18px;border:3px solid #129fe8;border-radius:5px;width:78%;margin:-5% 0 4%;background:#fff;text-align:center;z-index:1}
+#slots{display:flex;flex-direction:column;justify-content:space-evenly;gap:22px;min-height:calc(100% - 40px);padding:6px}
+.start-row,.branches,.flow,.repeat-flow,.review,.bug-row{display:flex;align-items:center;gap:8px}
+.start-row{gap:18px}
+.repeat-flow{padding:9px 12px;border-radius:12px;background:#ffffff0b;gap:10px}
+.repeat-flow span{font-size:14px;max-width:12ch;line-height:1.35;color:#deefff}
+.cycle{position:relative;width:calc(var(--icon) * 1.65);height:calc(var(--icon) * 1.3);background:#fff;border-radius:8px;flex-shrink:0}
+.cycle img{display:block;position:absolute;pointer-events:none}
+.cycle img:first-child{width:100%;top:3%;left:0}
+.cycle img:nth-child(2){width:44%;left:19%;top:14%}
+.cycle img:last-child{width:45%;left:18%;top:64%}
+.branches{justify-content:space-between;border-top:1px solid #bfdefa30;padding-top:20px}
+.flow{align-items:flex-start;gap:4px}
+#forklift2 .slot-btn{width:calc(var(--icon) + 10px);min-height:calc(var(--icon) + 5px);color:#ccdae7;border:2px dashed #7ea3be;background:#05172959;font-weight:800;font-size:18px;padding:3px;flex-shrink:0}
+#forklift2 .slot-btn.active{background:#ffda4626;border-color:var(--key);color:var(--key)}
+#forklift2 .slot-btn.filled{background:#fff;border:2px solid #fff}
+#forklift2 .slot-btn.problem{border-color:#ff817a;box-shadow:0 0 0 2px #ff817a}
+#forklift2 .slot-btn.filled:disabled{border-color:var(--mint)}
+#forklift2 .slot-btn.over,#forklift2 .slot-btn:enabled:hover{border-color:#5bf4ce;box-shadow:0 0 0 2px #5bf4ce}
+#forklift2 .foot-actions .button-row{margin-left:auto}
+#forklift2 .bin-heading h3{color:inherit}
+/* Control panel */
+#objectives,.dash-head,.watt,.commands,.sim-foot,#monitor,.reading{display:flex;gap:10px;align-items:center}
+#objectives span{color:#335069;background:#e6f0f5;padding:7px 12px;border-radius:20px;font-weight:750;font-size:14px}
+#objectives span.active{color:#fff;background:#19435d}
+#objectives span.done{color:#075046;background:#aaf3e3}
+.dash-head{padding:10px 18px;background:linear-gradient(110deg,#133852,#091e38);min-height:58px}
+.lamp{width:10px;height:10px;background:#a3b8c5;border-radius:50%}
+#dashboard.moving .lamp{background:#ffd972;box-shadow:0 0 13px #ffcf5d}
+#dashboard.on-target .lamp{background:var(--mint);box-shadow:0 0 13px var(--mint)}
+#forklift2 #phase{color:#fff;font-size:19px}
+#forklift2 #sound{margin:0}
+.watt{margin-left:auto;color:#d0dfeb;font-size:14px;font-weight:700}
+.watt b{font-size:17px;color:#fff;border:1px solid #6f8998;border-radius:7px;padding:2px 7px}
+#scene{min-height:242px;aspect-ratio:2}
+#scene #lift{position:absolute;inset:0}
+#monitor{padding:16px 21px;line-height:1.2;gap:18px;min-height:67px}
+#monitor>div{flex-shrink:0;font-size:15px;font-variant-numeric:tabular-nums}
+#monitor span{color:#b4d2ec;font-size:13px;font-weight:650;display:block;margin-bottom:4px}
+#monitor b{font-size:19px;color:#ffdc5a}
+#monitor #range{color:var(--mint)}
+#track{height:13px;flex:auto;background:#254159;border-radius:5px;position:relative}
+#goal,#needle{position:absolute;top:-2px;bottom:-2px;background:#43e4b7;border-radius:4px}
+#needle{top:-6px;bottom:-6px;width:7px;transform:translateX(-50%);background:var(--key);box-shadow:0 0 0 2px #091c32,0 0 14px #ffdb608c}
+#monitor>div:first-child{min-width:52px}
+#monitor>div:last-child{min-width:86px;text-align:right}
+.controller{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);justify-content:space-between;min-width:0}
+#direction{background:#ecf5f9;padding:14px;border-radius:13px;min-height:116px;line-height:1.3}
+#direction b{font-size:18px}
+#direction.good{background:#d3fbeb;color:#096247}
+#forklift2 #sim-note{font-size:15px;color:inherit;margin-top:6px;line-height:1.42}
+.signals{display:grid;gap:8px}
+#forklift2 .signals button{display:flex;align-items:center;background:#f0f6fa;border:2px solid #d3e2ea;border-radius:13px;padding:7px 14px 7px 9px;gap:16px;text-align:left;color:#163d55;font-size:17px}
+.signals button b{display:grid;place-items:center;background:#193e5b;color:white;width:37px;height:37px;border-radius:9px;font-size:21px}
+.signals i{margin-left:auto;font-style:normal;font-size:22px}
+#forklift2 .signals button[data-command="0"]{background:#fff4ea;border-color:#ffd5b5;color:#953519}
+.signals button[data-command="0"] b{background:#c94526}
+#forklift2 .signals button:hover,#forklift2 .signals button[aria-pressed=true]{border-color:#227188;background:#d3f2f7}
+#forklift2 .signals button[data-command="0"]:is(:hover,[aria-pressed=true]){border-color:#d94b22;background:#ffe5d4}
+#forklift2 #dashboard.on-target+.controller [data-command="0"]{box-shadow:0 0 0 3px #23c398}
+.reading{--icon:48px;justify-content:center;gap:18px}
+.reading small{display:block;color:#476378;font-weight:850;font-size:11px;letter-spacing:.08em}
+.reading #drive{font-size:15px;display:block;min-width:14ch;line-height:1.4;margin-top:3px}
+#forklift2 .commands button{font-size:14px;padding:9px;flex:auto;min-height:40px}
+.sim-foot{justify-content:space-between;font-size:14px;line-height:1.56;margin:15px 3px;color:#4a6273}
+.sim-foot button{flex-shrink:0}
+/* Debugging */
+#forklift2 .lab,#forklift2 .fix{padding:22px}
+.review{align-items:stretch;flex-direction:column;gap:9px;margin-top:17px;--icon:50px}
+#forklift2 .bug-row{padding:6px 15px;justify-content:space-between;gap:10px;color:#fff;border:2px solid transparent;background:#ffffff12;border-radius:11px;font-size:15px}
+#forklift2 .bug-row.selected,#forklift2 .bug-row:enabled:hover{border-color:#ffcf39}
+#forklift2 .bug-row.good{border-color:#60f4cc}
+#forklift2 .bug-row.bad{border-color:#ff8f7a}
+.fix{display:grid;align-content:center;text-align:center}
+.trace-symbol{display:flex;gap:13px;align-items:center;justify-content:center;font-size:53px;line-height:1;color:#087783;margin-bottom:18px}
+.trace-symbol b{background:#ffdf62;width:46px;height:46px;line-height:46px;font-size:28px;border-radius:50%;color:#183353}
+#forklift2 #intro-fix p{margin:10px auto 0;max-width:34ch}
+#options{display:grid;gap:8px;margin-top:16px}
+#forklift2 .fix-btn{flex-direction:row;gap:16px;justify-content:start;padding:9px 18px;min-height:62px;font-size:15px;--icon:49px}
+#forklift2 .message:empty{display:none}
+#forklift2 #prize .prize-body{overflow:auto;max-height:92dvh}
+#forklift2 #prize .prize-info{min-width:0}
+#forklift2 #prize .prize-info a{white-space:normal}
+@media(max-width:1110px){
+ .workspace{grid-template-columns: minmax(248px,.9fr) minmax(0,1.9fr);gap:12px}
+ #forklift2 :is(.block-choice,.slot-btn){font-size:13px}
+ #forklift2 .block-choice{padding:7px 3px}
+ #slots{padding:0}
+ .start-row{gap:10px}
+ .repeat-flow{padding:8px;gap:8px}
+ .repeat-flow span{font-size:13px}
+ #console{grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr)}
+ .controller{padding:14px;gap:12px}
+ #direction{min-height:110px;padding:12px}
+ #forklift2 #sim-note{font-size:14px}
+}
+@media(min-width:681px) and (max-width:980px){
+ #forklift2 .intro-text{padding:23px 20px}
+ #forklift2 .intro-text p{font-size:14px}
+ #forklift2 .intro-text .button-row{gap:7px}
+ #forklift2 .intro-text button{font-size:14px;padding:10px 12px}
+ #forklift2 .overline{font-size:10px}
+ #forklift2 .overline span{font-size:10px}
+ #showcase{left:36%}
+ .workspace{grid-template-columns: minmax(237px,.9fr) minmax(0,1.9fr)}
+ .bin{padding:10px}
+ #forklift2 .block-choice{font-size:12px;letter-spacing:-.04em}
+ .code{--icon:clamp(43px,5.5vw,54px)}
+}
+@media(max-width:925px){
+ #console{grid-template-columns:100%;gap:10px}
+ #scene{max-height:366px}
+ .controller{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:'guide guide' 'buttons status' 'buttons action';gap:9px}
+ #direction{grid-area:guide;min-height:auto;padding:10px 12px}
+ .signals{grid-area:buttons}
+ .reading{grid-area:status;gap:8px}
+ .commands{grid-area:action;flex-wrap:wrap}
+ .sim-foot{align-items:flex-start}
+ .repeat-flow span{max-width:8ch}
+ #forklift2 .signals button{padding-block:5px}
+}
+@media(max-width:760px){
+ .workspace{grid-template-columns:100%}
+ #pool{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #forklift2 .block-choice{--icon:50px;min-height:90px;font-size:12px}
+ .start-row{justify-content:center;gap:24px}
+ .branches{justify-content:space-evenly}
+ #slots{min-height:0;gap:15px}
+ .code{--icon:52px}
+ .repeat-flow span{max-width:12ch}
+ #forklift2 .lab,#forklift2 .fix{padding:13px}
+ #forklift2 .bug-row{font-size:14px;padding:6px 9px}
+ .review{--icon:44px}
+}
+@media(max-width:680px){
+ #forklift2 .intro-text{max-width:none;padding-bottom:19px}
+ #forklift2 h1{font-size:clamp(24px,6.6vw,33px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}
+ #lift-title br{display:none}
+ #lift-title em{font-size:20px;margin-top:3px}
+ #forklift2 .intro-text .button-row{margin-top:13px}
+ #forklift2 .intro-text p{max-width:none}
+ #showcase{height:clamp(174px,52vw,294px)}
+ #forklift2 .bin{padding:10px}
+ #forklift2 .bin-heading{min-height:24px;margin-bottom:8px}
+ #forklift2 .mission-top .soft{order:initial}
+ #forklift2 .brief{flex-wrap:wrap;gap:7px;padding-bottom:9px}
+ #forklift2 .brief h2{font-size:18px}
+ #objectives{gap:7px}
+ #objectives span{font-size:12px;padding:6px 9px}
+ #dashboard{border-radius:16px}
+ .dash-head{min-height:44px;padding:5px 12px;gap:8px}
+ #forklift2 #sound{width:35px;height:35px;border-radius:10px}
+ #forklift2 #phase{font-size:16px}
+ .watt{font-size:13px;gap:6px}
+ .watt b{font-size:14px;padding:2px 6px}
+ #scene{min-height:0;aspect-ratio:1.91}
+ #monitor{padding:9px 12px;min-height:55px;gap:10px}
+ #monitor span{font-size:12px;margin-bottom:1px}
+ #monitor b{font-size:15px}
+ #monitor>div:first-child{min-width:42px}
+ #monitor>div:last-child{min-width:69px}
+ #track{height:10px}
+ .controller{grid-template-columns:100%;grid-template-areas:'guide' 'buttons' 'status' 'action';padding:9px 10px 11px;gap:10px;border-radius:16px}
+ .signals{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #forklift2 .signals button{padding:8px 3px;flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:14px}
+ .signals button b{width:32px;height:32px;font-size:19px}
+ .signals i{display:none}
+ #direction{padding:10px;min-height:89px}
+ #direction b{font-size:16px}
+ #forklift2 #sim-note{font-size:14px;line-height:1.35;margin-top:4px}
+ .reading{gap:16px;--icon:43px}
+ .commands{flex-wrap:nowrap}
+ .sim-foot{flex-direction:column;margin-top:10px;font-size:13px}
+ #forklift2 .fix-btn{padding:5px 12px}
+ #forklift2 .fix p{font-size:14px}
+ .review,#options{gap:6px;margin-top:10px}
+ .trace-symbol{font-size:34px;margin-bottom:9px}
+ .trace-symbol b{font-size:22px;width:32px;line-height:32px;height:32px}
+ .program-title,.dialog-top{gap:10px}
+ #forklift2 .program-title h3{font-size:15px}
+ #forklift2 .dialog-top h2{font-size:18px}
+ #forklift2 .program-title .soft{padding:6px 9px;font-size:13px}
+ #forklift2 .debug-grid{margin-bottom:10px}
+}
+@media(max-width:530px){
+ #pool{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .code{--icon:clamp(32px,10.1vw,48px)}
+ #forklift2 .block-choice{--icon:48px;min-height:83px;font-size:13px;letter-spacing:-.025em;padding:6px 0}
+ #forklift2 .slot-btn{width:calc(var(--icon) + 4px);min-height:42px;padding:0}
+ .flow{gap:2px}
+ .branches{justify-content:space-between;padding-top:13px;gap:3px}
+ .start-row{justify-content:space-between;gap:4px}
+ .repeat-flow{padding:5px;gap:6px}
+ .repeat-flow span{font-size:11px;max-width:10ch}
+ .event-icon strong,.motor b{font-size:14px;border-width:2px}
+ .review{--icon:42px}
+}
+@media(max-width:378px){
+ .repeat-flow span{display:none}
+ #forklift2 .bin{padding:7px}
+ #forklift2 .block-choice{font-size:12px}
+ #forklift2 .commands button{font-size:12px}
+ #forklift2 .signals button{font-size:13px}
+ #forklift2 .bug-row{font-size:13px}
+ #forklift2 #mission-head{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){#forklift2 *{transition:none!important;animation:none!important}}
 
-/* Fit complete SVGs in compact mode, preserve optional full-size zoom. */
-.lesson-page:not(.block-zoom) .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .stack .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .active-condition .block-viewport img,.lesson-page:not(.block-zoom) .debug-stack .block-viewport img{width:auto;height:auto;max-width:100%;max-height:var(--challenge-block-height);height:var(--challenge-block-height);object-fit:contain;object-position:left}
-@media(max-width:680px){.lesson-page:not(.block-zoom) .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .stack .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .active-condition .block-viewport img,.lesson-page:not(.block-zoom) .debug-stack .block-viewport img{height:auto;max-height:var(--challenge-block-height);width:auto;max-width:100%;}}
-/* On wide screens place the Greek caption alongside the SVG to reduce vertical scrolling. */
-@media(min-width:1250px){.lesson-page:not(.block-zoom) .block-choice{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:center;gap:4px 10px}.lesson-page:not(.block-zoom) .block-choice .step-number{grid-column:1/-1}.lesson-page:not(.block-zoom) .block-choice .block-label{min-width:0;overflow-wrap:anywhere}}
-
-/* WeDo identity; scoped to this challenge. */
-.cl-hero{background:#0f334b;border-top:5px solid #31b44b}.cl-hero .section-label{color:#b7d63a}.cl-tab[aria-pressed=true]{background:#17643e;border-color:#17643e;color:#fff}.ports b{background:#17643e}.cl-panel>.section-label{color:#17643e}.meter i{background:#31b44b} .fixed-flow{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.fixed-flow>div{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #d4e3e9;border-radius:10px;background:#f6fafb;color:#17384b;font-weight:700;font-size:13px}.fixed-flow img{height:45px;width:auto;max-width:100%;object-fit:contain}.lesson-page .block-choice .block-viewport img{max-height:80px!important;width:auto;height:auto;max-width:100%;border-radius:3px}.lesson-page.block-zoom .block-choice .block-viewport img{max-height:130px!important;height:auto;width:auto}.original{margin-top:16px;border-top:1px solid #d4e3e9;padding-top:12px}.original summary{font-weight:750;color:#17643e;cursor:pointer}.original img{width:100%;height:auto;margin-top:12px}.turtle-scene{margin:12px 0;overflow:hidden;border-radius:10px;background:#102b38}.turtle-scene>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.sensor-model{display:flex;align-items:center;gap:8px;padding:12px;font-size:11px;color:#d8eaf0}.sensor-track{position:relative;flex:1;height:14px;border-radius:9px;background:#34515e}.sensor-track i{position:absolute;top:50%;left:50%;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;background:#f4cb33;border:2px solid #fff}.timer-text{font-size:12px;color:#d8eaf0}.motor-grid strong#motor-dir{font-size:18px}.sim-actions{margin-top:0;margin-bottom:18px}.debug-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.debug-item img,.cl-option img{max-height:55px;width:auto;max-width:100%;object-fit:contain}.lesson-page .cl-option[aria-pressed=true]{border-color:#17643e;background:#edf8f1}.lesson-page .btn#to-sim,.lesson-page .btn#start-sim{background:#17643e!important;border-color:#17643e!important}.controls input{accent-color:#17643e}.lesson-page .block-choice .block-viewport{overflow:hidden}@media(max-width:680px){.fixed-flow>div{flex:1;min-width:120px}.fixed-flow img{height:35px}.lesson-page .block-choice .block-viewport img{max-height:65px!important}.lesson-page.block-zoom .block-choice .block-viewport img{max-height:105px!important}.motor-grid strong#motor-dir{font-size:16px}}/* Compact image + caption in every viewport; same scale and surfaces as the existing challenge. */
-.lesson-page:not(.block-zoom) .block-choice{grid-template-columns:90px minmax(0,1fr);align-items:center;gap:4px 12px}.lesson-page:not(.block-zoom) .block-choice .step-number{grid-column:1/-1}.lesson-page:not(.block-zoom) .block-choice .block-label{min-width:0;overflow-wrap:anywhere;line-height:1.4}.lesson-page .block-choice[data-block] .block-viewport img{object-fit:contain;object-position:center}.build-grid h3 #count{margin-left:7px;white-space:nowrap}.controls .color:disabled{opacity:.55;cursor:not-allowed}@media(max-width:680px){.lesson-page:not(.block-zoom) .block-choice{grid-template-columns:68px minmax(0,1fr);gap:4px 9px}}
-
-/* Guided simulation: scoped to mission 02 only. */
-.crane-test .test-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:17px 0 12px}.crane-test .test-progress span{font-size:12px;font-weight:800;text-align:center;padding:9px 5px;background:#f0f5f6;color:#536b7a;border:1px solid #dce8e9;border-radius:8px}.crane-test .test-progress [aria-current=step]{background:#17643e;color:#fff;border-color:#17643e}.crane-test .test-progress .is-done:not([aria-current]){background:#e8f5eb;color:#17643e;border-color:#c5e1cb}.crane-test .test-scene{border:1px solid #d3e2d9;border-radius:13px;overflow:hidden;background:#eaf3ed}.crane-test .test-scene svg{width:100%;height:auto;max-height:300px;display:block;margin:auto}.crane-test #test-turtle{transform:translate(96px,109px);transition:transform .65s ease}.crane-test [data-phase=moving] #test-turtle{transform:translate(265px,109px)}.crane-test [data-phase=predict] #test-turtle{transform:translate(346px,109px)}.crane-test [data-phase=reverse] #test-turtle{transform:translate(96px,109px);transition:transform 4s linear}.crane-test [data-phase=moving] #test-forward,.crane-test [data-phase=predict] #test-signal,.crane-test [data-phase=reverse] #test-backward{visibility:visible}.crane-test [data-phase=predict] #test-obstacle,.crane-test [data-phase=reverse] #test-obstacle,.crane-test [data-phase=pause] #test-obstacle,.crane-test [data-phase=done] #test-obstacle{visibility:visible}.crane-test .test-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.crane-test .test-readout>div{border:1px solid #dce8e9;border-radius:11px;background:#f6faf8;padding:12px 14px;min-width:0;display:grid;gap:3px;align-content:start}.crane-test .test-readout span{font-size:12px;font-weight:700;color:#536b7a}.crane-test .test-readout strong{font-size:clamp(14px,2.1vw,20px);color:#17384b;overflow-wrap:anywhere}.crane-test .test-readout small{font-size:12px;color:#40596a}.crane-test .test-task{border:1px solid #dce8e9;border-radius:13px;padding:17px;background:#fff}.crane-test .test-task h3{margin:0 0 6px;font-size:clamp(17px,2.5vw,22px);color:#17384b}.crane-test .test-task p{font-size:14px;line-height:1.55;color:#40596a;margin:0 0 12px}.crane-test .test-primary{background:#17643e!important;border-color:#17643e!important;color:#fff!important;min-height:44px}.crane-test .test-reset{margin-top:12px;background:#fff!important;color:#17384b!important;border:1px solid #cddfe3!important;min-height:44px}.crane-test .test-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crane-test .test-answers .cl-option{text-align:center;min-height:52px;font-size:14px}.crane-test #test-feedback[data-correct=false]{color:#a12734;margin:10px 0 0}.crane-test .test-sequence{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 15px}.crane-test .test-sequence img{height:48px;width:auto;max-width:27%;object-fit:contain}.crane-test .test-disclaimer{margin:12px 0 0;font-size:11px}.crane-test button:focus-visible{outline:3px solid #31b44b;outline-offset:3px}@media(max-width:680px){.crane-test .test-progress{grid-template-columns:repeat(2,minmax(0,1fr))}.crane-test .test-task{padding:12px}.crane-test .test-readout>div{padding:10px}.crane-test .test-answers{grid-template-columns:1fr}.crane-test .test-primary,.crane-test .test-reset{width:100%;white-space:normal}.crane-test .test-sequence{gap:6px}.crane-test .test-sequence img{height:auto;max-height:40px}}@media(prefers-reduced-motion:reduce){.crane-test #test-turtle{transition:none!important}}
-
-/* Turtle mission reward, scoped to this challenge. */
-.reward-progress{margin:18px 0;padding:16px 20px;background:#fff;border:1px solid #d5e8dc;border-radius:15px;display:grid;gap:8px}.reward-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.reward-progress h2{margin:4px 0 0;font-size:clamp(16px,2vw,20px);color:#17384b}.reward-progress-head>strong{font-size:23px;color:#17643e;font-variant-numeric:tabular-nums}.reward-progress progress{width:100%;height:9px;accent-color:#31b44b;border:0;border-radius:8px;overflow:hidden}.reward-progress progress::-webkit-progress-bar{background:#e5eee8}.reward-progress progress::-webkit-progress-value{background:#31b44b}.reward-steps{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#526b7a;font-weight:750}.reward-steps .done{color:#17643e}.reward-progress p{font-size:13px;margin:0;color:#526b7a}.reward-progress a{font-size:13px;font-weight:850;color:#17643e;width:max-content;max-width:100%}.forklift2-reward:not([hidden]){display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:24px;border:1px solid #c9dcd4;background:#f4faf6;margin-top:18px}.reward-art img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 12px #16392b30);animation:reward-appear .6s ease both}.forklift2-reward h2{margin:6px 0;color:#17384b}.forklift2-reward p{color:#40596a;font-size:14px;line-height:1.55}.forklift2-reward .cl-actions{flex-wrap:wrap}.forklift2-reward .btn{text-decoration:none}.forklift2-reward .cl-actions a{width:auto}.forklift2-reward #reward-storage-note{font-size:12px}.reward-progress [hidden],.forklift2-reward[hidden]{display:none!important}@keyframes reward-appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@media(max-width:600px){.reward-progress{padding:13px 15px}.forklift2-reward:not([hidden]){grid-template-columns:1fr;gap:14px}.reward-art{width:min(185px,100%);margin:auto}.forklift2-reward .cl-actions a{width:100%}}@media(prefers-reduced-motion:reduce){.reward-art img{animation:none}}
-
-/* Crane: three parallel message handlers. */
-.crane-sender img{height:76px;max-width:100%;object-fit:contain}.crane-sender>div{flex-wrap:wrap}.handler{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;background:white;border:1px solid #d5e5e7;padding:8px;border-radius:10px}.handler>img{max-width:100%;max-height:76px;object-fit:contain}.handler-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.handler-slots.one{grid-template-columns:minmax(0,1fr)}.handler-slot{display:grid;place-items:center;min-height:90px;min-width:0;border:1px dashed #9bb9be;border-radius:8px;background:#f5faf7;padding:5px;color:#40596a;font:700 12px/1.35 inherit;cursor:pointer;text-align:center}.handler-slot:disabled{cursor:default;opacity:1}.handler-slot img{height:55px;max-width:100%;object-fit:contain}.handler-slot span{font-size:11px;overflow-wrap:anywhere}.block-zoom .handler-slot img{height:85px}.crane-test .test-progress{grid-template-columns:repeat(3,minmax(0,1fr))}.crane-test .test-answers{grid-template-columns:repeat(3,minmax(0,1fr))}.crane-test #motor-rotor{transform-origin:470px 122px}.crane-test [data-direction=left] #motor-rotor{animation:crane-spin 2s linear infinite reverse}.crane-test [data-direction=right] #motor-rotor{animation:crane-spin 2s linear infinite}.crane-test [data-direction=left] #arrow-left,.crane-test [data-direction=right] #arrow-right{visibility:visible}.crane-test .test-scene svg{display:block;width:100%;height:auto}.crane-test .test-sequence img{height:65px;max-width:32%}.forklift2-reward .section-label{color:#856416}@keyframes crane-spin{to{transform:rotate(360deg)}}@media(max-width:680px){.handler{grid-template-columns:60px minmax(0,1fr)}.handler-slot{min-height:80px}.handler-slot img{height:45px}.crane-test .test-answers{grid-template-columns:1fr}.crane-test .test-progress{font-size:11px}.crane-test .test-sequence img{height:50px}}@media(prefers-reduced-motion:reduce){.crane-test #motor-rotor{animation:none!important}}
-
-/* Vintage Fighter — premium bench simulator. */
-.flight-console{background:#0b2533;border:1px solid #264a59;border-radius:16px;overflow:hidden;color:#e4f0f3;box-shadow:0 12px 26px #173b4b22;margin:18px 0}.flight-top,.flight-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:#0a1e2a;letter-spacing:.085em;font-size:11px;font-weight:800;color:#a8c4ce}.flight-top span:first-child{color:#e0edf0;display:flex;align-items:center;gap:9px}.flight-top i{width:7px;height:7px;background:#b7d63a;border-radius:50%;box-shadow:0 0 12px #b7d63a88}.flight-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;padding:16px;background:radial-gradient(ellipse at 68% 48%,#254e5c,#102d3a 75%)}.flight-photo{position:relative;min-width:0;align-self:stretch;border-radius:11px;overflow:hidden;border:1px solid #456471;background:#151d28;display:flex;align-items:center}.flight-photo img{width:100%;height:auto;display:block;object-fit:contain;max-height:370px}.flight-photo>span{position:absolute;bottom:10px;left:12px;font-size:10px;font-weight:850;letter-spacing:.12em;background:#0c202bd9;border:1px solid #597783;padding:6px 9px;border-radius:5px;color:#d9ebef}.flight-instrument{display:grid;align-content:center;min-width:0;gap:6px;padding:13px 17px;border-radius:11px;border:1px solid #416675;background:linear-gradient(145deg,#163d49,#0b2431)}.instrument-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10px;font-weight:800;letter-spacing:.08em;color:#aac6d0}.instrument-heading strong{border-radius:6px;padding:6px 9px;font-size:12px;letter-spacing:0;background:#293f48;color:#e6edf0;border:1px solid #57717d}.flight-console:not([data-motion=stop]) .instrument-heading strong{background:#235441;border-color:#789d55;color:#d4eea1}.flight-instrument svg{display:block;width:100%;max-height:230px;max-width:330px;margin:auto}.turn-arrow{visibility:hidden}.flight-console[data-motion=cw] #cw,.flight-console[data-motion=ccw] #ccw{visibility:visible}#propeller{transform-box:view-box;transform-origin:150px 109px}.flight-console[data-motion=cw] #propeller{animation:lift-spin .95s linear infinite}.flight-console[data-motion=ccw] #propeller{animation:lift-spin .95s linear infinite reverse}@keyframes lift-spin{to{transform:rotate(360deg)}}.power-row{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:.07em;color:#afc9d0}.power-row strong{font-size:20px;letter-spacing:0;color:#d7ed9f}.power-segments{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.power-segments i{height:8px;border-radius:3px;background:#385661}.power-segments i:nth-child(-n+8){background:#b7d63a}.flight-bottom{border-top:1px solid #31515c;flex-wrap:wrap}.flight-bottom strong{color:#d9ef9c;font-size:17px;margin-left:6px;letter-spacing:0}.prediction-workspace{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.prediction-workspace>div{border:1px solid #d5e5e4;border-radius:12px;padding:16px;background:#f7faf9;min-width:0}.prediction-workspace h3{margin:0 0 12px;font-size:18px}.message-buttons,.prediction-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.message-buttons button,.prediction-options button{font:inherit;color:#17384b;background:#fff;border:1px solid #c8dce0;border-radius:10px;display:grid;place-items:center;gap:5px;padding:10px 5px;cursor:pointer;font-size:13px;font-weight:800;text-align:center;min-width:0;overflow-wrap:anywhere;transition:background .15s,border-color .15s}.message-buttons button img{width:auto;height:43px;max-width:100%;object-fit:contain}.message-buttons button strong{font-size:23px;line-height:1}.message-buttons button small{font-size:10px;color:#526b7a}.message-buttons button[aria-pressed=true],.prediction-options button[aria-pressed=true]{background:#e3f3e7;border:2px solid #21834f;box-shadow:0 0 0 2px #31b44b20}.message-buttons button.done{border-color:#85b998}.message-buttons button.done small::before{content:'✓ ';color:#17643e}.prediction-options button span{font-size:28px;line-height:1.1;color:#17643e}.prediction-options button:disabled{opacity:.55;cursor:not-allowed}.prediction-options button:focus-visible,.message-buttons button:focus-visible{outline:3px solid #259c88;outline-offset:2px}.forklift2-test #test-check{margin-top:12px}.forklift2-test .test-sequence{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.forklift2-test .test-sequence img{height:48px;width:auto;max-width:100%;object-fit:contain}.forklift2-test .test-sequence:empty{display:none}.handler>div:first-child{display:grid;place-items:center;gap:3px;font-size:11px;font-weight:800}.handler>div:first-child img{height:43px;max-width:100%;object-fit:contain}.handler .handler-slot{gap:4px}.handler-slot .slot-value{font-size:13px;font-weight:850;color:#17643e}.forklift2-reward .section-label{color:#62737e}.forklift2-test .cl-actions{margin-top:14px}.forklift2-test .hint{margin-bottom:0}.fixed-flow img{max-height:45px}.flight-console *{caret-color:transparent}.flight-photo img{border-radius:0}.flight-photo>span{max-width:calc(100% - 24px)}
-@media(max-width:850px){.flight-grid{grid-template-columns:1fr 1fr}.prediction-workspace{grid-template-columns:1fr}}@media(max-width:680px){.flight-grid{grid-template-columns:1fr;padding:10px;gap:10px}.flight-top,.flight-bottom{padding:10px 11px;font-size:9px;letter-spacing:.035em}.flight-bottom strong{font-size:14px}.flight-instrument{padding:10px 12px}.flight-instrument svg{max-height:180px}.prediction-workspace{gap:10px}.prediction-workspace>div{padding:12px}.prediction-options button{font-size:11px}.flight-photo img{max-height:200px}.flight-photo>span{font-size:8px}.forklift2-test #test-check{width:100%}.forklift2-test .cl-actions .btn{width:100%}.message-buttons button img{height:36px}}@media(prefers-reduced-motion:reduce){#propeller{animation:none!important}}
-.fixed-flow>div{min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}.fixed-flow>div img{flex:none}.fixed-flow>div:last-child{flex-basis:auto}@media(max-width:680px){.fixed-flow>div:last-child{width:100%;flex-basis:100%}.fixed-flow>div img{max-height:38px}.fixed-flow>div{padding:9px;gap:6px}}
-
-.forklift2-test .prediction-options button :is(.direction-full,.direction-short){font:inherit;color:inherit;line-height:1.35}.forklift2-test .direction-short{display:none}@media(max-width:680px){.forklift2-test .direction-full{display:none}.forklift2-test .direction-short{display:inline}}
-
-/* Challenge 06: independent industrial load bench; illustrative motion, not physical kinematics. */
-.forklift2-test .flight-grid{background:radial-gradient(ellipse at 68% 46%,#28534f,#102d3a 75%)}.forklift2-test .flight-instrument svg{max-width:440px;max-height:290px}.forklift2-test .flight-instrument{background:linear-gradient(145deg,#183d46,#0b2431)}.forklift2-test #propeller{transform-box:view-box;transform-origin:278px 159px}.forklift2-test .flight-console[data-motion=cw] #propeller{animation:lift-spin 1.8s linear infinite}.forklift2-test .flight-console[data-motion=ccw] #propeller{animation:lift-spin 1.8s linear infinite reverse}.forklift2-test #load-arm{transform-box:view-box;transform-origin:278px 159px;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.forklift2-test #load-tray{transform-box:view-box;transform-origin:105px 159px;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.forklift2-test [data-pose=cw] #load-arm{transform:rotate(11deg)}.forklift2-test [data-pose=cw] #load-tray{transform:rotate(-11deg)}.forklift2-test [data-pose=ccw] #load-arm{transform:rotate(-12deg)}.forklift2-test [data-pose=ccw] #load-tray{transform:rotate(12deg)}.forklift2-test .flight-photo{background:linear-gradient(145deg,#172e35,#171d26)}.forklift2-test .flight-photo img{max-height:370px}.forklift2-test .flight-console[data-motion=stop] .power-segments i:nth-child(-n+8){background:#70896b}.forklift2-test .message-buttons button:hover,.forklift2-test .prediction-options button:not(:disabled):hover{border-color:#21834f;background:#edf7ef}@media(max-width:680px){.forklift2-test .flight-instrument svg{max-height:230px}.forklift2-test .flight-photo img{max-height:220px}}@media(prefers-reduced-motion:reduce){.forklift2-test #propeller{animation:none!important}.forklift2-test #load-arm,.forklift2-test #load-tray{transition:none!important}}
+#forklift2 .signals button:disabled{opacity:.55}
+#forklift2 .reading .event-icon strong{font-size:15px;margin-top:-4px;min-width:0}
+#forklift2 .reading .flow{gap:4px}
+#forklift2 .cycle{overflow:hidden}
+#forklift2 .slot-btn{touch-action:manipulation}
+@media(min-width:681px) and (max-width:980px){
+ #showcase:after{background:linear-gradient(90deg,#091c36 0%,#091c36b0 8%,transparent 21%)}
+ #intro:before{right:53%}
+ #forklift2 .intro-text{max-width:45%}
+ #forklift2 .intro-text button{padding-inline:10px}
+ #forklift2 .intro-text p{max-width:31ch}
+ #forklift2 .block-choice{letter-spacing:-.04em}
+}
+@media(max-width:350px){
+ #forklift2 .block-choice{font-size:11.5px}
+ #forklift2 .program-title .soft{font-size:12px;padding:5px}
+}
+@media(max-width:365px){#lift-title br{display:block}}
