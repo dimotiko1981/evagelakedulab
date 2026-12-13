@@ -387,6 +387,20 @@
 #workshops-title{font-size:clamp(2.25rem,3.6vw,3.6rem);font-weight:900;margin:12px 0;line-height:1.2;letter-spacing:-.035em}
 @media(max-width:680px){#workshops-title{font-size:clamp(1.75rem,6.8vw,2.25rem)}#workshops{padding-top:22px}}
 </style>
+<style id="homepage-navigation-compact">
+/* Existing typography and palette; only the four navigation entries change. */
+#main-menu .nav-choice{position:relative;margin:0;min-width:0}
+#main-menu .nav-choice>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+#main-menu .nav-choice>summary::-webkit-details-marker{display:none}
+#main-menu .nav-chevron{display:inline-block;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 2px 3px}
+#main-menu .nav-choice[open]>summary{color:#066f82}
+#main-menu .nav-choice[open] .nav-chevron{transform:rotate(225deg);margin-bottom:0}
+#main-menu .nav-options{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;padding:6px;border:1px solid #d5e4e9;border-radius:12px;background:#fff;box-shadow:0 10px 24px #18394b19;z-index:2}
+#main-menu .nav-options a{display:block;padding:12px 13px;border-radius:8px;color:#395367;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+#main-menu .nav-options a:hover,#main-menu .nav-options a:focus-visible{background:#eaf6f8;color:#066f82}
+#main-menu .nav-choice summary:focus-visible,#main-menu .nav-options a:focus-visible{outline:2px solid #087e94;outline-offset:2px}
+@media(max-width:900px){#main-menu .nav-choice>summary{justify-content:space-between}#main-menu .nav-options{position:static;min-width:0;margin:0 0 4px 12px;padding:3px 6px;box-shadow:none;border:0;border-left:1px solid #d5e4e9;border-radius:0}#main-menu .nav-options a{white-space:normal;min-height:44px}#main-menu.open{max-height:calc(100dvh - 74px);overflow-y:auto}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
@@ -398,11 +412,22 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Άνοιγμα μενού" aria-controls="main-menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-menu" aria-label="Κεντρική πλοήγηση">
-        <a class="nav-link current" href="#home">Αρχική</a>
-        <a class="nav-link" href="#workshops">Κατασκευές</a>
-        <a class="nav-link" href="#badges">Συλλεκτικό άλμπουμ</a>
-        <a class="nav-link" href="#programming-games">Εργαστήριο προγραμματισμού</a>
-        <a class="nav-link nav-explore" href="#workshops">Δες όλες τις κατασκευές <span aria-hidden="true">↗</span></a>
+        <a class="nav-link current" href="#workshops">Κατασκευές</a>
+        <details class="nav-choice">
+          <summary class="nav-link">Εντολές <span class="nav-chevron" aria-hidden="true"></span></summary>
+          <div class="nav-options">
+            <a href="games/coding-lab/wedo/commands.html">LEGO WeDo 2.0</a>
+            <a href="games/coding-lab/spike/commands.html">LEGO SPIKE Prime</a>
+          </div>
+        </details>
+        <details class="nav-choice">
+          <summary class="nav-link">Challenges <span class="nav-chevron" aria-hidden="true"></span></summary>
+          <div class="nav-options">
+            <a href="games/coding-lab/wedo/challenges.html">LEGO WeDo 2.0</a>
+            <a href="games/coding-lab/spike/challenges.html">LEGO SPIKE Prime</a>
+          </div>
+        </details>
+        <a class="nav-link" href="badges/index.html">Συλλεκτικό άλμπουμ</a>
       </nav>
     </div>
   </header>
@@ -580,6 +605,25 @@
   window.addEventListener('resize', setDuration, {passive:true});
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
   refresh();
+})();
+</script>
+<script id="homepage-navigation-behavior">
+(() => {
+  const nav = document.getElementById('main-menu');
+  const menu = document.querySelector('.menu-toggle');
+  const groups = [...nav.querySelectorAll('.nav-choice')];
+  const closeGroups = except => groups.forEach(group => { if (group !== except) group.open = false; });
+  groups.forEach(group => group.addEventListener('toggle', () => { if (group.open) closeGroups(group); }));
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('.nav-choice')) closeGroups(); });
+  nav.addEventListener('click', event => { if (event.target.closest('a')) closeGroups(); });
+  menu.addEventListener('click', () => closeGroups());
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const opened = groups.find(group => group.open);
+    if (opened) { opened.open = false; opened.querySelector('summary').focus(); }
+    else if (menu.getAttribute('aria-expanded') === 'true') { menu.click(); menu.focus(); }
+  });
+  addEventListener('pageshow', () => closeGroups());
 })();
 </script>
 </body>
