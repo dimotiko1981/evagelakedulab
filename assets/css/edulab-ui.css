@@ -182,3 +182,101 @@ body :is(a, button, input, select):focus-visible { outline: 3px solid #137d99; o
   text-underline-offset: 3px;
 }
 .preview-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; }
+/* EVAGELAK EDU LAB — Robotics Design System 1.0
+   Public browsing surfaces only. Simulation controls, artwork, rewards and JS untouched. */
+:root {
+  --robot-paper:#F7F9FA;
+  --robot-white:#FFFFFF;
+  --robot-ink:#102C3A;
+  --robot-accent:#087C8C;
+  --robot-muted:#60737F;
+  --robot-line:#DCE4E8;
+  --robot-tint:#E8F2F3;
+  --robot-radius:6px;
+  --robot-card-radius:10px;
+  --robot-focus:#087C8C;
+}
+/* Catalogues and library pages. Specificity isolates these from the games. */
+body:has(> .coding-library), body:has(> .catalog-main), body:has(> .ws-page), body:has(#album-grid) {
+  background:var(--robot-paper) !important;
+  color:var(--robot-ink);
+}
+body:has(> .coding-library) .coding-library-header,
+body:has(> .catalog-main) .coding-library-header,
+body:has(#album-grid) .topbar {
+  background:#fff; border-bottom:1px solid var(--robot-line);
+  box-shadow:none;
+}
+body .coding-library .coding-heading h1,
+body .catalog-main .catalog-heading h1,
+body .ws-page .ws-heading h1 {
+  color:var(--robot-ink);font-weight:700;letter-spacing:-.035em;
+  font-size:clamp(28px,3.3vw,42px);line-height:1.16;
+}
+body .coding-library .coding-heading p,
+body .catalog-main .catalog-heading p,
+body .ws-page .ws-intro {color:var(--robot-muted);}
+body .coding-library :is(.lab-card,.category-card,.resource-panel,.empty-note),
+body .catalog-main .game-card,
+body .ws-page :is(.ws-panel,.ws-card),
+body:has(#album-grid) :is(.progress-panel,#album-grid .slot) {
+  border-color:var(--robot-line);border-radius:var(--robot-card-radius);
+  box-shadow:0 2px 6px #102c3a08;
+}
+body .catalog-main .game-card:hover {transform:none;box-shadow:0 4px 12px #102c3a12;}
+body .catalog-main .game-content h2 {color:var(--robot-ink);font-weight:700;letter-spacing:-.022em;}
+body .catalog-main .game-description {color:#506570;}
+body .catalog-main .game-cover {border-bottom-width:2px;}
+body .catalog-main .game-tier {border-radius:4px;box-shadow:none;}
+body .catalog-main .game-card[data-level="1"] .game-tier {background:#EAD8CA;color:#633F25;border-color:#CFAE94;}
+body .catalog-main .game-card[data-level="2"] .game-tier {background:#E8ECEF;color:#41525C;border-color:#CDD5DA;}
+body .catalog-main .game-card[data-level="3"] .game-tier {background:#EFE4C3;color:#665017;border-color:#D7C48B;}
+body .catalog-main .play-link {
+  background:#102C3A!important;border:1px solid #102C3A!important;color:white!important;
+  border-radius:var(--robot-radius);font-weight:650;box-shadow:none;transform:none;
+}
+body .catalog-main .play-link:hover {background:#214654!important;border-color:#214654!important;}
+body .catalog-main .play-link[data-state="complete"] {background:#E8F2F3!important;border-color:#B6CED0!important;color:#215D64!important;}
+body .catalog-main .progress-track i {border-radius:2px;}
+body .coding-library .lab-banner {background:var(--robot-ink);}
+body .coding-library .lab-banner img {border-radius:6px;}
+body .coding-library .category-card .category-accent {height:3px;}
+body .coding-library .lab-copy .btn,
+body .coding-library .category-actions .btn,
+body .ws-page .ws-material a.ws-action:any-link,
+body:has(#album-grid) #album-grid .slot-actions .action:not([hidden]),
+body:has(#album-grid) .preview-actions a.action {
+  border:1px solid var(--robot-ink)!important;background:var(--robot-ink)!important;color:white!important;
+  border-radius:var(--robot-radius);min-height:44px;font-weight:650;box-shadow:none;transform:none;
+}
+body .coding-library .category-actions .btn.secondary,
+body .ws-page a.ws-action:any-link:not(.ws-material a),
+body .ws-page a.ws-program-link:any-link,
+body:has(> .ws-page) .ws-back,
+body .coding-library-header .ws-back,
+body:has(#album-grid) .topbar a.back,
+body:has(#album-grid) .preview-actions .album-replay {
+  background:white!important;border:1px solid var(--robot-line)!important;
+  color:var(--robot-ink)!important;border-radius:var(--robot-radius);font-weight:650;
+  min-height:40px;padding:10px 14px;box-shadow:none;transform:none;text-decoration:none;
+}
+body .coding-library .lab-copy .btn:hover,
+body .coding-library .category-actions .btn:not(.secondary):hover,
+body .ws-page .ws-material a.ws-action:hover,
+body:has(#album-grid) #album-grid .slot-actions .action:not([hidden]):hover,
+body:has(#album-grid) .preview-actions a.action:hover {background:#214654!important;}
+body .coding-library .category-actions .btn.secondary:hover,
+body .ws-page a.ws-action:any-link:not(.ws-material a):hover,
+body .ws-page a.ws-program-link:any-link:hover,
+body:has(> .ws-page) .ws-back:hover,
+body .coding-library-header .ws-back:hover,
+body:has(#album-grid) .topbar a.back:hover,
+body:has(#album-grid) .preview-actions .album-replay:hover {background:var(--robot-tint)!important;color:var(--robot-accent)!important;}
+body:has(#album-grid) .cover {background:var(--robot-ink);border-color:var(--robot-ink);border-radius:12px;box-shadow:none;}
+body:has(#album-grid) .cover:after {display:none;}
+body:has(#album-grid) .cover h1, body:has(#album-grid) .cover h1 em {color:#fff;font-weight:700;}
+body:has(#album-grid) .cover h1 {font-size:clamp(30px,4vw,46px);}
+body:has(#album-grid) #album-grid .slot {background:white;}
+body:has(#album-grid) .slot:hover {transform:none;}
+body:has(#album-grid) #album-grid .earned .slot {border-color:#b6ced0;}
+body:has(#album-grid) .album-sheet {background:#fff;}

@@ -353,7 +353,7 @@
     }
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="assets/css/edulab-ui.css">
+<link rel="stylesheet" href="assets/css/edulab-ui.css?v=robotics-1">
 <style id="homepage-collectible-card-motion">
   .album-home-showcase{width:100%;min-width:0;overflow:hidden;padding:14px 0 12px;border:1px solid rgba(115,214,230,.35);border-radius:20px;background:radial-gradient(ellipse at 50% -25%,rgba(29,117,145,.42),transparent 66%),linear-gradient(145deg,#071927 0%,#0d2a3d 54%,#061722 100%);box-shadow:0 18px 40px rgba(2,10,20,.34),inset 0 1px 0 rgba(201,244,255,.08)}
   .album-card-marquee{position:relative;width:100%;overflow:hidden;padding:12px 0 17px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -609,6 +609,84 @@
   display:none;
 }
 </style>
+<style id="robotics-home-design-1">
+/* Editorial robotics catalog — retain all existing content, interactions, and image assets. */
+body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
+#top.site-header {height:74px;border-bottom:1px solid var(--robot-line);box-shadow:none;}
+#top .brand-text strong {font-weight:750;color:var(--robot-ink);}
+#top .brand-text small {color:var(--robot-accent);}
+#top .nav-shell {gap:24px;}
+#main-menu .nav-choice {--dropdown-line:var(--robot-line);--dropdown-hover:var(--robot-tint);}
+#main-menu .nav-choice>summary,#main-menu>a.nav-link {font-weight:600;font-size:13px;border-radius:6px;}
+#main-menu .nav-choice[open]>summary {border-radius:6px 6px 0 0;}
+#main-menu .nav-options {border-radius:0 0 6px 6px;}
+#main-menu>a.nav-link.current,#main-menu>a.nav-link:hover {background:var(--robot-tint);color:var(--robot-accent);}
+#workshops {padding-top:clamp(30px,4vw,54px);padding-bottom:clamp(36px,5vw,68px);background:var(--robot-paper);border:0;}
+#workshops .section-row {display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-bottom:12px;}
+#workshops .section-heading {max-width:100%;}
+#workshops .section-label {color:var(--robot-accent);font-size:11px;font-weight:650;letter-spacing:.12em;}
+#workshops #workshops-title {font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.04em;font-weight:700;color:var(--robot-ink);margin:9px 0 0;}
+#workshops #workshops-title em {color:inherit;font-style:normal;}
+#workshops .catalog-intro {font-size:14px;line-height:1.6;color:var(--robot-muted);margin:9px 0 0;max-width:65ch;}
+#workshops .filters {width:100%;max-width:100%;gap:6px;padding:0 0 12px;border:0;border-bottom:1px solid var(--robot-line);background:transparent;overflow-x:auto;}
+#workshops .filters .filter-chip {border:1px solid var(--robot-line);border-radius:6px;background:#fff;color:var(--robot-ink);font-weight:550;min-height:38px;}
+#workshops .filters .filter-chip.active,#workshops .filters .filter-chip[aria-pressed=true] {border-color:#A9CDD1;background:var(--robot-tint);color:#075D69;font-weight:650;}
+#workshops .filters .filter-chip:hover {background:var(--robot-tint);color:#075D69;}
+#workshops .filters .filter-chip::before,#workshops .filters .filter-chip::after {display:none;content:none;}
+#workshops .workshop-catalog-toolbar {gap:12px 16px;margin-bottom:22px;}
+#workshops .workshop-search-field input,#workshops .workshop-equipment-field select {border:1px solid var(--robot-line);border-radius:6px;background:white;color:var(--robot-ink);font-weight:500;box-shadow:none;min-height:42px;}
+#workshops .workshop-search-field label,#workshops .workshop-equipment-field label {color:var(--robot-muted);font-weight:600;}
+#workshops .workshop-results-count {color:var(--robot-muted);font-weight:500;}
+#workshop-list {gap:20px;}
+#workshop-list .workshop-card {border:1px solid var(--robot-line);border-radius:10px;background:white;box-shadow:0 2px 5px #102c3a07;overflow:hidden;transform:none;}
+#workshop-list .workshop-card:hover {transform:none;border-color:#b7cbd0;box-shadow:0 5px 14px #102c3a10;}
+#workshop-list .workshop-image {aspect-ratio:16/9;}
+#workshop-list .workshop-image img,#workshop-list .workshop-card:hover .workshop-image img {transform:none;}
+#workshop-list .workshop-card .workshop-image::after {opacity:0;box-shadow:none;}
+#workshop-list .workshop-card .workshop-image::before {height:2px;background:#31B44B;opacity:1;}
+#workshop-list .workshop-card[data-equipment~="spike"] .workshop-image::before {background:#F4CB33;}
+#workshop-list .workshop-info {padding:17px 17px 18px;}
+#workshop-list .workshop-meta {display:flex;flex-wrap:wrap;gap:5px 9px;min-height:0;margin:0 0 5px;align-items:center;}
+#workshop-list .workshop-info .workshop-meta small {font-size:10px;letter-spacing:0;border:0;border-radius:0;background:transparent;color:var(--robot-muted);padding:0;font-weight:650;}
+#workshop-list .workshop-info .workshop-meta small::before {width:6px;height:6px;flex-basis:6px;background:#31B44B;}
+#workshop-list .workshop-card[data-equipment~="spike"] .workshop-info .workshop-meta small::before {background:#F4CB33;}
+#workshop-list .workshop-info .workshop-meta .category {font-size:10px;font-weight:500;letter-spacing:0;padding:0;background:none;color:var(--robot-muted);border:0;border-radius:0;}
+#workshop-list .workshop-info h3 {font-size:19px;font-weight:700;color:var(--robot-ink);line-height:1.25;letter-spacing:-.025em;margin:8px 0 8px;}
+#workshop-list .workshop-info p {color:#506570;font-size:13px;line-height:1.62;font-weight:400;margin:0 0 18px;min-height:0;}
+#workshop-list .workshop-action {display:inline-flex;align-self:stretch;justify-content:space-between;margin-top:auto;min-height:41px;border:1px solid var(--robot-ink);border-radius:6px;background:var(--robot-ink);color:#fff;font-size:13px;font-weight:600;padding:10px 12px;text-decoration:none;box-shadow:none;}
+#workshop-list .workshop-action:hover {background:#214654;border-color:#214654;color:#fff;text-decoration:none;box-shadow:none;}
+#workshops .workshop-page-btn,#workshops .workshop-reset {border:1px solid var(--robot-line);border-radius:6px;background:white;color:var(--robot-ink);box-shadow:none;font-weight:550;}
+#workshops .workshop-page-btn.active,#workshops .workshop-page-btn:not(:disabled):hover,#workshops .workshop-reset:hover {background:var(--robot-tint);color:#075D69;border-color:#A9CDD1;}
+#workshops .workshop-page-btn:disabled {opacity:.45;}
+#badges,#programming-games {padding-block:clamp(35px,5vw,64px);border:0;}
+#badges {background:var(--robot-ink);color:#fff;}
+#programming-games {background:#fff;color:var(--robot-ink);border-bottom:1px solid var(--robot-line);}
+#badges .academy-home,#programming-games .academy-home {background:none;border:0;border-radius:0;padding:0;gap:clamp(25px,5vw,66px);}
+#badges .academy-home-copy h2,#programming-games .academy-home-copy h2 {font-size:clamp(26px,3.1vw,38px);font-weight:700;line-height:1.18;letter-spacing:-.03em;}
+#badges .academy-home-copy h2,#badges .academy-home-copy h2 em {color:white;}
+#programming-games .academy-home-copy h2,#programming-games .academy-home-copy h2 em {color:var(--robot-ink);}
+#badges .academy-home-copy h2 em,#programming-games .academy-home-copy h2 em {font-style:normal;}
+#badges .section-label,#programming-games .section-label {font-size:11px;font-weight:600;letter-spacing:.12em;}
+#badges .section-label {color:#B6D7DD;}
+#programming-games .section-label {color:var(--robot-accent);}
+#badges .academy-home-copy p,#programming-games .academy-home-copy p {font-size:14px;line-height:1.65;margin-bottom:20px;}
+#badges .academy-home-copy p {color:#D2E0E5;}
+#programming-games .academy-home-copy p {color:var(--robot-muted);}
+#badges .academy-home-copy .card-home-note,#programming-games .academy-home-copy .card-home-note {font-size:12px;margin:12px 0 0;}
+#badges .btn.btn-academy-home,#programming-games .btn.btn-academy-home {min-height:42px;border-radius:6px;font-weight:600;box-shadow:none;text-decoration:none;}
+#badges .btn.btn-academy-home {background:#fff;color:var(--robot-ink);border-color:#fff;}
+#programming-games .btn.btn-academy-home {background:var(--robot-ink);color:#fff;border-color:var(--robot-ink);}
+#badges .btn.btn-academy-home:hover {background:var(--robot-tint);}
+#programming-games .btn.btn-academy-home:hover {background:#214654;border-color:#214654;}
+#badges .album-home-showcase {background:#0D2634;border:1px solid #38515F;border-radius:10px;box-shadow:none;}
+#programming-games .coding-preview {border-radius:6px;}
+#programming-games .coding-photo,#programming-games .coding-photo img {border-radius:6px;}
+.footer {background:white;border-top:1px solid var(--robot-line);}
+.footer .footer-social-link {border-radius:6px;border-color:var(--robot-line);background:#fff;box-shadow:none;}
+.footer .footer-social-link:hover {background:var(--robot-tint);border-color:#b6ced0;box-shadow:none;}
+@media (max-width:900px){#top.site-header {height:74px;}#main-menu>a.nav-link{border-radius:6px;}#workshops .section-row {gap:18px;}#workshop-list {gap:14px;}#workshops .workshop-search-field{max-width:none;}}
+@media (max-width:480px){#workshops .filters .filter-chip{min-height:44px;}#workshops .workshop-equipment-field{flex:1 1 190px;}#workshops .workshop-results-count{justify-content:flex-start;min-height:24px;}#workshop-list .workshop-action{min-height:44px;}#badges .academy-home,#programming-games .academy-home{gap:24px;}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
@@ -643,7 +721,7 @@
   <main id="main">
     <section class="workshops-section section" id="workshops" aria-labelledby="workshops-title">
       <div class="wrap" id="home">
-        <div class="section-row"><div class="section-heading"><span class="section-label">ΓΝΩΡΙΣΕ ΤΙΣ ΚΑΤΑΣΚΕΥΕΣ</span><h1 id="workshops-title">Η ρομποτική <em>στην πράξη</em></h1></div><div class="filters" role="group" aria-label="Φίλτρο θεμάτων κατασκευών"><button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">Όλα</button><button class="filter-chip" type="button" data-filter="vehicles" aria-pressed="false">Οχήματα</button><button class="filter-chip" type="button" data-filter="nature" aria-pressed="false">Ζώα &amp; Φύση</button><button class="filter-chip" type="button" data-filter="technology" aria-pressed="false">Τεχνολογία</button><button class="filter-chip" type="button" data-filter="games" aria-pressed="false">Παιχνίδια &amp; Αθλητισμός</button></div></div>
+        <div class="section-row"><div class="section-heading"><span class="section-label">ΓΝΩΡΙΣΕ ΤΙΣ ΚΑΤΑΣΚΕΥΕΣ</span><h1 id="workshops-title">Η ρομποτική <em>στην πράξη</em></h1><p class="catalog-intro">Πραγματικές κατασκευές LEGO WeDo 2.0 και SPIKE Prime. Ανακάλυψε τα μοντέλα και τον προγραμματισμό τους.</p></div><div class="filters" role="group" aria-label="Φίλτρο θεμάτων κατασκευών"><button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">Όλα</button><button class="filter-chip" type="button" data-filter="vehicles" aria-pressed="false">Οχήματα</button><button class="filter-chip" type="button" data-filter="nature" aria-pressed="false">Ζώα &amp; Φύση</button><button class="filter-chip" type="button" data-filter="technology" aria-pressed="false">Τεχνολογία</button><button class="filter-chip" type="button" data-filter="games" aria-pressed="false">Παιχνίδια &amp; Αθλητισμός</button></div></div>
 
         <div class="workshop-catalog-toolbar" role="search" aria-label="Αναζήτηση και φιλτράρισμα κατασκευών">
           <div class="workshop-search-field">
@@ -694,7 +772,7 @@
         <div class="academy-home-copy">
           <span class="section-label light-label">EVAGELAK EDU LAB · ΣΥΛΛΕΚΤΙΚΟ ΑΛΜΠΟΥΜ</span>
           <h2 id="badges-title">Κάθε αποστολή, <em>μια νέα ανακάλυψη!</em></h2>
-          <p>Ολοκλήρωσε το quiz κάθε κατασκευής, ξεκλείδωσε τη συλλεκτική της κάρτα και πρόσθεσέ τη στο άλμπουμ σου. Η συλλογή μεγαλώνει με κάθε νέα κατασκευή — και οι εκπλήξεις σε περιμένουν μέσα!</p>
+          <p>Ολοκλήρωσε τις αποστολές των Challenges, ξεκλείδωσε τις συλλεκτικές κάρτες και πρόσθεσέ τες στο άλμπουμ σου.</p>
           <a class="btn btn-academy-home" href="badges/index.html">Άνοιξε το άλμπουμ <span aria-hidden="true">→</span></a>
           <p class="card-home-note">Χωρίς λογαριασμό · Η πρόοδός σου αποθηκεύεται σε αυτή τη συσκευή.</p>
         </div>
@@ -711,7 +789,7 @@
         <div class="academy-home-copy">
           <span class="section-label light-label">EVAGELAK EDU LAB · CODING LAB</span>
           <h2 id="coding-title">Εργαστήριο <em>προγραμματισμού</em></h2>
-          <p>Γνώρισε τις πραγματικές εντολές LEGO SPIKE Prime και WeDo 2.0. Μελέτησε τα blocks, εξασκήσου στην επιλογή εντολών και σύνδεσε τον προγραμματισμό με τις κατασκευές του εργαστηρίου.</p>
+          <p>Γνώρισε τις πραγματικές εντολές LEGO WeDo 2.0 και SPIKE Prime. Μελέτησε τα blocks και εξασκήσου με τις κατασκευές μας.</p>
           <a class="btn btn-academy-home" href="games/index.html">Εισαγωγή <span aria-hidden="true">→</span></a>
           <p class="card-home-note">Μελέτη και εξάσκηση στον υπολογιστή ή στο tablet.</p>
         </div>
