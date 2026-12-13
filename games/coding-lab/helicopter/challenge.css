@@ -1,37 +1,546 @@
-.ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.ports>div{display:flex;align-items:center;gap:10px;border:1px solid #d4e3e9;background:#fff;border-radius:12px;padding:12px;font-size:13px}.ports b{display:grid;place-items:center;flex:0 0 34px;height:34px;background:#17384b;color:white;border-radius:9px;font-size:17px}.build-grid,.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.hint{font-size:13px;color:#40596a;line-height:1.55}.block-list{display:grid;gap:8px;align-content:start;min-height:150px;padding:12px;border:1px solid #d4e3e9;border-radius:12px;background:#f6fafb}.stack{background:#edf5f7;border-style:dashed}.block-choice{border:1px solid #d3e2e8;border-radius:9px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;padding:7px;text-align:left;color:#17384b;font:inherit}.block-choice img{display:block;width:auto;max-width:100%;height:auto;max-height:45px;object-fit:contain;object-position:left}.block-choice span{flex:none;font-size:12px;font-weight:800}.block-choice:focus-visible,.color:focus-visible{outline:3px solid #3daec1;outline-offset:2px}.empty-stack{padding:20px;text-align:center;color:#617786}.console{background:#17384b;border-radius:15px;padding:18px;color:#fff;min-width:0}.console-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.console h3{margin:4px 0;color:#fff}.console small{color:#b8dce4;font-size:11px;font-weight:800;letter-spacing:.07em}.console #power{width:24px;height:24px;border:2px solid #fff;border-radius:50%;flex:none}.heli-scene{position:relative;background:#102b38;border-radius:10px;margin:12px 0;overflow:hidden}.heli-scene svg{width:100%;display:block}.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#071e2a;padding:6px;border-radius:5px;width:62px;position:absolute;top:8px;right:8px}.matrix i{aspect-ratio:1;border-radius:2px;background:#34515e}.matrix i.on{background:#fff}.motor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.motor-grid>div{border-radius:8px;background:#21495b;padding:12px;min-width:0}.motor-grid strong{display:block;color:white;font-size:26px}.meter{height:6px;background:#102b38;border-radius:99px;overflow:hidden}.meter i{height:100%;display:block;background:#19a7da;transition:width .2s}.console p{font-size:13px;color:#d8eaf0;min-height:3em;margin:12px 0 0}.controls{padding:12px 2px}.controls label{display:flex;justify-content:space-between;gap:8px}.controls output{font-weight:800;color:#126b80}.controls input{width:100%;accent-color:#126b80;margin:12px 0}.range-labels{display:flex;justify-content:space-between;font-size:11px;color:#40596a}.color-buttons{display:grid;gap:8px;margin:10px 0 18px}.color{border:2px solid transparent;border-radius:9px;font:inherit;font-weight:800;padding:11px;cursor:pointer;color:#fff}.green{background:#197443}.red{background:#b62d3e}.neutral{background:#e8f0f3;color:#17384b}.color[aria-pressed=true]{outline:2px solid #17384b;outline-offset:2px}.debug-stack{display:grid;justify-items:start;background:#f1f5f7;border:1px solid #d4e3e9;border-radius:12px;padding:16px;margin:16px 0;gap:0}.debug-stack img{max-width:100%;height:auto;max-height:62px}.source-note{font-size:13px}.lesson-page .cl-actions .btn{width:auto}.lesson-page .cl-actions .btn[hidden]{display:none!important}#rotor-a,#rotor-b{transform-box:fill-box;transform-origin:center}#rotor-a.running{animation:rotor .35s infinite linear}#rotor-b.running{animation:tail .32s infinite linear}@keyframes rotor{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.14)}}@keyframes tail{to{transform:rotate(360deg)}}@media(max-width:680px){.ports{grid-template-columns:repeat(2,minmax(0,1fr))}.build-grid,.sim-grid{grid-template-columns:1fr}.block-list{min-height:90px}.block-choice img{max-height:40px}.console{padding:12px}}@media(prefers-reduced-motion:reduce){#rotor-a,#rotor-b{animation:none!important}.meter i{transition:none}}
-.active-condition{display:grid;gap:7px;margin:12px 0}.active-condition img{max-width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left}.block-choice img{min-width:0;flex-shrink:1}.stack .block-choice img{max-width:calc(100% - 24px)}.block-choice{flex-wrap:wrap}.direction-note{font-size:11px;color:#40596a}.active-condition:has(img[hidden]){display:none}
-/* v6: compact vector layout; shared height tokens from challenge-blocks.css. */
-.lesson-page:has(.build-grid) .cl-main.wrap{width:min(1440px,calc(100% - 48px));max-width:1440px}
-.build-grid>div,.sim-grid>div{min-width:0}
-.lesson-page .block-list{padding:6px;gap:6px;min-width:0}
-.lesson-page .block-choice{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:2px;padding:6px 9px;width:100%;min-width:0;overflow:hidden}
-.lesson-page .block-viewport{display:block;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:0}
-.lesson-page .block-choice[data-block] .block-viewport img,.lesson-page .stack .block-choice[data-block] .block-viewport img,.lesson-page .active-condition .block-viewport img,.lesson-page .debug-stack .block-viewport img{display:block;width:auto;height:var(--challenge-block-height,72px);max-width:none;max-height:none;object-fit:contain;object-position:left;flex:none}
-.lesson-page .block-choice[data-block="green"] .block-viewport img{height:var(--challenge-block-height,72px)}
-.lesson-page .block-label{font-size:13px;line-height:1.25;font-weight:700;color:#17384b;white-space:normal}
-.lesson-page .stack .step-number{font-size:12px;color:#40596a}
-.lesson-page .debug-stack{justify-items:stretch;min-width:0;gap:4px}
-.lesson-page .active-condition{min-width:0;max-width:100%}
-#zoom-blocks{font:inherit;font-weight:700;font-size:13px;border:1px solid #126b80;background:white;color:#126b80;padding:7px 12px;border-radius:8px;cursor:pointer;margin:0 0 12px}
-#zoom-blocks[aria-pressed=true]{background:#126b80;color:white}
-.block-scroll-note{font-size:13px;color:#40596a;margin:5px 0 12px}
-.lesson-page.block-zoom .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .stack .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .active-condition .block-viewport img,.lesson-page.block-zoom .debug-stack .block-viewport img{height:var(--challenge-block-zoom-height,104px);width:auto;max-width:none;max-height:none}
-@media(max-width:850px){.build-grid{grid-template-columns:1fr}}
-@media(max-width:680px){.lesson-page:has(.build-grid) .cl-main.wrap{width:calc(100% - 24px)}.lesson-page .block-choice{padding:5px 7px}.lesson-page .block-list{padding:5px}.lesson-page .block-choice[data-block] .block-viewport img,.lesson-page .stack .block-choice[data-block] .block-viewport img,.lesson-page .active-condition .block-viewport img,.lesson-page .debug-stack .block-viewport img{height:var(--challenge-block-height,60px)}.lesson-page.block-zoom .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .stack .block-choice[data-block] .block-viewport img,.lesson-page.block-zoom .active-condition .block-viewport img,.lesson-page.block-zoom .debug-stack .block-viewport img{height:var(--challenge-block-zoom-height,90px)}}
+/* SPIKE Prime | Ελικόπτερο */
+html{scroll-padding-top:0;scroll-behavior:auto}
+#helicopter{--night:#071730;--ink:#12344a;--line:#d5e4eb;--sky:#2edffc;--pink:#ff4384;--gold:#ffda46;color:var(--ink);padding:24px 0 42px;max-width:1180px}
+#helicopter h1,#helicopter h2,#helicopter h3,#helicopter p{margin:0;color:inherit}
+#helicopter h2{font-size:clamp(21px,2.4vw,29px);line-height:1.22}
+#helicopter h3{font-size:17px;letter-spacing:-.02em}
+#helicopter p{font-size:16px;line-height:1.56;color:#466074}
+#helicopter button,#helicopter a{font:inherit;line-height:1.25;font-weight:750;transition:background .16s,box-shadow .16s,transform .15s;border:0;cursor:pointer;touch-action:manipulation}
+#helicopter button:disabled{cursor:default}
+#helicopter :is(button,a):focus-visible{outline:3px solid #e79218;outline-offset:3px}
+#helicopter :is(button,a):not(:disabled):active{transform:translateY(2px)}
+#helicopter .button-row{display:flex;align-items:center;gap:12px;flex-shrink:0;flex-wrap:wrap}
+#helicopter :is(.gold,.ghost,.primary,.soft){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:12px 19px;font-size:15px;border-radius:12px;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+#helicopter .gold{color:#142238;background:linear-gradient(180deg,#ffe678,#ffca28);box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721}
+#helicopter .gold svg{width:17px;height:17px}
+#helicopter .ghost{color:#fff;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff50}
+#helicopter .soft{color:#193e5b;background:#eaf3f8;min-height:40px;padding:10px 15px}
+#helicopter .primary{color:white;background:#163e5a}
+#helicopter :is(.primary,.gold):disabled{opacity:.52}
+#helicopter .primary span{background:#ffffff20;font-size:13px;border-radius:5px;padding:3px 5px}
+@media(hover:hover){
+ #helicopter :is(.gold,.ghost,.primary,.soft,.signals button):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}
+ #helicopter .ghost:hover{background:#ffffff24}
+ #helicopter .soft:hover{background:#d6e5ec}
+}
+/* Intro and status */
+#intro{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:#091c36;color:white;display:flex;align-items:center;min-height:clamp(296px,28vw,342px);box-shadow:0 8px 28px #1224481b}
+#showcase,#scene{position:absolute;inset:0;overflow:hidden}
+#showcase{left:36%;z-index:-1}
+#showcase:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091c36 0%,#091c36b0 9%,transparent 29%)}
+#intro:before{content:"";position:absolute;inset:0 49% 0 0;background:linear-gradient(90deg,#081832 1%,#091c36 69%,transparent 99%);pointer-events:none}
+#intro:after{content:"";position:absolute;inset:0 48% 0 0;background:radial-gradient(circle,#78e9fe26 1px,transparent 1.4px) 2px 2px/10px 10px;mask-image:linear-gradient(90deg,black,transparent 31%,transparent 66%,black 83%,transparent);pointer-events:none;opacity:.65}
+#flight{width:100%;height:100%;object-fit:cover;display:block}
+#showcase #flight{object-position:44% 50%}
+.intro-text{position:relative;padding:32px clamp(22px,3.8vw,48px);z-index:1;max-width:53%}
+.overline{display:flex;align-items:center;gap:13px;font-size:12px;line-height:1.3;font-weight:850;letter-spacing:.13em;color:#ffe46e}
+.overline span{display:inline-block;background:var(--gold);color:#152943;padding:6px 10px;border-radius:6px;letter-spacing:.08em;font-size:11px}
+#helicopter h1{font-size:clamp(49px,5.7vw,76px);letter-spacing:-.047em;line-height:1.14;margin:9px 0 12px;font-weight:900}
+#helicopter .intro-text p{color:#daebff;font-size:clamp(15px,1.42vw,18px);line-height:1.55}
+.intro-text .button-row{margin-top:23px}
+#mission-head,#missions,#missions button,#reward{display:flex;align-items:center;gap:10px}
+#mission-head{margin:17px 0;justify-content:space-between;scroll-margin-top:12px}
+#missions{flex:1}
+#missions button{padding:10px 16px;min-height:54px;background:#fff;border-radius:13px;border:1px solid var(--line);color:#2e5066;justify-content:center;letter-spacing:-.018em}
+#missions button b,.road-body button b{width:29px;height:29px;display:grid;place-items:center;background:#e9f2f6;border-radius:9px;font-size:13px;font-weight:850}
+#missions button[aria-pressed=true]{color:white;background:#163a52;border-color:#163a52;box-shadow:0 3px 10px #12344a1a}
+#missions button[aria-pressed=true] b{background:#ffda46;color:#18344c}
+#missions button.done b,.road-body button.done b{background:#5ef0be;color:#0c4a3e}
+#helicopter #reward{background:#f0f7ff;color:#29405a;padding:7px 15px;border-radius:13px;border:1px solid #bfd3e3}
+#reward svg{width:33px;height:38px}
+#reward strong{display:block;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+#reward-count{font-size:18px;letter-spacing:-.05em}
+#meter{display:flex;gap:3px;margin-top:5px}
+#meter i{height:5px;flex:1;border-radius:2px;background:#cedce8}
+#meter .done{background:#3295bb}
+#helicopter #reward.earned{background:linear-gradient(115deg,#e2f7ff,#b1d5ef);border-color:#87b7dd}
+/* Code missions */
+.mission,.brief{padding:clamp(16px,2.05vw,26px);background:white;box-shadow:0 5px 25px #12344a08;border:1px solid var(--line);border-radius:20px}
+.mission-top,.foot-actions,.brief,.bin-heading,.program-title,.lab-result,.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#helicopter .mission-top p,#helicopter .brief p{margin-top:5px}
+.workspace,.debug-grid{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bin,.lab,.fix{border-radius:16px;padding:15px;min-width:0;background:#f0f6f9}
+.bin-heading{margin-bottom:10px;padding:0 4px;min-height:30px}
+#helicopter .bin-heading span,#helicopter .bin-heading button{font-size:13px;font-weight:670;color:#50657b;padding:5px 0;background:none}
+#helicopter .bin-heading button{color:#d1f6ff}
+#helicopter .bin-heading button:disabled{opacity:.6}
+#pool,#slots,#options{display:grid;gap:7px}
+#helicopter .block-choice,#helicopter .slot-btn,#helicopter .fix-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:5px 10px;background:white;color:#1c3e55;border:1px solid #cfdee6;border-radius:11px;min-height:76px;text-align:left}
+#helicopter .block-choice img,#helicopter .slot-btn img{display:block;min-width:0;width:auto;height:auto;max-height:62px;max-width:53%;flex-shrink:1}
+#helicopter .block-choice span{font-size:14px;max-width:42%;line-height:1.33;flex:1}
+#helicopter .block-choice:disabled{opacity:.34}
+#helicopter .block-choice:not(:disabled):hover,#helicopter .fix-btn:not(:disabled):hover{border-color:#42b6cd;box-shadow:0 3px 9px #0e55731a}
+.code,.lab{background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff}
+#helicopter .slot-btn{color:white;background:#071a304f;border:1px dashed #5e86a2;justify-content:flex-start;gap:14px}
+#helicopter .slot-btn.filled{background:#1c425d;border:1px solid #3f627e}
+#helicopter .slot-btn.problem{border-color:#ff867f;box-shadow:inset 0 0 0 1px #ff867f}
+#helicopter .slot-btn b{font-size:13px;color:#c0e0f1;min-width:24px;text-align:center}
+#helicopter .slot-btn span{font-size:14px;color:#a6c4d9;font-weight:550}
+#helicopter .slot-btn img{max-width:calc(100% - 76px)}
+#helicopter .slot-btn i{margin-left:auto;font-style:normal;font-weight:500;font-size:22px;color:#c8efff}
+#helicopter .slot-btn.filled:disabled i{font-size:16px;color:#6bffcb}
+#helicopter .message,#helicopter #save-note{font-size:15px;font-weight:600;max-width:75ch}
+#helicopter .message.good{color:#00734d}
+#helicopter .message.bad,#helicopter #save-note{color:#a53629}
+#save-note{padding:15px}
+#helicopter .lab,#helicopter .fix{padding:22px}
+.lab h3 b{background:#3dd2ef;color:#052744;border-radius:7px;padding:3px 8px;float:right}
+#options{gap:10px;margin-top:17px}
+#helicopter .fix-btn{padding:12px;flex-direction:column;align-items:flex-start;justify-content:center;min-height:117px;line-height:1.3;font-size:15px}
+.fix-btn img{max-height:62px;width:auto;max-width:100%}
+#helicopter .fix-btn.bad{border-color:#d36056;background:#fff4f3}
+#helicopter .fix-btn.good{border-color:#1aaa79;background:#e6fff6}
+#helicopter .fix-btn:disabled:not(.good){opacity:.6}
+#helicopter.playing #intro{display:none}
+#helicopter.playing #mission-head{margin-top:0}
+.brief{padding:0 2px 14px;background:none;border:0;box-shadow:none}
+#helicopter .brief h2{font-size:23px}
+#helicopter .note{font-size:14px;margin:15px 2px}
+#helicopter dialog{padding:0;border:none;border-radius:21px;box-shadow:0 20px 90px #00112c66;max-height:92dvh;max-width:94vw;background:#fff;color:var(--ink);width:850px;overscroll-behavior:contain}
+#helicopter dialog::backdrop{background:#03132ed9;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-top{position:sticky;top:0;background:#fff;padding:14px 22px;z-index:3;border-bottom:1px solid var(--line)}
+#helicopter .dialog-top h2{font-size:22px}
+#helicopter .close{background:#e8f0f5;color:#18344c;font-size:27px;font-weight:400;line-height:1;flex-shrink:0}
+.guide-body,.road-body{padding:20px}
+.model{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.model img,#scroll-code img,.foil img{height:auto;max-width:100%;display:block}
+.model img{border-radius:15px}
+.model dl{margin:0;display:grid;gap:10px}
+.model dl div{display:flex;align-items:center;gap:12px}
+.model dt{color:white;background:#143956;border-radius:9px;font-weight:850;font-size:16px;flex-shrink:0;width:34px;height:34px;display:grid;place-items:center}
+.model dd{margin:0;font-size:15px;line-height:1.3;font-weight:650}
+#helicopter .guide-body p{margin:16px 0}
+#scroll-code{overflow:auto;max-height:56vh;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+#scroll-code.large img{width:1290px;max-width:none}
+#helicopter #road{width:470px}
+#helicopter .road-body button{margin:12px 0 0;padding:13px;width:100%;background:#eef6fa;color:#143953;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px}
+.road-body button span{margin-left:auto;color:#00734d}
+#helicopter #prize{width:720px;color:white;background:radial-gradient(circle at 30% 52%,#7eafde70,transparent 58%),linear-gradient(125deg,#142d49,#08142c)}
+#prize .close{position:absolute;right:14px;top:14px;z-index:2;background:#ffffff1a;color:white}
+.prize-body{display:flex;align-items:center;gap:32px;padding:40px}
+.foil{position:relative;width:45%;flex-shrink:0;overflow:hidden;border-radius:6%;box-shadow:0 10px 30px #0008;transform:rotate(-4deg)}
+.foil:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8,transparent 65%);transform:translateX(-140%)}
+#prize[open] .foil:after{animation:shine 3.8s .2s infinite}
+@keyframes shine{0%{transform:translateX(-140%)}50%,100%{transform:translateX(140%)}}
+#helicopter #prize-title{margin:12px 0;font-size:clamp(24px,3.2vw,36px);line-height:1.15}
+#helicopter #prize p{color:#d4e4f5;margin-bottom:14px}
+.prize-info a{margin-top:10px;width:100%}
+@media(max-width:1000px){
+ #missions button{padding:10px;gap:7px;font-size:15px}
+ #missions{gap:6px}
+ .intro-text{max-width:56%}
+ #helicopter .intro-text .button-row{gap:9px}
+ #helicopter .intro-text button{padding:11px 14px}
+ #helicopter .bin-heading span{display:none}
+ #helicopter .block-choice span{font-size:13px}
+}
+@media(max-width:860px){
+ #helicopter{width:calc(100% - 32px);padding-top:16px}
+ #helicopter #reward{padding:5px 10px}
+ #reward>span{display:none}
+ .intro-text{padding:28px 20px}
+ #intro{min-height:270px}
+ #showcase{left:44%}
+ #helicopter .intro-text button{padding:10px 11px;font-size:14px}
+ #helicopter .block-choice{flex-direction:column;justify-content:center;gap:1px}
+ #helicopter .block-choice span{max-width:none;flex:none;text-align:center}
+ #helicopter .block-choice img{max-width:100%;max-height:47px}
+ .bin,.lab,#helicopter .fix{padding:11px}
+ .workspace,.debug-grid{gap:10px}
+ #helicopter .slot-btn{gap:5px}
+ .bin-heading{gap:3px}
+ #helicopter .bin-heading h3{font-size:15px}
+ #helicopter .bin-heading button{font-size:12px}
+ .foot-actions,.mission-top{flex-wrap:wrap;gap:8px}
+ .mission-top .soft{order:-1}
+ #helicopter .mission-top .soft{font-size:13px;min-height:32px;padding:5px 12px}
+ #helicopter .fix-btn{font-size:14px}
+ #helicopter .lab{padding:13px}
+}
+@media(max-width:680px){
+ #helicopter{width:calc(100% - 22px);padding-top:12px}
+ #intro{flex-direction:column;align-items:stretch;border-radius:18px}
+ #intro:after,#intro:before{display:none}
+ #showcase{position:relative;left:0;height:clamp(197px,59vw,300px);width:100%}
+ #showcase:after{background:linear-gradient(transparent 85%,#091c36)}
+ #showcase #flight{object-position:center}
+ .intro-text{max-width:100%;background:linear-gradient(#091c36,#081730);padding:4px 19px 21px}
+ .overline{gap:10px;font-size:10px}
+ .overline span{font-size:10px;padding:4px 7px}
+ #helicopter h1{font-size:41px;margin:6px 0}
+ #helicopter .intro-text p{font-size:14px;line-height:1.45}
+ .intro-text .button-row{margin-top:14px}
+ #helicopter .intro-text button{font-size:13px;min-height:41px}
+ #mission-head{flex-direction:column-reverse;align-items:stretch;gap:9px;margin:11px 0}
+ #helicopter #reward{width:100%;padding:5px 11px;gap:8px}
+ #reward>span{display:flex;align-items:center;gap:12px;flex:auto}
+ #meter{flex:auto;margin:0}
+ #reward svg{width:24px;height:27px}
+ #reward-count{font-size:15px}
+ #missions button{flex-direction:column;width:33.33%;font-size:13px;padding:6px 1px;gap:4px;line-height:1.2;white-space:nowrap;letter-spacing:-.03em}
+ #missions button b{width:25px;height:23px;border-radius:7px;font-size:12px}
+ .mission{padding:14px 11px}
+ #helicopter .mission-top p,#helicopter .brief p,#helicopter .message,#helicopter .guide-body p{font-size:14px;line-height:1.45}
+ .workspace,.debug-grid{margin:14px 0;gap:6px}
+ .bin{padding:6px;border-radius:12px}
+ .bin-heading{flex-direction:column;justify-content:center;align-items:center;margin-bottom:6px;min-height:45px;padding:0;gap:1px}
+ #helicopter .bin-heading h3{font-size:13px;text-align:center;letter-spacing:-.025em}
+ #helicopter .bin-heading button,#helicopter .bin-heading span{display:block;font-size:11px;font-weight:600;line-height:1.15;text-align:center}
+ #helicopter .block-choice,#helicopter .slot-btn{padding:3px;flex-direction:column;min-height:83px;height:100%;gap:3px;justify-content:center}
+ #helicopter .block-choice img,#helicopter .slot-btn img{max-height:39px;max-width:100%}
+ #helicopter .block-choice span,#helicopter .slot-btn span{font-size:11.5px;line-height:1.18}
+ #pool,#slots{gap:5px;grid-template-rows:repeat(5,1fr)}
+ #helicopter .slot-btn b{font-size:12px}
+ #helicopter .slot-btn i{position:absolute;right:6px;top:3px;font-size:19px}
+ #helicopter .foot-actions .button-row{width:100%;gap:7px}
+ #helicopter .foot-actions button{flex:1;white-space:normal;padding:11px}
+ .debug-grid,.model{grid-template-columns:100%;gap:12px}
+ .sequence img{max-height:44px}
+ #helicopter .fix-btn{min-height:98px}
+ .brief{gap:4px}
+ #helicopter .brief .soft{font-size:12px;padding:9px;white-space:normal;max-width:65px}
+ .dialog-top,.road-body,.guide-body{padding:14px}
+ .prize-body{flex-direction:column;gap:17px;padding:22px 18px;text-align:center}
+ .prize-info .overline{justify-content:center}
+ .foil{width:min(50%,28svh)}
+ #helicopter #prize-title{margin:6px 0}
+ #helicopter #prize p{font-size:14px;margin:0}
+}
+@media(max-width:360px){
+ #helicopter .intro-text{padding-inline:11px}
+ #helicopter .intro-text button{padding:8px;font-size:12px}
+ #missions button{font-size:11.6px}
+ #helicopter .bin-heading h3{font-size:12px}
+ #helicopter .block-choice span{font-size:10.8px}
+ #helicopter .slot-btn i{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#helicopter *{transition:none!important;animation:none!important}}
+.program-title{margin-top:16px}
+/* Flight deck */
+#helicopter #flight{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#helicopter .intro-text{max-width:51%}
+#helicopter h1{font-size:clamp(43px,5.25vw,70px)}
+#helicopter .intro-text p{font-size:clamp(14px,1.3vw,17px)}
+.build-tools{display:flex;flex-direction:column;gap:6px}
+#helicopter .build-tools button{font-size:14px}
+#helicopter .enlarged .workspace{grid-template-columns:100%}
+#helicopter .enlarged :is(.block-choice,.slot-btn){min-height:110px}
+#helicopter .enlarged :is(.block-choice,.slot-btn) img{height:auto;max-height:88px;max-width:min(100%,520px);width:100%;object-fit:contain}
+#helicopter .enlarged .slot-btn img{max-width:calc(100% - 75px)}
+#helicopter .enlarged #pool,#helicopter .enlarged #slots{grid-template-rows:auto}
+#helicopter .enlarged .block-choice span{font-size:15px}
+#helicopter .brief{min-height:50px}
+#variant{display:flex;padding:3px;gap:3px;border-radius:12px;background:#dfeaf1}
+#helicopter #variant button{border-radius:9px;padding:8px 13px;font-size:14px;color:#294a63;background:transparent}
+#helicopter #variant button[aria-pressed=true]{background:#163a52;color:white}
+#helicopter #variant #patched[aria-pressed=true]{background:#08775f}
+#helicopter #fly-patched{margin-top:7px;white-space:normal}
+#helicopter .brief{flex-wrap:wrap}
+@media(max-width:680px){
+ #helicopter #variant button{padding:9px;font-size:13px}
+ #helicopter #variant{flex:1;justify-content:stretch;min-width:210px}
+ #helicopter #variant button{flex:auto}
+}
+#objectives,#objectives span,.flight-head,.motors,.motors>div>div,.sensor-row,.signals,.presets,.sim-foot,.commands,.readout,.small-hub{display:flex;align-items:center;gap:10px}
+#objectives span{color:#3e5874;line-height:1.3;font-size:14px;font-weight:700;gap:7px}
+#objectives span:before{content:"";border:2px solid #a1b6ca;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;flex:none}
+#objectives span.done{color:#086348}
+#objectives span.done:before{content:"✓";color:white;background:#05956a;border-color:#05956a;font-weight:850;font-size:13px}
+#console{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(346px,1fr);gap:14px;scroll-margin-top:8px}
+#dashboard{min-width:0;background:#081c36;color:white;border:1px solid #20354d;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px #17395614}
+.flight-head{background:linear-gradient(105deg,#163d59,#091b36 74%);padding:12px 19px;gap:15px;min-height:80px}
+.flight-head small{color:#a7d8f3;font-weight:770;font-size:11px;letter-spacing:.115em}
+#helicopter #phase{color:white;font-size:clamp(20px,2.1vw,25px);font-weight:820;margin-top:1px}
+#dashboard[data-phase="emergency"] .flight-head{background:linear-gradient(100deg,#811934,#38142c)}
+#dashboard[data-phase="emergency"] #phase{color:#ffe7eb}
+.hub{display:flex;align-items:center;gap:5px;border:1px solid #bdc9d8;background:linear-gradient(110deg,#fff,#becfda);padding:6px;border-radius:12px}
+#matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#0e1a2e;padding:4px;border-radius:5px}
+#matrix i{width:5px;height:5px;background:#274356;border-radius:1px}
+#matrix .on{background:#ffdf82;box-shadow:0 0 3px #ffd55c}
+#power{width:14px;height:14px;box-shadow:0 0 0 1px #fff,0 1px 3px #13284599;border-radius:50%;background:#c9d3dc;border:2px solid #506272}
+#helicopter #sound{margin-left:auto;display:grid;place-items:center;background:#ffffff13;color:white;border:1px solid #ffffff36;width:42px;height:42px;border-radius:11px;flex-shrink:0}
+#sound svg{height:20px;width:20px}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+#scene{position:relative;min-height:0;flex:auto;inset:auto;overflow:hidden;aspect-ratio:2.06;isolation:isolate;width:100%;background:#122c47}
+#scene #flight{position:absolute;inset:0;z-index:-1}
+.altitude,#hold{position:absolute;top:14px;background:#051326d9;border:1px solid #9ed5ff5c;box-shadow:0 4px 12px #16305226;padding:7px 12px;font-weight:800;font-size:17px;line-height:1.35;color:white;border-radius:11px;font-variant-numeric:tabular-nums}
+.altitude{left:15px;display:flex;align-items:center;gap:10px}
+.altitude b{color:#8cecff;font-size:14px}
+#hold{right:15px;min-width:88px;text-align:center;padding:5px 12px;color:#ffdf55}
+#hold div{height:4px;background:#2c4361;border-radius:2px;overflow:hidden}
+#hold i{display:block;background:#ffdd4b;height:4px;transform-origin:0 50%}
+.motors{background:#091d37;padding:15px 20px 19px;gap:26px}
+.motors>div{flex:1}
+.motors span{font-size:15px;font-weight:690}
+.motors b,.sensor b,.sensor-row label b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;font-size:15px;line-height:1;background:#54e4ff;color:#092341;font-weight:850}
+.motors strong{margin-left:auto;font-size:19px;color:#6ce8ff;font-variant-numeric:tabular-nums}
+.motors i{display:block;border-radius:10px;height:6px;background:#284461;margin-top:8px;overflow:hidden}
+.motors em{display:block;background:#3cdfff;width:0;height:100%;border-radius:8px;transition:width .24s}
+.motors>div+div em,.motors>div+div b{background:#ff699d}
+.motors>div+div strong{color:#ff93b9}
+.controller{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 18px #12344a09;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-width:0}
+#direction{padding:13px 15px;border-radius:13px;background:#eaf6ff;border-left:4px solid #279aca}
+#direction b{font-size:13px;color:#1c688f;font-weight:830;line-height:1.18}
+#helicopter #direction p{font-size:15px;font-weight:660;line-height:1.39;color:#183852;margin-top:4px;min-height:2.78em}
+#direction.success{background:#e8faf3;border-color:#0fb17d}
+#direction.success b{color:#06714d}
+#direction.halt{background:#ffefef;border-color:#dd3350}
+#direction.halt b{color:#a81d37}
+#helicopter .sensor h3,.sensor-row label{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;line-height:1.24;letter-spacing:-.02em}
+.sensor b,.sensor-row label b{color:#fff;background:#153955}
+.sensor-row{justify-content:space-between}
+#distance-out{font-size:21px;font-weight:840;letter-spacing:-.03em;color:#124974}
+#distance{width:100%;margin:1px 0 3px;accent-color:#147da5;cursor:pointer;height:34px}
+#distance:focus-visible{outline:2px solid #ffba22;outline-offset:3px}
+.signals{margin-top:11px}
+#helicopter .signals button,#helicopter .presets button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;flex:1;background:#e8f7f0;color:#006043;border-radius:12px;font-size:15px;border:1px solid #93daca;font-weight:800;padding:7px}
+#helicopter :is(#red,#try-red){background:#fff0ee;border-color:#ffb5bb;color:#a21c34}
+.signals i{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#78ffc9,#00a863 55%,#027b54)}
+:is(#red,#try-red) i{background:radial-gradient(circle at 30% 25%,#ffb9b9,#f02441 55%,#ae1630)}
+#helicopter .signals button.fired{box-shadow:inset 0 0 0 2px currentColor}
+#helicopter .presets button,#helicopter #try-again{background:#f1f6fa;color:#1e4663;border-color:#d6e5ed;min-height:40px}
+#helicopter .presets button[aria-pressed=true]{background:#153952;color:#fff;border-color:#153952}
+#helicopter .presets button:hover{border-color:#309ab5}
+#helicopter .commands button{font-size:14px;min-height:43px;flex:1;padding:9px}
+#helicopter #restart.call{background:#ffda46;color:#15304a}
+.readout{padding:16px 21px;background:white;border-radius:15px;border:1px solid var(--line);margin:14px 0 11px;justify-content:space-between}
+#helicopter #condition{font-size:15px;line-height:1.44}
+#condition-block{max-width:51%;height:auto;max-height:63px}
+.sim-foot{justify-content:space-between;color:#435e71;font-size:14px}
+#helicopter .fix-btn{min-height:89px;gap:12px;flex-direction:row;align-items:center;justify-content:flex-start;line-height:1.4;padding:15px}
+.fix-btn b{border-radius:9px;min-width:31px;height:31px;display:grid;place-items:center;font-size:15px;background:#e4edf6}
+#helicopter .fix-btn.good b{background:#12b27c;color:white}
+#helicopter .fix-btn.bad b{background:#be4157;color:white}
+.sequence{display:flex;flex-direction:column;align-items:flex-start;margin:22px auto 16px;max-width:360px}
+.sequence img{width:auto;height:auto;max-width:100%;max-height:80px}
+.sequence img+img{margin-top:-9px}
+.small-hub{border-radius:12px;background:#e0375a31;padding:10px 15px;margin-top:24px;color:#ffe9e9;font-weight:740;font-size:15px}
+.small-hub b{background:#fd4365;color:white;font-size:25px;line-height:1;padding:3px 7px;border-radius:7px}
+#comparison{border-top:1px solid var(--line);margin-top:21px;padding-top:20px}
+#helicopter #comparison p{margin:8px 0}
+#helicopter #comparison .signals{max-width:495px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.compare-grid div{background:#132f49;color:#e4edf6;border-radius:14px;padding:14px 17px;font-size:14px;font-weight:700}
+.compare-grid strong{display:block;color:#77f2d8;font-size:17px}
+.compare-grid strong.off{color:#ff9ebe}
+#helicopter #compare-note{font-size:15px;font-weight:650;color:#21577e}
+#prize .overline{color:#acdffa}
+@media(min-width:861px) and (max-width:1010px){
+  #helicopter .intro-text{padding:24px}
+  #helicopter .intro-text p{font-size:14px}
+  #helicopter #scene{aspect-ratio:1.6}
+}
+@media(max-width:860px){
+ .build-tools{flex-direction:row;flex-wrap:wrap}
+ #helicopter .intro-text{max-width:57%}
+ #helicopter .intro-text p{font-size:14px}
+ #console{grid-template-columns:100%;gap:10px}
+ #scene{aspect-ratio:2.5;max-height:350px}
+ .flight-head{min-height:62px;padding:8px 13px}
+ .motors{padding:10px 14px 14px}
+ .controller{display:grid;grid-template-columns:.94fr 1fr;gap:12px 18px;padding:15px}
+ #direction,.commands{grid-column:1/-1}
+ #helicopter #direction p{min-height:0}
+ .brief{gap:7px;flex-wrap:wrap}
+ .sim-foot{flex-wrap:wrap}
+ #objectives span{font-size:13px}
+}
+@media(max-width:680px){
+ #helicopter .intro-text{max-width:100%;width:100%}
+ #helicopter h1{font-size:40px}
+ #helicopter .build-tools button{font-size:12px;padding:7px 8px;min-height:35px}
+ #helicopter .build-tools{gap:6px}
+ .sequence img+img{margin-top:-7px}
+ #helicopter .enlarged :is(.block-choice,.slot-btn) img{max-width:100%;max-height:68px}
+ #helicopter .enlarged .slot-btn i{top:0}
+ #helicopter .enlarged .slot-btn{gap:10px}
+ #helicopter .enlarged .workspace{grid-template-columns:minmax(0,1fr)}
+ #helicopter .brief h2{font-size:21px}
+ .brief{padding:0 4px 10px}
+ #objectives{gap:6px 10px;flex-wrap:wrap}
+ #objectives span{font-size:12px;gap:5px}
+ #objectives span:before{width:13px;height:13px;font-size:10px}
+ #dashboard,.controller{border-radius:16px}
+ #scene{aspect-ratio:1.71;max-height:290px}
+ .flight-head{min-height:55px;gap:9px;padding:7px 11px}
+ .flight-head small{font-size:9px;display:block}
+ #helicopter #phase{font-size:18px}
+ .hub{gap:4px;padding:5px;border-radius:9px}
+ #matrix{gap:2px;padding:3px}
+ #matrix i{height:4px;width:4px}
+ #power{width:11px;height:11px}
+ #helicopter #sound{width:37px;height:37px}
+ .altitude,#hold{top:7px;padding:4px 8px;font-size:14px;gap:6px;border-radius:8px;left:8px}
+ #hold{left:auto;right:8px;min-width:59px}
+ .altitude b{font-size:12px}
+ .motors{gap:16px;padding:6px 12px 10px}
+ .motors>div>div{gap:5px}
+ .motors span{font-size:12px}
+ .motors b{width:20px;height:20px;border-radius:5px;font-size:12px}
+ .motors strong{font-size:15px}
+ .motors i{height:5px;margin-top:5px}
+ .controller{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);padding:12px;gap:11px}
+ #direction{padding:8px 10px}
+ #direction b{font-size:12px}
+ #helicopter #direction p{font-size:14px;margin-top:1px;line-height:1.36}
+ #helicopter .sensor h3,.sensor-row label{font-size:13px;gap:6px}
+ .sensor-row label b,.sensor b{width:21px;height:21px;border-radius:6px;font-size:13px}
+ .sensor .signals{flex-direction:column;gap:6px;margin-top:7px}
+ #helicopter .sensor .signals button{width:100%;min-height:40px;font-size:14px;border-radius:9px}
+ .signals i{width:13px;height:13px}
+ #distance-out{font-size:15px}
+ #distance{margin:5px 0;height:31px}
+ .presets{gap:4px}
+ #helicopter .presets button{font-size:12px;padding:5px 0;white-space:nowrap;min-height:41px;border-radius:8px}
+ #helicopter .commands button{font-size:13px;min-height:40px}
+ .readout{flex-direction:column;align-items:flex-start;padding:12px;font-size:14px}
+ #condition-block{max-width:100%}
+ #helicopter #condition,.sim-foot{font-size:14px}
+ #helicopter .fix-btn{min-height:70px;font-size:14px;padding:12px}
+ .compare-grid{gap:5px}
+ .compare-grid div{font-size:12px;padding:10px 8px}
+ .compare-grid strong{font-size:14px;line-height:1.35;margin-top:5px}
+ #helicopter #comparison .signals{gap:5px}
+ #helicopter #comparison button{font-size:13px;padding:5px;gap:4px}
+}
+@media(max-width:367px){
+ #helicopter .intro-text p{font-size:13px}
+ #helicopter .build-tools button{font-size:11px}
+ .flight-head small{letter-spacing:.055em;font-size:8px}
+ #helicopter #phase{font-size:16px}
+ #helicopter .sensor h3,.sensor-row label{font-size:12px;gap:4px}
+ .sensor-row{gap:4px}
+ .controller{padding:9px;gap:7px}
+ #helicopter .presets button{font-size:11px}
+ #helicopter .motors span{font-size:11px}
+ #helicopter .commands button{font-size:12px}
+}
 
-/* Fit complete SVGs in compact mode, preserve optional full-size zoom. */
-.lesson-page:not(.block-zoom) .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .stack .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .active-condition .block-viewport img,.lesson-page:not(.block-zoom) .debug-stack .block-viewport img{width:auto;height:auto;max-width:100%;max-height:var(--challenge-block-height);height:var(--challenge-block-height);object-fit:contain;object-position:left}
-@media(max-width:680px){.lesson-page:not(.block-zoom) .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .stack .block-choice[data-block] .block-viewport img,.lesson-page:not(.block-zoom) .active-condition .block-viewport img,.lesson-page:not(.block-zoom) .debug-stack .block-viewport img{height:auto;max-height:var(--challenge-block-height);width:auto;max-width:100%;}}
-/* On wide screens place the Greek caption alongside the SVG to reduce vertical scrolling. */
-@media(min-width:1250px){.lesson-page:not(.block-zoom) .block-choice{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:center;gap:4px 10px}.lesson-page:not(.block-zoom) .block-choice .step-number{grid-column:1/-1}.lesson-page:not(.block-zoom) .block-choice .block-label{min-width:0;overflow-wrap:anywhere}}
+/* Helicopter: reorder blocks in the build mission without altering the ring or other missions. */
+#helicopter #slots .slot-entry{
+ display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;min-width:0;
+ border-radius:12px;transition:opacity .15s,background .15s,outline .15s;
+}
+#helicopter #slots .slot-entry.solved{grid-template-columns:minmax(0,1fr)}
+#helicopter #slots .slot-entry .slot-btn{width:100%;min-width:0;min-height:76px}
+#helicopter #slots .slot-actions{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+#helicopter #slots .slot-actions:empty{pointer-events:none}
+#helicopter #slots .slot-actions button{
+ display:grid;place-items:center;min-height:30px;width:36px;padding:0;
+ border-radius:7px;border:1px solid #5b86a4;
+ background:#183d59;color:#e5f7ff;
+ font:800 18px/1 system-ui,sans-serif;cursor:pointer;
+ touch-action:manipulation;user-select:none;
+}
+#helicopter #slots .slot-actions button:not(:disabled):hover{background:#275c7e;border-color:#78ccea}
+#helicopter #slots .slot-actions button:disabled{opacity:.33;cursor:default}
+#helicopter #slots .slot-actions .slot-grip{
+ color:#ffe16e;font-size:21px;cursor:grab;touch-action:none;
+}
+#helicopter #slots .slot-actions .slot-grip:active{cursor:grabbing}
+#helicopter #slots .slot-entry.dragging{opacity:.6}
+#helicopter #slots .slot-entry.drop-target{outline:2px solid #ffd956;outline-offset:2px;background:#ffe3651a}
+@media(max-width:680px){
+ #helicopter #slots .slot-entry{grid-template-columns:minmax(0,1fr) 31px;gap:3px}
+ #helicopter #slots .slot-actions{gap:3px}
+ #helicopter #slots .slot-actions button{width:31px;min-height:26px;font-size:17px}
+ #helicopter #slots .slot-actions .slot-grip{font-size:19px}
+ #helicopter #slots .slot-entry .slot-btn{min-height:83px}
+}
 
-/* Flight Premium — isolated to the simulator. */
-.flight-panel .flight-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}.flight-console{padding:0;overflow:hidden;background:linear-gradient(145deg,#102f42,#0a2333);border:1px solid #33596b;box-shadow:0 12px 26px #12354a20;color:#fff}.flight-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;background:#081c2a;border-bottom:1px solid #345363;font-size:10px;font-weight:850;letter-spacing:.1em;color:#a8c7d4}.flight-top span:first-child{color:#f7d865;display:flex;align-items:center;gap:8px}.flight-top i{width:7px;height:7px;background:#f4cb33;border-radius:50%;box-shadow:0 0 10px #f4cb3366}.flight-console .console-head{padding:16px 18px 12px}.flight-console .console-head small{font-size:10px;color:#b8d0db}.flight-console #phase{font-size:clamp(18px,2.1vw,25px);line-height:1.2;margin:5px 0 0}.flight-hub{display:flex;align-items:center;gap:10px;flex-shrink:0;background:#0b2232;border:1px solid #436579;border-radius:10px;padding:7px 10px}.flight-console .matrix{position:static;width:47px;background:#081b27;padding:5px;gap:2px}.flight-console .matrix i{background:#324a59}.flight-console .matrix i.on{background:#f9e47d;box-shadow:0 0 3px #f4cb3380}.flight-console #power{width:15px;height:15px;border:2px solid #e1edf0;box-shadow:0 0 10px #dce5eb33}.flight-console .heli-scene{margin:0 12px;border:1px solid #385b6c;border-radius:12px;background:#0a2335}.flight-art{display:block;width:100%;height:auto}.flight-console #heli{transition:transform .35s ease-out}.flight-console #rotor-a{transform-box:view-box;transform-origin:287px 145px}.flight-console #rotor-b{transform-box:view-box;transform-origin:514px 170px}.flight-console #rotor-a.running{animation:flight-main var(--spin-time,.4s) linear infinite}.flight-console #rotor-b.running{animation:flight-tail var(--spin-time,.4s) linear infinite}@keyframes flight-main{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.12)}}@keyframes flight-tail{to{transform:rotate(360deg)}}.flight-console .motor-grid{padding:12px;gap:10px}.flight-console .motor-grid>div{background:#122c3d;border:1px solid #395c70;border-radius:10px;padding:12px;min-width:0}.flight-console .motor-grid small{display:flex;align-items:center;gap:6px;letter-spacing:.035em;font-size:10px;color:#d0e0e7}.flight-console .motor-grid small b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:5px;background:#f4cb33;color:#182b3c}.flight-console .motor-grid>div+div small b{background:#38c8e8}.flight-console .motor-grid strong{font-size:clamp(24px,3vw,34px);font-variant-numeric:tabular-nums;line-height:1.4}.flight-console .meter{height:8px;background:#091d2a}.flight-console #bar-a{background:linear-gradient(90deg,#d9ac1b,#ffe578)}.flight-console #bar-b{background:linear-gradient(90deg,#067fa4,#62dcf0)}.flight-console #sim-note{min-height:0;margin:0;padding:13px 18px 15px;border-top:1px solid #345363;color:#d3e6ee;font-size:13px;line-height:1.5}.flight-console[data-phase=emergency] .console-head{background:#582a37}.flight-console[data-phase=emergency] #phase{color:#ffd3d6}
-.flight-controls{background:#f7fafb;border:1px solid #d5e4e9;border-radius:15px;padding:17px;display:grid;gap:12px;min-width:0}.flight-control-head>span{font-size:10px;font-weight:850;letter-spacing:.1em;color:#526b7a}.flight-control-head h3{margin:4px 0 1px;color:#17384b;font-size:19px;line-height:1.3}.flight-input{border:1px solid #d7e5eb;border-radius:10px;background:white;padding:13px;min-width:0}.flight-input label{align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.flight-input label b,.flight-input h3{display:flex;align-items:center;gap:7px;font-size:13px;margin:0;color:#17384b}.flight-port{display:inline-grid;place-items:center;width:25px;height:25px;background:#17384b;color:#fff;border-radius:6px;font-size:13px;font-weight:900;flex:none}.flight-input output{font-size:20px;font-variant-numeric:tabular-nums;color:#17384b;background:#fff2b7;padding:4px 8px;border-radius:6px}.flight-input input{accent-color:#147c9b;margin:14px 0 5px;cursor:pointer}.flight-input .range-labels{display:block;height:18px;position:relative;font-size:10px;color:#536c7a}.flight-input .range-labels span{position:absolute;left:0}.flight-input .range-labels span:nth-child(2){left:16%;transform:translateX(-50%)}.flight-input .range-labels span:nth-child(3){left:40%;transform:translateX(-50%)}.flight-input .range-labels span:last-child{left:auto;right:0}.flight-thresholds{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.flight-thresholds span{font-size:10px;color:#405969;background:#edf5f7;padding:4px 7px;border-radius:5px}.flight-input .hint{margin:8px 0 10px;font-size:12px}.flight-input .color-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.flight-input .color{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 6px;font-size:12px;font-weight:800;min-height:44px;border:1px solid transparent;line-height:1.25}.flight-swatch{display:block;width:13px;height:17px;border-radius:3px;background:#9be2a9;border:1px solid #fff9;flex:none}.flight-input .red .flight-swatch{background:#ff999e}.flight-input .neutral .flight-swatch{background:#d7e4ea;border:1px dashed #536b7a}.flight-input .neutral{grid-column:1/-1;background:#edf3f5;border-color:#d5e2e8}.flight-input .color[aria-pressed=true]{outline:2px solid #17384b;outline-offset:2px}.flight-input .color:focus-visible,#simulate #restart:focus-visible{outline:3px solid #b38512;outline-offset:3px}.flight-controls .active-condition{margin:0;padding:10px 12px;border:1px solid #d7e5eb;border-radius:10px;background:#fff;min-width:0}.flight-controls .active-condition>.hint{font-size:12px;font-weight:750}.flight-controls .active-condition .block-viewport img{height:auto;max-height:64px;max-width:100%;width:auto;object-fit:contain}.flight-controls #restart{background:#17384b;color:white;width:100%;min-height:44px;font-size:13px}.flight-disclaimer{margin:14px 0 4px;font-size:12px}.flight-panel .cl-actions{margin-top:12px}
-@media(max-width:900px){.flight-panel .flight-grid{grid-template-columns:1fr}.flight-controls{gap:10px}.flight-console .heli-scene{max-width:none}}@media(max-width:480px){.flight-panel{padding:13px}.flight-top{padding:10px 12px;font-size:9px;letter-spacing:.04em}.flight-console .console-head{padding:11px 12px}.flight-console .heli-scene{margin:0 7px}.flight-console .motor-grid{padding:8px;gap:7px}.flight-console .motor-grid>div{padding:9px}.flight-console .motor-grid small{font-size:9px;letter-spacing:0}.flight-console .motor-grid small b{min-width:18px;height:18px}.flight-console #sim-note{padding:11px 12px;font-size:12px}.flight-hub{padding:5px;gap:6px}.flight-console .matrix{width:37px}.flight-controls{padding:12px}.flight-input{padding:11px}.flight-controls .active-condition .block-viewport img{max-height:55px}.flight-input label b{font-size:12px}}@media(prefers-reduced-motion:reduce){.flight-console #heli{transition:none}.flight-console #rotor-a,.flight-console #rotor-b{animation:none!important}}
+/* Prize overlay stability: keep the card on a stable compositing layer.
+   The shine still plays once; the confetti and award melody are unchanged. */
+#helicopter #prize::backdrop{background:#03132ee0;backdrop-filter:none}
+#helicopter #prize .foil{backface-visibility:hidden;transform:rotate(-4deg) translateZ(0)}
+#helicopter #prize .foil::after{pointer-events:none;backface-visibility:hidden;will-change:transform}
 
-/* Helicopter reward: same album template, SPIKE accents. */
-.reward-progress{margin:18px 0;padding:16px 20px;background:#fff;border:1px solid #d5e8dc;border-radius:15px;display:grid;gap:8px}.reward-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.reward-progress h2{margin:4px 0 0;font-size:clamp(16px,2vw,20px);color:#17384b}.reward-progress-head>strong{font-size:23px;color:#126b80;font-variant-numeric:tabular-nums}.reward-progress progress{width:100%;height:9px;accent-color:#31b44b;border:0;border-radius:8px;overflow:hidden}.reward-progress progress::-webkit-progress-bar{background:#e5eee8}.reward-progress progress::-webkit-progress-value{background:#31b44b}.reward-steps{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#526b7a;font-weight:750}.reward-steps .done{color:#126b80}.reward-progress p{font-size:13px;margin:0;color:#526b7a}.reward-progress a{font-size:13px;font-weight:850;color:#126b80;width:max-content;max-width:100%}.helicopter-reward:not([hidden]){display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:24px;border:1px solid #cbdce4;background:#f4f9fb;margin-top:18px}.reward-art img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 12px #16392b30);animation:reward-appear .6s ease both}.helicopter-reward h2{margin:6px 0;color:#17384b}.helicopter-reward p{color:#40596a;font-size:14px;line-height:1.55}.helicopter-reward .cl-actions{flex-wrap:wrap}.helicopter-reward .btn{text-decoration:none}.helicopter-reward .cl-actions a{width:auto}.helicopter-reward #reward-storage-note{font-size:12px}.reward-progress [hidden],.helicopter-reward[hidden]{display:none!important}@keyframes reward-appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@media(max-width:600px){.reward-progress{padding:13px 15px}.helicopter-reward:not([hidden]){grid-template-columns:1fr;gap:14px}.reward-art{width:min(185px,100%);margin:auto}.helicopter-reward .cl-actions a{width:100%}}@media(prefers-reduced-motion:reduce){.reward-art img{animation:none}}
 
-.helicopter-reward .section-label,.reward-progress .section-label{color:#526a7b}.reward-progress progress{accent-color:#e9bb23}.flight-mission-check{margin-top:16px;padding:14px 16px;border:1px solid #d5e4e9;border-radius:12px;background:#f4f9fb;color:#17384b}.flight-mission-check>strong{font-size:14px}.flight-mission-check>div{display:flex;flex-wrap:wrap;gap:8px 18px;margin:9px 0}.flight-mission-check span{font-size:13px;font-weight:750;color:#526b7a}.flight-mission-check span.done{color:#17643e}.flight-mission-check p{font-size:13px;margin:0;line-height:1.55}.helicopter-reward .cl-actions .btn{width:auto}.helicopter-reward [hidden]{display:none!important}
-.reward-progress{border-color:#d6e3e8}.reward-progress progress::-webkit-progress-bar{background:#e5edf1}.reward-progress progress::-webkit-progress-value{background:#e9bb23}.reward-progress progress::-moz-progress-bar{background:#e9bb23}
+/* Helicopter award dialog / stable modal geometry (v3)
+   The confetti formerly lived directly in the scrollable <dialog>, so moving
+   absolute elements could enlarge its scroll overflow and jitter its painting.
+   Isolate flakes in a clipping, layout-neutral layer instead. */
+html:has(#helicopter){scrollbar-gutter:stable;}
+#helicopter #prize{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  isolation:isolate;
+  contain:paint;
+}
+#helicopter #prize::backdrop{
+  background:rgba(3,19,46,.88)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#helicopter #prize .prize-body{
+  position:relative;
+  z-index:1;
+}
+#helicopter #prize .close{z-index:5;}
+#helicopter #prize .prize-confetti-layer{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden;
+  z-index:4;
+  isolation:isolate;
+  pointer-events:none;
+  contain:layout paint style;
+}
+#helicopter #prize .prize-confetti-layer>i{
+  position:absolute;
+  top:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+/* Keep the card itself static: no transform compositing or infinite effects. */
+#helicopter #prize .foil{
+  transform:rotate(-4deg)!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  flex-shrink:0;
+}
+#helicopter #prize .foil img{
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  backface-visibility:visible;
+}
+/* The light sweep is only a single short pass, not a forever-loop. */
+#helicopter #prize[open] .foil::after{
+  animation:shine 1.3s .25s 1 both!important;
+  pointer-events:none;
+  will-change:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  #helicopter #prize[open] .foil::after{animation:none!important;opacity:0!important;}
+}
+
+#helicopter .intro-text .program-link{background:none;color:#b5efff;text-align:left;display:block;padding:3px 1px;flex-basis:100%;font-size:14px}
+#helicopter .intro-text .program-link:hover{text-decoration:underline}
+#helicopter #neutral{display:block;width:100%;color:#335875;background:white;border:1px solid #c1d2e0;padding:7px;border-radius:10px;font-size:14px;margin-top:8px;min-height:36px}
+#helicopter :is(#green,#red,#neutral)[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+#helicopter #neutral[aria-pressed=true]{background:#e8f4fc}
+#helicopter #sim-note{min-height:4.2em}
+#helicopter #reward,#helicopter #reward.earned,#helicopter #prize .gold{color:#19374d;background:linear-gradient(116deg,#f7f9fc,#d7e1ea 45%,#bacbd8);border:1px solid #91a5b6;box-shadow:0 3px 0 #91a5b6,0 6px 15px #758fa731}
+#meter i{background:#bdcbd5}
+#meter i.done{background:#49718b}
+#helicopter #reward.earned{box-shadow:0 3px 0 #839eb3,0 4px 17px #83a2bf56}
+#helicopter .intro-text .button-row{row-gap:14px}
+#helicopter #prize .ghost{width:100%;margin-top:10px}
+#helicopter #guide .soft{margin:4px 6px 4px 0}
+.event-log{margin:12px 0 14px;padding:12px 18px;font-size:15px;background:#e8f1f7;border-radius:12px}
+.event-log summary{cursor:pointer;font-weight:720}
+.event-log span{font-weight:550;padding-left:14px;color:#2a526d}
+.event-log li{margin-top:6px}
+@media(min-width:861px){#scene{min-height:280px;aspect-ratio:1.9}}
+@media(max-width:860px){#helicopter #sim-note{min-height:2.8em}.sensor{min-width:0}#helicopter .sensor .presets{margin-top:7px}}
+@media(max-width:680px){
+ #helicopter #neutral{padding:5px;font-size:13px;margin-top:6px}
+ #helicopter #sim-note{min-height:2.8em}
+ #helicopter .sensor #distance{margin:14px 0;height:36px}
+ #helicopter .intro-text .program-link{font-size:13px;flex-basis:auto;padding:3px}
+ #helicopter .intro-text .button-row{row-gap:10px}
+ #helicopter .intro-text .ghost,#helicopter .intro-text .gold{padding-inline:10px}
+ .event-log{font-size:13px}.event-log span{display:block;padding:4px 0 0}
+}

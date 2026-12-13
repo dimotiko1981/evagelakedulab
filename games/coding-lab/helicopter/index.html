@@ -1,173 +1,162 @@
-<!DOCTYPE html>
-
-<html lang="el"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#f6fafb" name="theme-color"/><title>Helicopter Mission — Ελικόπτερο | EVAGELAK EDU LAB</title><link href="../../../assets/images/branding/evagelak-logo.png" rel="icon"/><link href="../../../assets/css/styles.css?v=63" rel="stylesheet"/><link href="../../../assets/css/edulab-ui.css" rel="stylesheet"/><link href="../../../assets/css/back-navigation.css?v=1" rel="stylesheet"/><link href="../lesson.css" rel="stylesheet"/><link href="../challenge-blocks.css?v=6-compact" rel="stylesheet"/><link href="challenge.css?v=8-card" rel="stylesheet"/><link href="flight-premium.css?v=5-boxer-reward" rel="stylesheet"/><link href="shared-identity.css?v=6-silver-level2" rel="stylesheet"/><style id="helicopter-program-viewer-v2">
-/* Helicopter guide: the same photographic, port-map and true-program modal as Boxer. */
-body.flight-experience .heli-guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 7px;}
-body.flight-experience .heli-guide-heading h2{margin:0;}
-body.flight-experience .heli-guide-soft{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 15px;min-height:40px;background:#eaf3f8;color:#193e5b;font-size:14px;font-weight:750;line-height:1.35;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:none;}
-body.flight-experience .heli-guide-soft:hover{background:#d6e5ec;color:#193e5b;transform:none;}
-body.flight-experience :is(.heli-guide-soft,.heli-guide-close):focus-visible{outline:3px solid #e8ad29;outline-offset:3px;}
-body.flight-experience #heli-program-dialog{position:fixed;inset:0;width:min(850px,94vw);max-width:94vw;max-height:92dvh;padding:0;margin:auto;background:#fff;color:#17384b;border:0;border-radius:21px;box-shadow:0 20px 90px #00112c66;overflow-y:auto;overscroll-behavior:contain;}
-body.flight-experience #heli-program-dialog:not([open]){display:none;}
-body.flight-experience #heli-program-dialog::backdrop{background:#03132ed9;backdrop-filter:blur(5px);}
-body:has(#heli-program-dialog[open]){overflow:hidden;}
-body.flight-experience .heli-guide-top{display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;padding:14px 22px;background:#fff;border-bottom:1px solid #d5e4eb;}
-body.flight-experience .heli-guide-top h2{font-size:22px;font-weight:850;margin:0;color:#16384a;letter-spacing:-.03em;}
-body.flight-experience .heli-guide-close{appearance:none;flex:none;width:41px;height:41px;display:grid;place-items:center;padding:0;border:1px solid #d8e6ed;border-radius:11px;background:#e8f0f5;color:#18344c;font-size:27px;font-weight:500;line-height:1;cursor:pointer;}
-body.flight-experience .heli-guide-close:hover{background:#d8e7ef;}
-body.flight-experience .heli-guide-body{padding:20px;}
-body.flight-experience .heli-guide-model{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;}
-body.flight-experience .heli-guide-model>img{display:block;width:100%;height:auto;border-radius:15px;}
-body.flight-experience .heli-guide-model dl{margin:0;display:grid;gap:10px;}
-body.flight-experience .heli-guide-model dl>div{display:flex;align-items:center;gap:12px;}
-body.flight-experience .heli-guide-model dt{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;color:#fff;background:#143956;font-size:16px;font-weight:850;}
-body.flight-experience .heli-guide-model dd{margin:0;color:#19384b;font-size:15px;line-height:1.3;font-weight:650;}
-body.flight-experience .heli-guide-description{margin:16px 0;color:#526571;font-size:15px;line-height:1.56;}
-body.flight-experience .heli-guide-links{display:flex;gap:10px;flex-wrap:wrap;}
-body.flight-experience .heli-guide-program-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:17px 0 11px;}
-body.flight-experience .heli-guide-program-title h3{margin:0;color:#16384a;font-size:16px;font-weight:850;}
-body.flight-experience .heli-guide-code{overflow:auto;max-height:min(56dvh,520px);border:1px solid #d5e4eb;border-radius:12px;background:#fff;scrollbar-gutter:stable;overscroll-behavior:contain;}
-body.flight-experience .heli-guide-code img{display:block;width:min(100%,781px);max-width:none;height:auto;margin:0 auto;user-select:none;}
-body.flight-experience .heli-guide-code.large img{width:1250px;margin:0;}
-body.flight-experience .heli-guide-origin{color:#607b89;font-size:12px;margin:10px 2px 0;}
-@media(max-width:680px){
- body.flight-experience .heli-guide-heading{align-items:flex-start;}
- body.flight-experience .heli-guide-heading h2{flex-basis:100%;}
- body.flight-experience #heli-program-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:94dvh;border-radius:17px;}
- body.flight-experience .heli-guide-top{padding:12px 15px;}
- body.flight-experience .heli-guide-top h2{font-size:20px;}
- body.flight-experience .heli-guide-body{padding:14px;}
- body.flight-experience .heli-guide-model{grid-template-columns:1fr;gap:14px;}
- body.flight-experience .heli-guide-model dl{gap:7px;}
- body.flight-experience .heli-guide-model dd{font-size:13px;}
- body.flight-experience .heli-guide-description{font-size:14px;}
- body.flight-experience .heli-guide-code{max-height:52dvh;}
- body.flight-experience .heli-guide-program-title h3{font-size:14px;}
-}
-@media(prefers-reduced-motion:reduce){body.flight-experience #heli-program-dialog *{scroll-behavior:auto!important;}}
-
-/* Highly visible program entry, part of the common EVAGELAK mission controls. */
-body.flight-experience .flight-hero .hero-buttons .heli-guide-hero-link{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 17px;min-height:44px;border:1px solid #cbdce8;
-  border-radius:12px;background:#eff7fc;color:#153a52;font-weight:800;
-  font-size:14px;letter-spacing:0;text-decoration:none;
-  box-shadow:0 3px 14px #0000001f;line-height:1.35;white-space:nowrap;
-}
-body.flight-experience .flight-hero .hero-buttons .heli-guide-hero-link:hover{background:#fff;color:#092e49;border-color:#94bed5;transform:translateY(-1px)}
-body.flight-experience .flight-hero .hero-buttons .heli-guide-hero-link:focus-visible{outline:3px solid #f5bb3a;outline-offset:3px}
-@media (max-width:680px){body.flight-experience .flight-hero .hero-buttons .heli-guide-hero-link{width:100%;white-space:normal;min-height:46px}}
-
-</style></head><body class="lesson-page flight-experience"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../spike/challenges.html">← Πίσω</a></div></header><main class="wrap cl-main boxer-sync-shell" id="helicopter"><section aria-labelledby="flight-main-title" class="flight-hero" id="intro">
-<div aria-hidden="true" class="hero-stars"></div><div aria-hidden="true" class="hero-radar"><i></i><i></i></div>
-<div class="hero-main">
-<div class="hero-overline"><span class="identity-label">CHALLENGE 01</span> SPIKE PRIME</div>
-<div class="hero-kicker">FLIGHT SIMULATOR</div>
-<h1 id="flight-main-title">Ελικόπτερο<span>SKY CONTROL</span></h1>
-<p>Δύο έλικες. Δύο αισθητήρες. Μία αποστολή. Προγραμμάτισε την εκκίνηση, ολοκλήρωσε έναν κύκλο πτήσης και χειρίσου σωστά το Emergency Stop.</p>
-<div class="hero-buttons button-row"><button class="flight-cta gold" data-go="simulate" type="button">Μπες στην πτήση</button><a class="flight-outline ghost" href="../../../workshops/2026-2027/16-robotic-helicopter/index.html">Η κατασκευή</a><a aria-controls="heli-program-dialog" aria-haspopup="dialog" class="heli-guide-hero-link soft" data-heli-program="" href="../../../workshops/2026-2027/16-robotic-helicopter/program.svg" rel="noopener" target="_blank" title="Προβολή πραγματικού προγράμματος SPIKE Prime">Δες το πρόγραμμα ↗</a></div>
-<div class="hero-meta"><span><b>03</b> αποστολές</span><span><b>04</b> θύρες Hub</span><span><b>LEVEL 2</b> Silver</span></div>
-</div>
-<div class="hero-visual"><div class="hero-visual-top"><span>LIVE MODEL / H-01</span><span class="hero-signal">● READY FOR MISSION</span></div>
-<img alt="Το πραγματικό LEGO SPIKE Prime Ελικόπτερο σε φωτογραφία στο Midnight Petrol studio" decoding="async" fetchpriority="high" height="720" src="../../../workshops/2026-2027/16-robotic-helicopter/cover.webp" width="1280"/>
-<div aria-hidden="true" class="hero-scan"></div><div class="hero-visual-bottom"><span>SPIKE PRIME · D/F SENSOR SYSTEM</span><span>CAM 01 <i>●</i></span></div></div>
-<div aria-hidden="true" class="hero-decor">FLIGHT <span>01</span></div>
-</section>
-<div class="shared-mission-head" id="mission-head"><nav aria-label="Ενότητες Challenge" class="cl-tabs boxer-tabs" id="missions"><button aria-controls="build" aria-pressed="true" class="cl-tab" data-tab="build"><b>01</b><span>Συνθέτω</span></button><button aria-controls="simulate" aria-pressed="false" class="cl-tab" data-tab="simulate"><b>02</b><span>Δοκιμάζω</span></button><button aria-controls="debug" aria-pressed="false" class="cl-tab" data-tab="debug"><b>03</b><span>Βρες το λάθος</span></button></nav><button aria-controls="flight-prize" aria-disabled="true" aria-haspopup="dialog" aria-label="Πρόοδος για την ασημένια κάρτα, 0 από 3" class="reward-progress boxer-reward-toggle" id="reward-shell" title="Συμπλήρωσε τις 3 αποστολές για να ξεκλειδώσεις την κάρτα." type="button"><svg aria-hidden="true" viewbox="0 0 48 52"><defs><lineargradient id="silver-medal" x2=".8" y2="1"><stop stop-color="#c5ced8"></stop><stop offset=".46" stop-color="#f7f9fb"></stop><stop offset="1" stop-color="#9daab8"></stop></lineargradient></defs>
-<path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#2b4152" stroke="#9faebd" stroke-width="2"></path>
-<path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#silver-medal)"></path>
-<path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#263d51"></path>
-<path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#silver-medal)"></path>
-</svg><span class="reward-toggle-main"><strong id="reward-progress-title">Κάρτα LEVEL 2</strong><span aria-hidden="true" class="reward-dashes"><i></i><i></i><i></i></span></span><b aria-live="polite" id="reward-count">0/3</b><span class="reward-sr-data"><progress aria-label="Ολοκληρωμένες αποστολές" id="reward-meter" max="3" value="0"></progress><span data-reward-step="build">○ Συνθέτω</span><span data-reward-step="simulate">○ Δοκιμάζω</span><span data-reward-step="debug">○ Βρες το λάθος</span><span aria-live="polite" id="reward-status" role="status">Η συλλεκτική κάρτα είναι κλειδωμένη.</span></span></button></div><section class="cl-panel mission" id="build"><div class="mission-section-intro"><span class="mission-number">01 / CODE BUILDER</span><span class="mission-chip">ΣΥΝΘΕΣΗ ΠΡΟΓΡΑΜΜΑΤΟΣ</span></div><div class="heli-guide-heading mission-top"><h2>Ενεργοποίησε τους δύο έλικες</h2><button aria-haspopup="dialog" class="heli-guide-soft soft" data-heli-program="" type="button">Δες το πρόγραμμα ↗</button></div><p class="cl-muted">Τοποθέτησε τα πέντε blocks με τη σειρά του πραγματικού προγράμματος: περίμενε πράσινο στη θύρα F, όρισε τις ταχύτητες A = 20% και B = 30% και ξεκίνησε τους δύο κινητήρες δεξιόστροφα, πρώτα τον A. Για την άσκηση παραλείπονται οι εντολές φωτισμού και το εξωτερικό forever.</p><p class="block-scroll-note">Για μεγαλύτερη προβολή πάτησε «Μεγέθυνση blocks». Στη μεγέθυνση, μπορείς να σύρεις οριζόντια αν χρειάζεται.</p><button aria-pressed="false" class="soft" id="zoom-blocks" type="button">Μεγέθυνση blocks</button><div class="build-grid shared-workspace workspace"><div class="bin"><div class="bin-heading"><h3>Εντολές SPIKE</h3><p class="hint">Πάτησε μια εντολή για να την προσθέσεις.</p></div><div class="block-list" id="pool"></div></div><div class="bin code"><div class="bin-heading"><h3>Το πρόγραμμά μου <span class="hint" id="count">0/5</span></h3><p class="hint">Πάτησε το block για αφαίρεση. Για αλλαγή σειράς χρησιμοποίησε ↑ ↓ ή σύρε από το ⋮⋮.</p></div><div aria-label="Σειρά εντολών" class="block-list stack" id="stack"></div><p aria-live="polite" class="reorder-feedback" id="reorder-feedback" role="status"></p></div></div><div class="foot-actions"><p aria-live="polite" class="cl-feedback" id="build-feedback"></p><div class="cl-actions"><button class="btn primary" disabled="" id="check">Έλεγχος προγράμματος</button><button class="btn soft" id="reset-build">Ξανά</button><button class="btn gold" hidden="" id="to-sim">Δοκίμασε το πρόγραμμα →</button></div></div></section>
-<section hidden="" id="simulate"><div class="cl-panel flight-panel mission"><div class="mission-section-intro"><span class="mission-number">02 / FLIGHT SIMULATOR</span><span class="mission-chip"><i class="status-pulse"></i> LIVE TRAINING</span></div><div class="heli-guide-heading brief"><h2>Πάρε τον έλεγχο της πτήσης</h2><button aria-controls="heli-program-dialog" aria-haspopup="dialog" class="heli-guide-soft soft" data-heli-program="" type="button">Δες το πρόγραμμα ↗</button></div><p class="cl-muted">Δείξε πράσινο, ανέβασε την απόσταση πάνω από 20 cm, περίμενε 3 δευτερόλεπτα, μετά κατέβασέ την κάτω από 20 και 8 cm. Για τη δεύτερη δοκιμή, δείξε κόκκινο όσο λειτουργούν οι έλικες.</p>
-<div class="brief-strip"><span><b>01</b> GREEN / START</span><i></i><span><b>02</b> &gt; 20 CM / FLIGHT</span><i></i><span><b>03</b> &lt; 20 CM / LAND</span><i></i><span><b>04</b> &lt; 8 CM / STOP</span></div>
-<details class="hub-details"><summary>Θύρες Hub · σύνδεση του πραγματικού Ελικοπτέρου</summary><section aria-label="Συνδέσεις στο Hub" class="ports"><div class="ports-label">HUB PORTS <span>— πραγματική συνδεσμολογία</span></div><div><b>A</b><span>Κεντρικός έλικας</span></div><div><b>B</b><span>Πίσω έλικας</span></div><div><b>D</b><span>Αισθητήρας απόστασης</span></div><div><b>F</b><span>Αισθητήρας χρώματος</span></div></section></details><div class="sim-grid flight-grid"><div class="console flight-console"><div class="flight-top"><span><i></i> SKY CONTROL / MISSION H-01</span><span><span class="top-live-dot"></span> SIMULATION ONLINE</span></div><div class="console-head"><div><small>FLIGHT COMPUTER · SYSTEM STATUS</small><h3 aria-live="polite" id="phase"></h3><span class="phase-sub" id="phase-sub">Περίμενε πράσινη κάρτα στη θύρα F</span></div><div class="flight-hub"><div aria-label="Οθόνη Hub 5 επί 5" class="matrix" id="matrix"></div><span aria-label="Φως κουμπιού Hub" id="power"></span></div></div><div class="heli-scene"><div aria-hidden="true" class="stage-vignette"></div><div class="flight-hud-top"><div><span>SENSOR D / RANGE</span><strong id="hud-altitude">05 <small>CM</small></strong></div><div class="hud-mid">● <span id="hud-flight-mode">STANDBY</span></div><div class="hud-heading"><span>WAIT TIMER</span><strong id="hud-timer">—:—</strong></div></div><div aria-hidden="true" class="flight-target"><i></i><i></i><i></i></div><div aria-live="polite" class="flight-warning" id="flight-warning"><span class="warning-triangle">!</span><strong>EMERGENCY STOP</strong><small>ΚΟΚΚΙΝΗ ΚΑΡΤΑ · Η ΑΚΟΛΟΥΘΙΑ ΔΙΑΚΟΠΗΚΕ</small></div><svg aria-labelledby="flight-title flight-desc" class="flight-art" role="img" viewbox="0 0 640 336" xmlns="http://www.w3.org/2000/svg"><title id="flight-title">Σχηματική προσομοίωση του ελικοπτέρου SPIKE Prime</title><desc id="flight-desc">Δύο έλικες, κινούμενο μοντέλο, επίπεδο αναφοράς και ένδειξη απόστασης του αισθητήρα D.</desc><defs>
-<lineargradient id="flight-bg" x2="0" y2="1"><stop stop-color="#0a2335"></stop><stop offset="1" stop-color="#12394a"></stop></lineargradient>
-<radialgradient id="flight-light"><stop stop-color="#26728a" stop-opacity=".55"></stop><stop offset="1" stop-color="#102c3e" stop-opacity="0"></stop></radialgradient>
-<lineargradient id="flight-cyan" x2="0" y2="1"><stop stop-color="#67e2f5"></stop><stop offset=".42" stop-color="#16b6df"></stop><stop offset="1" stop-color="#067d9f"></stop></lineargradient>
-<lineargradient id="flight-pink" x2="0" y2="1"><stop stop-color="#ff7acf"></stop><stop offset=".46" stop-color="#d53b91"></stop><stop offset="1" stop-color="#83144d"></stop></lineargradient>
-<lineargradient id="flight-yellow" x2=".5" y2="1"><stop stop-color="#fff29a"></stop><stop offset=".5" stop-color="#f9ce38"></stop><stop offset="1" stop-color="#ce8b12"></stop></lineargradient>
-<lineargradient id="flight-white" x2=".4" y2="1"><stop stop-color="#fff"></stop><stop offset=".45" stop-color="#e4edf0"></stop><stop offset="1" stop-color="#8dabb6"></stop></lineargradient>
-<lineargradient id="flight-black" x2="0" y2="1"><stop stop-color="#57717c"></stop><stop offset="1" stop-color="#0a1e2b"></stop></lineargradient>
-<pattern height="28" id="flight-grid" patternunits="userSpaceOnUse" width="28"><path d="M28 0H0V28" fill="none" stroke="#89bbce" stroke-opacity=".09"></path></pattern>
-<filter height="170%" id="flight-shadow" width="160%" x="-30%" y="-30%"><fedropshadow dx="0" dy="5" flood-color="#000" flood-opacity=".37" stddeviation="5"></fedropshadow></filter>
-</defs><rect fill="url(#flight-bg)" height="336" width="640"></rect><rect fill="url(#flight-grid)" height="336" width="640"></rect><ellipse cx="320" cy="174" fill="url(#flight-light)" rx="330" ry="200"></ellipse>
-<!-- Ground pad and measurement scale: only the reference distance is simulated. -->
-<path d="M32 270H608" stroke="#62899a" stroke-dasharray="5 6" stroke-opacity=".5"></path><path d="M24 305L616 305M58 324L582 324M100 270L42 336M200 270L168 336M320 270V336M440 270L472 336M540 270L598 336" stroke="#376272" stroke-opacity=".42"></path>
-<ellipse cx="303" cy="270" fill="#0a1f2c" rx="193" ry="26" stroke="#4f7a8a" stroke-width="1.4"></ellipse><ellipse cx="303" cy="270" fill="#123746" rx="162" ry="19" stroke="#f4cb33" stroke-dasharray="8 7" stroke-opacity=".6" stroke-width="1.6"></ellipse><path d="M278 265h50M278 275h50M291 262v16M315 262v16" opacity=".45" stroke="#d5e8ed" stroke-width="2"></path><ellipse cx="303" cy="269" fill="#050f17" id="heli-shadow" opacity=".72" rx="126" ry="10"></ellipse>
-<g fill="none" stroke="#739bab" stroke-width="1.2"><path d="M584 177.5V270"></path><path d="M577 177.5H591M577 233H591M577 255.2H591M577 270H591"></path></g><g fill="#c4dbe3" font-family="inherit" font-size="11" text-anchor="end"><text x="572" y="181">50</text><text x="572" y="236.5">20</text><text x="572" y="259">8</text><text x="572" y="274">0</text><text fill="#8db9c9" font-size="10" x="603" y="165">cm</text></g><circle cx="584" cy="260.75" fill="#f4cb33" id="heli-scale-dot" r="5" stroke="#fff" stroke-width="1.5"></circle>
-<path d="M268 260V270" id="heli-distance-beam" opacity=".8" stroke="#65dff4" stroke-dasharray="4 5" stroke-width="2"></path>
-<g id="heli" transform="translate(0 -9.25)"><g filter="url(#flight-shadow)">
-<!-- tail structure -->
-<path d="M325 204L502 160L510 181L338 237Z" fill="#0b506c" stroke="#53c6e4" stroke-width="1.6"></path><g transform="rotate(-13 329 207)"><rect fill="#071d28" height="18" opacity=".55" rx="8" width="182" x="329" y="202"></rect><rect fill="url(#flight-cyan)" height="18" rx="8" stroke="#ffffff" stroke-opacity=".22" width="182" x="329" y="198"></rect><circle cx="339" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="357" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="375" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="393" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="411" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="429" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="447" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="465" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="483" cy="207" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><rect fill="#071d28" height="18" opacity=".55" rx="8" width="128" x="349" y="224"></rect><rect fill="url(#flight-pink)" height="18" rx="8" stroke="#ffffff" stroke-opacity=".22" width="128" x="349" y="220"></rect><circle cx="359" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="377" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="395" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="413" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="431" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="449" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="467" cy="229" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle></g>
-<rect fill="url(#flight-white)" height="34" rx="9" stroke="#9ab4c0" width="55" x="473" y="153"></rect><rect fill="url(#flight-cyan)" height="34" rx="6" width="21" x="473" y="153"></rect><circle cx="514" cy="170" fill="#0e384c" r="15" stroke="#99dceb" stroke-width="3"></circle>
-<g id="rotor-b"><path d="M510 166Q491 139 496 136Q503 132 520 163L518 174Q540 199 533 203Q526 207 508 178Z" fill="url(#flight-black)" stroke="#7c9eac" stroke-width="1.2"></path><circle cx="514" cy="170" fill="url(#flight-yellow)" r="6" stroke="#f9e48e"></circle></g>
-<!-- skids and support -->
-<path d="M211 231L207 264H346L356 232M195 266H365Q377 265 381 257" fill="none" stroke="#071b26" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></path><path d="M211 231L207 264H346L356 232M195 266H365Q377 265 381 257" fill="none" stroke="#6b8490" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-<rect fill="#071d28" height="18" opacity=".55" rx="8" width="182" x="190" y="240"></rect><rect fill="url(#flight-pink)" height="18" rx="8" stroke="#ffffff" stroke-opacity=".22" width="182" x="190" y="236"></rect><circle cx="200" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="218" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="236" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="254" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="272" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="290" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="308" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="326" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="344" cy="245" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><rect fill="#071d28" height="18" opacity=".55" rx="8" width="164" x="205" y="199"></rect><rect fill="url(#flight-pink)" height="18" rx="8" stroke="#ffffff" stroke-opacity=".22" width="164" x="205" y="195"></rect><circle cx="215" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="233" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="251" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="269" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="287" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="305" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="323" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><circle cx="341" cy="204" fill="#102f3c" r="5.1" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.2"></circle><rect fill="url(#flight-white)" height="53" rx="10" stroke="#9ab7bf" width="91" x="262" y="181"></rect><rect fill="url(#flight-cyan)" height="53" rx="8" width="39" x="314" y="181"></rect><g fill="#173e4f" stroke="#abd7e2" stroke-width="1.2"><circle cx="327" cy="196" r="5"></circle><circle cx="327" cy="219" r="5"></circle></g>
-<!-- sloping hub as in the actual model, with yellow housing and white face -->
-<g transform="rotate(-18 206 205)"><rect fill="url(#flight-yellow)" height="76" rx="13" stroke="#e9b632" width="98" x="154" y="171"></rect><rect fill="url(#flight-white)" height="58" rx="11" stroke="#e9f4f6" stroke-width="1.2" width="102" x="149" y="163"></rect><circle cx="169" cy="189" fill="#d3e2e8" r="10" stroke="#748f9a" stroke-width="1.6"></circle><circle cx="230" cy="181" fill="none" r="7" stroke="#849da6" stroke-width="2"></circle><g fill="#b2c5cb"> <rect height="5" rx="1" width="5" x="184" y="175"></rect><rect height="5" rx="1" width="5" x="192" y="175"></rect><rect height="5" rx="1" width="5" x="200" y="175"></rect><rect height="5" rx="1" width="5" x="208" y="175"></rect></g><g fill="#768a91" stroke="#c5d3d8"><rect height="9" rx="2" width="17" x="170" y="216"></rect><rect height="9" rx="2" width="17" x="191" y="216"></rect><rect height="9" rx="2" width="17" x="212" y="216"></rect></g></g>
-<path d="M218 225Q247 245 272 227Q298 213 333 226L460 187" fill="none" stroke="#d2dfe0" stroke-linecap="round" stroke-width="6"></path><path d="M218 225Q247 245 272 227Q298 213 333 226L460 187" fill="none" stroke="#899ba1" stroke-width="1"></path>
-<!-- distance sensor underneath -->
-<rect fill="url(#flight-white)" height="15" rx="5" stroke="#86b4c6" width="42" x="247" y="243"></rect><circle cx="258" cy="251" fill="#15b9e6" r="4"></circle><circle cx="278" cy="251" fill="#15b9e6" r="4"></circle>
-<!-- mast / central rotor -->
-<rect fill="url(#flight-white)" height="47" rx="3" stroke="#a1b7c1" width="13" x="281" y="150"></rect><g fill="url(#flight-black)" stroke="#607986"><ellipse cx="287.5" cy="160" rx="18" ry="5"></ellipse><ellipse cx="287.5" cy="155" rx="18" ry="5"></ellipse></g>
-<g id="rotor-a"><path d="M287 141L103 134Q95 135 95 141L95 148L287 153L475 150Q482 149 482 143L480 137Z" fill="url(#flight-cyan)" stroke="#98e6f4" stroke-width="1.4"></path><g fill="#12526a" stroke="#b4eaf3" stroke-width=".7"><ellipse cx="109" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="128" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="147" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="166" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="185" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="204" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="223" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="242" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="261" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="280" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="299" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="318" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="337" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="356" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="375" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="394" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="413" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="432" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="451" cy="143" rx="5.5" ry="3.4"></ellipse><ellipse cx="470" cy="143" rx="5.5" ry="3.4"></ellipse></g><ellipse cx="287" cy="145" fill="url(#flight-yellow)" rx="23" ry="12" stroke="#fff2a1" stroke-width="1.2"></ellipse><circle cx="287" cy="143" fill="#395260" r="5"></circle></g></g></g>
-<text fill="#aac6d2" font-size="11" font-weight="700" letter-spacing="1" x="24" y="322">ΕΠΙΠΕΔΟ ΑΝΑΦΟΡΑΣ</text><text fill="#aac6d2" font-size="11" text-anchor="end" x="616" y="322">Σχηματική απεικόνιση</text></svg><div aria-hidden="true" class="scene-bottom-left"><span>H-01 / HELIPAD</span><strong id="hud-hint">SENSOR INPUT ACTIVE</strong></div><div aria-hidden="true" class="scene-bottom-right">● <span id="hud-link">SIGNAL STANDBY</span></div></div><div class="motor-grid"><div><small><b>A</b> ΚΕΝΤΡΙΚΟΣ ΕΛΙΚΑΣ</small><strong id="motor-a">0%</strong><div class="meter"><i id="bar-a"></i></div></div><div><small><b>B</b> ΠΙΣΩ ΕΛΙΚΑΣ</small><strong id="motor-b">0%</strong><div class="meter"><i id="bar-b"></i></div></div></div><div class="flight-status-footer"><p aria-live="polite" id="sim-note"></p><button aria-pressed="false" id="flight-sound" title="Ενεργοποίηση ηχητικών εφέ" type="button">♫ Ήχος: OFF</button></div><div aria-label="Ιστορικό πτήσης" class="flight-event-log"><div><span>EVENT LOG</span><b id="flight-event-count">001</b></div><ol aria-live="polite" id="flight-events"><li><time>00:00</time><span>Σύστημα έτοιμο · Αναμονή πράσινου</span></li></ol></div></div>
-<div class="controls flight-controls"><div class="flight-control-head"><span>CONTROL DECK / MANUAL INPUT</span><h3>Πίνακας πιλότου</h3><p>Οι αισθητήρες αλλάζουν τη λογική του πραγματικού προγράμματος.</p></div><div class="flight-input"><div class="input-overline">01 / DISTANCE CONTROL <span>LIVE</span></div><label for="distance"><b><span class="flight-port">D</span> Αισθητήρας απόστασης</b><output id="distance-out">5 cm</output></label><input id="distance" max="50" min="0" step="1" type="range" value="5"/><div class="range-labels"><span>0</span><span>8</span><span>20</span><span>50 cm</span></div><div class="flight-thresholds"><span>Κάτω από 8 cm</span><span>Πάνω από 20 cm</span></div></div><div class="flight-input"><div class="input-overline">02 / COLOR CONTROL <span>LIVE</span></div><h3><span class="flight-port">F</span> Αισθητήρας χρώματος</h3><p class="hint">Το χρώμα παραμένει ενεργό μέχρι να το αλλάξεις ή να αφαιρέσεις την κάρτα.</p><div class="color-buttons"><button aria-pressed="false" class="color green" id="green"><span class="flight-swatch"></span>Πράσινη κάρτα</button><button aria-pressed="false" class="color red" id="red"><span class="flight-swatch"></span>Κόκκινη κάρτα</button><button aria-pressed="true" class="color neutral" id="clear"><span class="flight-swatch"></span>Χωρίς κάρτα</button></div></div><div class="active-condition"><span class="hint">Συνθήκη που ελέγχει το πρόγραμμα</span><div class="block-viewport"><img alt="Περιμένει πράσινο" id="condition-block" src="blocks/green.svg?v=5-readable"/></div></div><div class="restart-explainer">⚠ Μετά το κόκκινο η πράσινη κάρτα <b>δεν</b> επανεκκινεί το πρόγραμμα. Χρειάζεται reset.</div><button class="btn" id="restart">↻ Επαναφορά συστήματος / RESET</button></div></div><p class="hint flight-disclaimer">Εκπαιδευτικό μοντέλο λογικής. Οι μπάρες δείχνουν εντολές ταχύτητας και η απόσταση είναι ενδεικτική. Δεν συνδέεται με Hub και δεν προσομοιώνει τη φυσική της πτήσης.</p><div aria-label="Στόχοι προσομοίωσης" class="flight-mission-check"><strong>Στόχοι αποστολής</strong><div><span id="flight-cycle-check">○ Πλήρης κύκλος πτήσης και προσγείωσης</span><span id="flight-stop-check">○ Emergency Stop με ενεργούς έλικες</span></div><p aria-live="polite" id="flight-goal-note">Ολοκλήρωσε και τις δύο δοκιμές. Για το Emergency Stop, ξεκίνησε τους έλικες και δείξε κόκκινο. Η επανεκκίνηση δεν σβήνει την πρόοδό σου.</p></div><div class="cl-actions"><button class="btn gold" data-go="debug">Βρες το λάθος →</button></div></div></section>
-<section class="cl-panel mission" hidden="" id="debug"><div class="mission-section-intro"><span class="mission-number">03 / EMERGENCY PROTOCOL</span><span class="mission-chip danger-chip">FAULT ANALYSIS</span></div><div class="debug-danger-banner"><span>!</span><div><strong>EMERGENCY SYSTEM ACTIVATED</strong><small>ΤΟ ΣΥΣΤΗΜΑ ΕΧΕΙ ΣΤΑΜΑΤΗΣΕΙ · ΒΡΕΣ ΓΙΑΤΙ</small></div><i></i></div><h2>Γιατί δεν ξεκινά ξανά;</h2><p>Το κόκκινο στη θύρα F ενεργοποιεί μια ανεξάρτητη ακολουθία. Παρατήρησε τα τρία πραγματικά blocks.</p><div class="debug-circuit"><div class="debug-caption">REAL SPIKE PROGRAM · RED EVENT</div><div class="debug-stack"><div class="block-viewport"><img alt="F when color is red" src="blocks/red.svg"/></div><div class="block-viewport"><img alt="stop other stacks" src="blocks/stop-others.svg"/></div><div class="block-viewport"><img alt="A+B stop motor" src="blocks/stop-ab.svg"/></div></div></div><p>Μετά το Emergency Stop, δείχνεις ξανά την πράσινη κάρτα. Τι συμβαίνει στο πρόγραμμα που μας έδωσες;</p><div class="cl-options" id="debug-options"><button aria-pressed="false" class="cl-option" data-choice="0">Ξεκινά πάλι αυτόματα.</button><button aria-pressed="false" class="cl-option" data-choice="1">Δεν ξεκινά, επειδή η κύρια ακολουθία έχει διακοπεί.</button><button aria-pressed="false" class="cl-option" data-choice="2">Ο κινητήρας B λειτουργεί μόνος του.</button></div><div class="cl-actions"><button class="btn primary" disabled="" id="check-debug">Έλεγχος</button><button class="btn soft" id="retry-debug">Ξανά</button></div><p aria-live="polite" class="cl-feedback" id="debug-feedback"></p></section>
-<div aria-hidden="true" hidden="" id="helicopter-reward"></div>
-<dialog aria-labelledby="heli-guide-title" aria-modal="true" class="heli-program-dialog" id="heli-program-dialog">
-<div class="heli-guide-top"><h2 id="heli-guide-title">Το Ελικόπτερό σου</h2><button aria-label="Κλείσιμο παραθύρου" class="heli-guide-close" type="button">×</button></div>
-<div class="heli-guide-body">
-<div class="heli-guide-model">
-<img alt="Πραγματικό Ελικόπτερο LEGO SPIKE Prime με κεντρικό και πίσω έλικα" height="720" loading="lazy" src="../../../workshops/2026-2027/16-robotic-helicopter/cover.webp" width="1280"/>
-<dl aria-label="Συνδεσμολογία SPIKE Prime">
-<div><dt>A</dt><dd>Κεντρικός έλικας · μεγάλος κινητήρας</dd></div>
-<div><dt>B</dt><dd>Πίσω έλικας · κινητήρας</dd></div>
-<div><dt>D</dt><dd>Αισθητήρας απόστασης · έλεγχος πτήσης</dd></div>
-<div><dt>F</dt><dd>Αισθητήρας χρώματος · πράσινο / κόκκινο</dd></div>
-</dl>
-</div>
-<p class="heli-guide-description">Με <strong>πράσινο στον F</strong> ξεκινά η ακολουθία: ο A δουλεύει αρχικά στο 20% και ο B στο 30%. Η απόσταση στον D ελέγχει τις αλλαγές πτήσης και προσγείωσης. Με <strong>κόκκινο</strong> ενεργοποιείται το Emergency Stop. Στο συγκεκριμένο πρόγραμμα απαιτείται επανεκκίνηση μετά το Stop Other Stacks.</p>
-<div class="heli-guide-links"><a class="heli-guide-soft" href="../../../workshops/2026-2027/16-robotic-helicopter/index.html">Δες την κατασκευή →</a><a class="heli-guide-soft" download="elikoptero.llsp3" href="../../../workshops/2026-2027/16-robotic-helicopter/elikoptero.llsp3">Λήψη .llsp3 ↓</a></div>
-<div class="heli-guide-program-title"><h3>elikoptero.llsp3</h3><button aria-controls="heli-guide-code" aria-pressed="false" class="heli-guide-soft" id="heli-guide-zoom" type="button">Μεγέθυνση ＋</button></div>
-<div aria-label="Πλήρες πραγματικό πρόγραμμα Word Blocks με δυνατότητα κύλισης" class="heli-guide-code" id="heli-guide-code" tabindex="0">
-<img alt="Αυθεντικό πρόγραμμα Word Blocks του Ελικοπτέρου SPIKE Prime, από το αρχείο elikoptero.llsp3" height="1040" src="../../../workshops/2026-2027/16-robotic-helicopter/program.svg" width="781"/>
-</div>
-<p class="heli-guide-origin">Αυθεντικά LEGO Education Word Blocks · Πηγή: elikoptero.llsp3</p>
-</div>
-</dialog><dialog aria-describedby="flight-prize-desc" aria-labelledby="flight-prize-title" class="flight-prize boxer-style-prize" id="flight-prize"><button aria-label="Κλείσιμο" class="prize-close" id="prize-close" type="button">×</button><div class="flight-prize-art"><div class="silver-halo"></div><div class="silver-foil"><img alt="Ασημένια κάρτα Ελικόπτερο Level 2" height="1760" src="../../../assets/images/cards/robotic-helicopter-level2.webp" width="1260"/></div></div><div class="flight-prize-copy"><span>SPIKE PRIME · LEVEL 2</span><h2 id="flight-prize-title">Η ασημένια κάρτα είναι δική σου!</h2><p id="flight-prize-desc">Ολοκλήρωσες και τις 3 αποστολές του Ελικοπτέρου.</p><a class="flight-cta gold-card-action" download="EVAGELAK-HELICOPTER-LEVEL2.webp" href="../../../assets/images/cards/robotic-helicopter-level2.webp">Λήψη κάρτας ↓</a><a class="flight-outline ghost-card-action" href="../../../badges/index.html#helicopter-card">Στο άλμπουμ μου →</a></div></dialog></main><footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer><script src="../../../assets/js/badges.js?v=helicopter-8"></script><script src="challenge.js?v=12-boxer-reward"></script><script src="flight-premium.js?v=5-boxer-reward"></script><script id="helicopter-program-viewer-v2-script">
-/* Display original SPIKE Word Blocks and Hub wiring; no changes to simulator mechanics. */
-(()=>{'use strict';
- const dialog=document.getElementById('heli-program-dialog');
- const zoom=document.getElementById('heli-guide-zoom');
- const scroller=document.getElementById('heli-guide-code');
- if(!dialog||!zoom||!scroller)return;
- const reset=()=>{
-  scroller.classList.remove('large');scroller.scrollTop=0;scroller.scrollLeft=0;
-  zoom.setAttribute('aria-pressed','false');zoom.textContent='Μεγέθυνση ＋';
- };
- document.querySelectorAll('[data-heli-program]').forEach(button=>{
-  button.addEventListener('click',(event)=>{if(button.matches('a[href]'))event.preventDefault();
-   reset();
-   if(typeof dialog.showModal==='function')dialog.showModal();
-   else dialog.setAttribute('open','');
-   dialog.scrollTop=0;
-  });
- });
- dialog.querySelector('.heli-guide-close')?.addEventListener('click',()=>dialog.close());
- zoom.addEventListener('click',()=>{
-  const large=scroller.classList.toggle('large');
-  zoom.setAttribute('aria-pressed',String(large));
-  zoom.textContent=large?'Σμίκρυνση −':'Μεγέθυνση ＋';
-  scroller.scrollTop=0;scroller.scrollLeft=0;
- });
- dialog.addEventListener('close',reset);
- dialog.addEventListener('click',event=>{
-  const r=dialog.getBoundingClientRect();
-  if(event.target===dialog && (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();
- });
-})();
-
-</script></body></html>
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Challenge 01 — Ελικόπτερο | EVAGELAK CODING LAB</title><link id="poster" rel="preload" as="image" fetchpriority="high" href="art/preview.webp"><link rel="icon" href="../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="challenge.css?v=9"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../spike/challenges.html">← Πίσω</a></div></header>
+<main id="helicopter" class="wrap">
+  <section id="intro" aria-labelledby="helicopter-title">
+    <div id="showcase">
+      <canvas id="flight" width="1360" height="680" role="img" aria-label="Ελικόπτερο SPIKE Prime με δύο έλικες πάνω από φωτισμένο ελικοδρόμιο σε παραθαλάσσιο τοπίο."></canvas>
+    </div>
+    <div class="intro-text">
+      <div class="overline"><span>CHALLENGE 01</span> SPIKE PRIME</div>
+      <h1 id="helicopter-title">Ελικόπτερο</h1>
+      <p>Δύο έλικες, δύο αισθητήρες, μία αποστολή.<br>Προσγείωσε το ελικόπτερο στο ελικοδρόμιο.</p>
+      <div class="button-row">
+        <button class="gold" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Μπες στην πτήση</button>
+        <button class="ghost" data-guide>Η κατασκευή</button><button class="program-link" data-guide="code">Δες το πρόγραμμα ↗</button>
+      </div>
+    </div>
+  </section>
+  <div id="mission-head">
+    <nav aria-label="Αποστολές Challenge" id="missions">
+      <button data-tab="build" aria-controls="build" aria-pressed="true"><b>01</b><span>Συνθέτω</span></button>
+      <button data-tab="simulate" aria-controls="simulate" aria-pressed="false"><b>02</b><span>Δοκιμάζω</span></button>
+      <button data-tab="debug" aria-controls="debug" aria-pressed="false"><b>03</b><span>Βρες το λάθος</span></button>
+    </nav>
+    <button id="reward" aria-label="Πρόοδος για την ασημένια κάρτα">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="medal" x2=".8" y2="1"><stop stop-color="#c2e0fa"/><stop offset=".46" stop-color="#ffffff"/><stop offset="1" stop-color="#799abb"/></linearGradient></defs>
+        <path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#18334c" stroke="#93b3cd" stroke-width="2"/>
+        <path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#medal)"/>
+        <path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#273447"/>
+        <path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#medal)"/>
+      </svg><span><strong id="reward-label">Κάρτα LEVEL 2</strong><span id="meter" aria-hidden="true"><i></i><i></i><i></i></span></span><b id="reward-count" aria-live="polite">0/3</b>
+    </button>
+  </div>
+  <section class="mission" id="build" aria-labelledby="title-build">
+    <div class="mission-top">
+      <div><h2 id="title-build">Ενεργοποίησε τους δύο έλικες</h2>
+      <p>Βάλε τα 5 blocks με τη σειρά του προγράμματος. Περίμενε το σήμα του F, ρύθμισε τις ταχύτητες και ξεκίνησε τα μοτέρ. Σε κάθε ζευγάρι προηγείται ο A.</p></div>
+      <div class="build-tools"><button class="soft" data-guide="code">Δες το πρόγραμμα ↗</button><button class="soft" id="zoom-blocks" aria-pressed="false">Μεγέθυνση blocks</button></div>
+    </div>
+    <div class="workspace">
+      <div class="bin">
+        <div class="bin-heading"><h3>Εντολές SPIKE</h3><span>Πάτησε για προσθήκη</span></div>
+        <div id="pool"></div>
+      </div>
+      <div class="bin code">
+        <div class="bin-heading"><h3>Το πρόγραμμά μου</h3><button id="clear" disabled>↺ Από την αρχή</button></div>
+        <div id="slots" aria-label="Το πρόγραμμά μου"></div>
+      </div>
+    </div>
+    <div class="foot-actions"><p id="build-msg" class="message" role="status">Πάτησε μια εντολή στο πρόγραμμά σου για να την αφαιρέσεις.</p>
+    <div class="button-row"><button class="primary" id="check" disabled>Έλεγχος <span id="placed">0/5</span></button><button class="gold" data-go="simulate" id="to-game" hidden>Στην πτήση →</button></div></div>
+  </section>
+  <section id="simulate" aria-labelledby="title-simulate" hidden>
+    <div class="brief"><h2 id="title-simulate">Έλεγχος πτήσης</h2>
+      <div id="variant" role="group" aria-label="Εκδοχή προσομοίωσης" hidden>
+        <button id="original" aria-pressed="true">Αρχικό</button><button id="patched" aria-pressed="false">Με διόρθωση</button>
+      </div>
+      <div id="objectives"><span id="test-landed">Προσγείωση</span><span id="test-emergency">Κόκκινο με ενεργούς έλικες</span></div>
+    </div>
+    <div id="console">
+      <div id="dashboard">
+        <div class="flight-head">
+          <div class="hub"><div id="matrix" aria-hidden="true"></div><i id="power"></i></div>
+          <div><small>SPIKE PRIME · FLIGHT CONTROL</small><h3 id="phase" aria-live="polite">Αναμονή</h3></div>
+          <button type="button" id="sound" aria-label="Ήχος" aria-pressed="false" title="Ενεργοποίηση ήχου">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></g></svg>
+          </button>
+        </div>
+        <div id="scene">
+          <div class="altitude"><b>D</b><span id="gauge">5 cm</span></div>
+          <div id="hold" hidden><span id="seconds">3,0″</span><div><i id="elapsed"></i></div></div>
+        </div>
+        <div class="motors">
+          <div><div><b>A</b><span>Κεντρικός</span><strong id="motor-a">0%</strong></div><i><em id="bar-a"></em></i></div>
+          <div><div><b>B</b><span>Πίσω</span><strong id="motor-b">0%</strong></div><i><em id="bar-b"></em></i></div>
+        </div>
+      </div>
+      <aside class="controller" aria-label="Χειριστήρια">
+        <div id="direction" role="status"><b id="task">Δοκιμή πτήσης</b><p id="sim-note">Δείξε πράσινο στον F για να ξεκινήσουν οι έλικες.</p></div>
+        <div class="sensor">
+          <h3><b>F</b> Σήμα χρώματος</h3>
+          <div class="signals"><button id="green"><i></i>Πράσινο</button><button id="red"><i></i>Κόκκινο</button></div><button id="neutral">Χωρίς κάρτα</button>
+        </div>
+        <div class="sensor">
+          <div class="sensor-row"><label for="distance"><b>D</b> Απόσταση</label><output id="distance-out" for="distance">5 cm</output></div>
+          <input type="range" min="0" max="50" step="1" value="5" id="distance" aria-label="Απόσταση αισθητήρα D σε εκατοστά">
+          <div class="presets"><button data-cm="5">5 cm</button><button data-cm="15">15 cm</button><button data-cm="30">30 cm</button></div>
+        </div>
+        <div class="commands"><button id="restart" class="soft">↺ Επανεκκίνηση</button><button id="to-debug" class="primary" data-go="debug" hidden>Συνέχεια →</button></div>
+      </aside>
+    </div>
+    <div class="readout"><div><strong>Τι περιμένει το πρόγραμμα;</strong><p id="condition"></p></div><img id="condition-block" src="blocks/green.svg" alt="Περίμενε πράσινο στη θύρα F"></div>
+    <details class="event-log"><summary>Ιστορικό πτήσης <span id="last-event"></span></summary><ol id="events"></ol></details><div class="sim-foot"><span>Η κάρτα παραμένει μπροστά στον F μέχρι να την αλλάξεις ή να την αφαιρέσεις. Η προσομοίωση λειτουργεί χωρίς σύνδεση στο Hub.</span><button id="flight-program" class="soft" data-guide="code">Δες το πρόγραμμα ↗</button></div>
+  </section>
+  <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
+    <div class="mission-top"><div><h2 id="title-debug">Γιατί δεν ξαναξεκινούν οι έλικες;</h2>
+      <p>Δείχνεις κόκκινο στον F και οι δύο έλικες σταματούν. Δείχνεις ξανά πράσινο, αλλά δεν κινούνται. Βρες την αιτία στην ξεχωριστή ροή του κόκκινου.</p></div></div>
+    <div class="debug-grid">
+      <div class="lab"><h3>Όταν ο F δει κόκκινο</h3>
+        <div class="sequence">
+          <img src="blocks/red.svg" alt="Όταν ο F δει κόκκινο">
+          <img src="blocks/stop-others.svg" alt="Σταμάτησε τα άλλα σενάρια">
+          <img src="blocks/stop-ab.svg" alt="Σταμάτησε τους κινητήρες A και B">
+        </div>
+        <div class="small-hub"><b>×</b><span>Κόκκινο φως και Χ στο Hub</span></div>
+      </div>
+      <div class="fix"><h3>Διάλεξε εξήγηση</h3><div id="options"></div></div>
+    </div>
+    <div class="foot-actions"><p id="debug-msg" class="message" role="status"></p><div class="button-row"><button class="soft" id="debug-replay" hidden>Ξανά</button><button class="primary" id="next" hidden>Συνέχεια →</button></div></div>
+    <section id="comparison" hidden>
+      <h3>Δοκίμασε τη διόρθωση</h3>
+      <p>Στη διορθωμένη προσομοίωση, το κόκκινο σταματά τα μοτέρ και ο F συνεχίζει να ελέγχει το χρώμα. Σύγκρινε τις δύο εκδοχές στα 5 cm. Το αρχείο .llsp3 διατηρεί το αρχικό πρόγραμμα.</p>
+      <div class="compare-grid">
+        <div><span>Αρχικό πρόγραμμα</span><strong id="old-state"></strong></div>
+        <div><span>Διορθωμένη προσομοίωση</span><strong id="new-state"></strong></div>
+      </div>
+      <div class="signals"><button id="try-red"><i></i>Κόκκινο</button><button id="try-green"><i></i>Πράσινο</button><button class="soft" id="try-again">↺ Ξανά</button></div>
+      <p id="compare-note" role="status"></p>
+      <button id="fly-patched" class="primary">Πέτα με τη διόρθωση →</button>
+    </section>
+  </section>
+  <p id="save-note" hidden role="status">Η πρόοδος κρατιέται μόνο όσο αυτή η σελίδα είναι ανοιχτή. Μπορείς να κατεβάσεις την κάρτα μόλις την κερδίσεις.</p>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Το ελικόπτερό σου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="guide-body">
+      <div class="model"><img id="photo" src="../../../workshops/2026-2027/16-robotic-helicopter/cover.webp" width="1280" height="720" alt="Η κατασκευή Ελικόπτερο SPIKE Prime">
+      <dl>
+        <div><dt>A</dt><dd>Κεντρικός έλικας</dd></div>
+        <div><dt>B</dt><dd>Πίσω έλικας</dd></div>
+        <div><dt>D</dt><dd>Αισθητήρας απόστασης</dd></div>
+        <div><dt>F</dt><dd>Αισθητήρας χρώματος</dd></div>
+      </dl></div>
+      <p>Με πράσινο οι έλικες ξεκινούν με 20% και 30%. Πάνω από 20 cm φτάνουν στο 100%. Μετά από 3″, μόλις ο D μετρήσει κάτω από 20 cm, οι ταχύτητες πέφτουν στο 15% και 20%. Κάτω από 8 cm σταματούν.</p>
+      <a class="soft" id="workshop" href="../../../workshops/2026-2027/16-robotic-helicopter/index.html">Δες την κατασκευή →</a><a class="soft" id="download-project" href="../../../workshops/2026-2027/16-robotic-helicopter/elikoptero.llsp3" download="elikoptero.llsp3">Λήψη .llsp3 ↓</a>
+      <div class="program-title"><h3>elikoptero.llsp3</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
+      <div id="scroll-code" tabindex="0"><img src="../../../workshops/2026-2027/16-robotic-helicopter/program.svg" width="781" height="1040" alt="Το πλήρες πρόγραμμα του Ελικοπτέρου σε Word Blocks"></div>
+    </div>
+  </dialog>
+  <dialog id="prize" aria-labelledby="prize-title">
+    <button class="close" aria-label="Κλείσιμο">×</button>
+    <div id="prize-confetti-layer" class="prize-confetti-layer" aria-hidden="true"></div><div class="prize-body">
+      <div class="foil"><img src="../../../assets/images/cards/robotic-helicopter-level2.webp" alt="Συλλεκτική κάρτα Ελικόπτερο LEVEL 2 SILVER" width="1260" height="1760"></div>
+      <div class="prize-info">
+        <div class="overline">SPIKE PRIME · LEVEL 2</div>
+        <h2 id="prize-title">Η ασημένια κάρτα είναι δική σου!</h2>
+        <p>Ολοκλήρωσες και τις 3 αποστολές του Ελικοπτέρου.</p>
+        <a class="gold" href="../../../assets/images/cards/robotic-helicopter-level2.webp" download="EVAGELAK-EDU-LAB-HELICOPTER-LEVEL-2.webp">Λήψη κάρτας ↓</a>
+        <a class="ghost" id="album" href="../../../badges/index.html#helicopter-card">Στο άλμπουμ μου →</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="road" aria-labelledby="road-title"><div class="dialog-top"><h2 id="road-title">Ασημένια κάρτα · LEVEL 2</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="road-body"><p>Κέρδισε την κάρτα του Ελικοπτέρου ολοκληρώνοντας και τις 3 αποστολές.</p>
+      <button data-go="build"><b>01</b> Φτιάξε το πρόγραμμα <span></span></button>
+      <button data-go="simulate"><b>02</b> Δοκίμασε την πτήση <span></span></button>
+      <button data-go="debug"><b>03</b> Βρες γιατί δεν ξεκινά <span></span></button>
+    </div>
+  </dialog>
+</main>
+<footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+<script src="../../../assets/js/badges.js?v=boxer-1"></script>
+<script src="flight.js?v=9"></script>
+<script src="challenge.js?v=9"></script>
+</body></html>
