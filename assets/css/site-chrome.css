@@ -1,0 +1,69 @@
+/* EVAGELAK EDU LAB — shared global navigation and footer, v5. Scoped to chrome only. */
+.edl-global-header,.edl-global-footer{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box;width:100%;margin:0;padding:0;line-height:1.4;letter-spacing:0;text-align:left}
+.edl-global-header *,.edl-global-footer *{box-sizing:border-box}
+.edl-global-header,#top.edl-global-header.site-header{position:relative;inset:auto;z-index:60;display:block;height:auto;min-height:0;background:#fff;color:#102C3A;border:0;border-bottom:1px solid #DCE4E8;box-shadow:none;padding:0;margin:0;overflow:visible}
+.edl-global-header .edl-header-inner,.edl-global-footer .edl-footer-inner{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.edl-global-header .edl-header-inner{display:flex;align-items:center;min-height:74px;gap:14px;position:relative}
+.edl-global-header .edl-brand,.edl-global-footer .edl-brand{display:inline-flex;align-items:center;gap:9px;flex:none;color:inherit;text-decoration:none!important;padding:0;margin:0;min-width:0;background:transparent;border:0;box-shadow:none}
+.edl-global-header .edl-brand img,.edl-global-footer .edl-brand img{display:block;width:40px;height:40px;object-fit:contain;flex:0 0 40px;border-radius:50%;border:0;background:transparent;margin:0;padding:0;box-shadow:none}
+.edl-global-header .edl-brand span,.edl-global-footer .edl-brand span{display:flex;flex-direction:column;gap:2px;white-space:nowrap;line-height:1.12;text-align:left}
+.edl-global-header .edl-brand strong,.edl-global-footer .edl-brand strong{font-size:13px;font-weight:800;letter-spacing:.025em}
+.edl-global-header .edl-brand small,.edl-global-footer .edl-brand small{color:#087C8C;font-size:10px;font-weight:700;letter-spacing:.14em}
+.edl-global-header .edl-menu,#top .edl-menu#main-menu{position:static;inset:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;margin:0;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible;transform:none;width:auto;opacity:1;visibility:visible}
+.edl-global-header .edl-menu .edl-link,#top .edl-menu#main-menu .edl-link,.edl-global-header .edl-back{display:flex;align-items:center;justify-content:center;min-height:40px;gap:8px;padding:10px 12px;border:1px solid #DCE4E8;border-radius:4px;background:#fff;color:#294654;font:600 13px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;text-decoration:none!important;box-shadow:none;transform:none;transition:background .15s,color .15s,border-color .15s;cursor:pointer;margin:0;position:relative}
+.edl-global-header .edl-menu .edl-link::after,#top .edl-menu#main-menu .edl-link::after{display:none;content:none}
+.edl-global-header .edl-menu .edl-link:hover,#top .edl-menu#main-menu .edl-link:hover,.edl-global-header .edl-back:hover,.edl-global-header .edl-menu .edl-link.current,#top .edl-menu#main-menu .edl-link.current,.edl-global-header .edl-choice.edl-active>summary,#top .edl-choice.edl-active>summary{background:#E8F2F3;color:#087C8C;border-color:#CAD9DE}
+.edl-global-header .edl-menu .edl-choice,#top .edl-menu#main-menu .edl-choice{position:relative;flex:0 0 166px;width:166px;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none}
+.edl-global-header .edl-choice>summary,#top .edl-menu#main-menu .edl-choice>summary{list-style:none;justify-content:space-between;width:100%}
+.edl-global-header .edl-choice>summary::-webkit-details-marker{display:none}
+.edl-global-header .edl-choice>summary::marker{content:""}
+.edl-global-header .edl-choice[open]>summary,#top .edl-menu#main-menu .edl-choice[open]>summary{border-radius:4px 4px 0 0;background:#F7F9FA;color:#087C8C;border-color:#CAD9DE}
+.edl-global-header .edl-chevron{display:block;flex:0 0 6px;width:6px;height:6px;border:0;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;color:#60737F;transition:transform .16s}
+.edl-global-header .edl-choice[open] .edl-chevron{transform:rotate(225deg);margin-bottom:0}
+.edl-global-header .edl-options,#top .edl-menu#main-menu .edl-options{position:absolute;top:100%;left:0;width:100%;margin:0;padding:0;background:#fff;border:1px solid #CAD9DE;border-top:0;border-radius:0 0 4px 4px;box-shadow:0 5px 12px #102C3A0D;overflow:hidden;z-index:70}
+.edl-global-header .edl-choice:not([open]) .edl-options{display:none!important}
+.edl-global-header .edl-option,#top .edl-menu#main-menu .edl-option{display:flex;align-items:center;min-height:40px;white-space:nowrap;padding:10px 12px;color:#294654;background:#fff;font:500 13px/1.35 Inter,system-ui,sans-serif;text-decoration:none!important;border:0;border-radius:0;box-shadow:none;transform:none;letter-spacing:0;margin:0}
+.edl-global-header .edl-option+.edl-option,#top .edl-menu#main-menu .edl-option+.edl-option{border-top:1px solid #E8EEF0}
+.edl-global-header .edl-option:hover,#top .edl-menu#main-menu .edl-option:hover{background:#E8F2F3;color:#087C8C}
+.edl-global-header .edl-back{flex:none;padding:9px 10px;font-size:12px;color:#60737F;border-color:transparent;background:none}
+.edl-global-header .edl-back:hover{color:#087C8C;background:#E8F2F3;border-color:transparent}
+.edl-global-header .edl-toggle,#top .edl-toggle.menu-toggle{display:none;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:42px;min-height:42px;padding:10px;margin:0;border:1px solid #DCE4E8;border-radius:4px;background:#fff;box-shadow:none;color:#102C3A;cursor:pointer;transform:none}
+.edl-global-header .edl-toggle span{display:block;width:18px;height:2px;margin:0;border-radius:1px;background:#102C3A;transform:none;position:static;opacity:1}
+.edl-global-header :is(a,summary,button):focus-visible,.edl-global-footer a:focus-visible{outline:2px solid #087C8C;outline-offset:3px}
+.edl-global-footer{display:block;margin-top:32px;background:#102C3A;color:#fff;border:0;border-top:1px solid #102C3A;box-shadow:none}
+.edl-global-footer .edl-footer-inner{padding:18px 0 0}
+.edl-global-footer .edl-footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 0 15px}
+.edl-global-footer .edl-brand small{color:#A8CDD1}
+.edl-global-footer .edl-footer-links{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:0;padding:0}
+.edl-global-footer .edl-footer-links a{font-size:12px;font-weight:550;color:#D0DDE1;text-decoration:none;white-space:nowrap}
+.edl-global-footer .edl-footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.edl-global-footer .edl-social{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin:0;padding:0}
+.edl-global-footer .edl-social a{display:flex;width:32px;height:32px;align-items:center;justify-content:center;background:#fff;border:1px solid #fff;border-radius:4px;box-shadow:none;padding:4px;transition:background .15s;transform:none}
+.edl-global-footer .edl-social a:hover{background:#E8F2F3;border-color:#E8F2F3}
+.edl-global-footer .edl-social img{display:block;width:20px;height:20px;object-fit:contain;padding:0;margin:0;border:0;box-shadow:none}
+.edl-global-footer .edl-footer-bottom{border-top:1px solid #36515E;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:11px;color:#B5C9D0;flex-wrap:wrap}
+@media(max-width:1050px){
+ .edl-global-header .edl-header-inner{min-height:68px;gap:10px}
+ .edl-global-header .edl-menu,#top .edl-menu#main-menu{display:none;position:absolute;inset:100% -24px auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;background:#fff;padding:14px 24px;border:1px solid #DCE4E8;border-top:0;box-shadow:0 5px 12px #102C3A0D;max-height:calc(100dvh - 68px);overflow-y:auto;z-index:65}
+ .edl-global-header .edl-menu.open,#top .edl-menu#main-menu.open{display:flex;visibility:visible;opacity:1}
+ .edl-global-header .edl-toggle,#top .edl-toggle.menu-toggle{display:flex;margin-left:auto}
+ .edl-global-header .edl-back{margin-left:auto}
+ .edl-global-header .edl-back+.edl-toggle{margin-left:0}
+ .edl-global-header .edl-menu .edl-choice,#top .edl-menu#main-menu .edl-choice{width:100%;flex:auto}
+ .edl-global-header .edl-menu .edl-link,#top .edl-menu#main-menu .edl-link{min-height:44px;justify-content:flex-start}
+ .edl-global-header .edl-menu .edl-choice>summary,#top .edl-menu#main-menu .edl-choice>summary{justify-content:space-between}
+ .edl-global-header .edl-options,#top .edl-menu#main-menu .edl-options{position:static;box-shadow:none}
+ .edl-global-header .edl-option,#top .edl-menu#main-menu .edl-option{min-height:44px}
+}
+@media(max-width:600px){
+ .edl-global-header .edl-header-inner,.edl-global-footer .edl-footer-inner{width:calc(100% - 28px)}
+ .edl-global-header .edl-menu,#top .edl-menu#main-menu{inset-inline:-14px;padding-inline:14px}
+ .edl-global-header .edl-brand img,.edl-global-footer .edl-brand img{width:34px;height:34px;flex-basis:34px}
+ .edl-global-header .edl-brand strong,.edl-global-footer .edl-brand strong{font-size:12px}
+ .edl-global-header .edl-brand small,.edl-global-footer .edl-brand small{font-size:9px}
+ .edl-global-header .edl-back{max-width:45%;white-space:normal;line-height:1.2;text-align:right;font-size:11px;padding:6px;min-height:40px}
+ .edl-global-footer .edl-footer-row{gap:14px;justify-content:space-between}
+ .edl-global-footer .edl-footer-links{order:3;flex:0 0 100%;justify-content:flex-start;gap:16px}
+ .edl-global-footer .edl-footer-bottom{gap:4px;flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.edl-global-header *,.edl-global-footer *{transition:none!important}}

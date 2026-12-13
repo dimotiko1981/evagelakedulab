@@ -711,36 +711,11 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 @media(max-width:900px){#workshops .workshop-catalog-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));}#workshops .workshop-search-field{grid-column:1/-1;}#workshop-list .workshop-info{padding:15px 15px 0;}}
 @media(max-width:480px){#workshops .workshop-catalog-toolbar{gap:10px;}#workshops .workshop-catalog-toolbar :is(input,select){font-size:14px;}#workshops .workshop-category-field,#workshops .workshop-equipment-field{width:100%;}#workshop-list .workshop-info h3{font-size:19px;}}
 </style>
+<link rel="stylesheet" href="assets/css/site-chrome.css?v=5"><script src="assets/js/site-chrome.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
-  <header class="site-header" id="top">
-    <div class="nav-shell wrap">
-      <a class="brand" href="#top" aria-label="EVAGELAK EDU LAB — αρχική">
-        <span class="brand-mark official-mark" aria-hidden="true"><img src="assets/images/branding/evagelak-logo.png" alt="" loading="eager"></span>
-        <span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Άνοιγμα μενού" aria-controls="main-menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" id="main-menu" aria-label="Κεντρική πλοήγηση">
-        <a class="nav-link current" href="#workshops">Κατασκευές</a>
-        <details class="nav-choice">
-          <summary class="nav-link">Εντολές <span class="nav-chevron" aria-hidden="true"></span></summary>
-          <div class="nav-options"><div class="nav-option-grid">
-            <a class="nav-option wedo" href="games/coding-lab/wedo/commands.html"><span class="nav-option-label"><strong>LEGO WeDo 2.0</strong></span></a>
-            <a class="nav-option spike" href="games/coding-lab/spike/commands.html"><span class="nav-option-label"><strong>LEGO SPIKE Prime</strong></span></a>
-          </div></div>
-        </details>
-        <details class="nav-choice">
-          <summary class="nav-link">Challenges <span class="nav-chevron" aria-hidden="true"></span></summary>
-          <div class="nav-options"><div class="nav-option-grid">
-            <a class="nav-option wedo" href="games/coding-lab/wedo/challenges.html"><span class="nav-option-label"><strong>LEGO WeDo 2.0</strong></span></a>
-            <a class="nav-option spike" href="games/coding-lab/spike/challenges.html"><span class="nav-option-label"><strong>LEGO SPIKE Prime</strong></span></a>
-          </div></div>
-        </details>
-        <a class="nav-link" href="badges/index.html">Συλλεκτικό άλμπουμ</a>
-      </nav>
-    </div>
-  </header>
+  <header class="edl-global-header site-header" id="top"><div class="edl-header-inner"><a class="edl-brand" href="index.html" aria-label="EVAGELAK EDU LAB — Αρχική"><img src="assets/images/branding/evagelak-logo.png" alt="" width="40" height="40"><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><nav class="edl-menu main-nav" id="main-menu" aria-label="Κεντρική πλοήγηση"><a class="edl-link nav-link current" href="#workshops" aria-current="page">Κατασκευές</a><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Εντολές<span class="edl-chevron nav-chevron" aria-hidden="true"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/commands.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/commands.html">LEGO SPIKE Prime</a></div></details><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Challenges<span class="edl-chevron nav-chevron" aria-hidden="true"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/challenges.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/challenges.html">LEGO SPIKE Prime</a></div></details><a class="edl-link nav-link" href="badges/index.html">Συλλεκτικό άλμπουμ</a></nav><button class="edl-toggle menu-toggle" type="button" aria-label="Άνοιγμα μενού" aria-controls="main-menu" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
 
   <main id="main">
     <section class="workshops-section section" id="workshops" aria-labelledby="workshops-title">
@@ -828,30 +803,7 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-main">
-      <div class="footer-brand">
-        <a class="brand" href="#top">
-          <span class="brand-mark official-mark" aria-hidden="true"><img src="assets/images/branding/evagelak-logo.png" alt="" loading="lazy"></span>
-          <span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span>
-        </a>
-      </div>
-      <div class="footer-connect">
-        <nav class="footer-socials" aria-label="Κοινωνικά δίκτυα">
-          <a class="footer-social-link" href="https://www.youtube.com/@EVAGELAKEDULAB" target="_blank" rel="noopener noreferrer" aria-label="Επισκέψου το κανάλι EVAGELAK EDU LAB στο YouTube (ανοίγει σε νέα καρτέλα)" title="Το κανάλι EVAGELAK EDU LAB στο YouTube">
-            <img src="assets/images/social/youtube.svg" width="30" height="24" alt="" style="object-fit:contain">
-          </a>
-          <a class="footer-social-link" href="https://www.instagram.com/evagelakedulab/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @evagelakedulab (ανοίγει σε νέα καρτέλα)" title="Instagram @evagelakedulab">
-            <img src="assets/images/social/instagram.svg" width="24" height="24" alt="" style="object-fit:contain">
-          </a>
-          <a class="footer-social-link" href="https://www.tiktok.com/@evagelakedulab" target="_blank" rel="noopener noreferrer" aria-label="TikTok @evagelakedulab (ανοίγει σε νέα καρτέλα)" title="TikTok @evagelakedulab">
-            <img src="assets/images/social/tiktok.svg" width="24" height="24" alt="" style="object-fit:contain">
-          </a>
-        </nav>
-      </div>
-    </div>
-    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> EVAGELAK EDU LAB. Με αγάπη για τη μάθηση.</span></div>
-  </footer>
+  <footer class="edl-global-footer"><div class="edl-footer-inner"><div class="edl-footer-row"><a class="edl-brand" href="index.html" aria-label="EVAGELAK EDU LAB — Αρχική"><img src="assets/images/branding/evagelak-logo.png" alt="" width="40" height="40" loading="lazy"><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><div class="edl-footer-links"><a href="index.html#workshops">Κατασκευές</a><a href="games/index.html">Εργαστήριο</a><a href="badges/index.html">Άλμπουμ</a></div><nav class="edl-social" aria-label="Κοινωνικά δίκτυα"><a href="https://www.youtube.com/@EVAGELAKEDULAB" target="_blank" rel="noopener noreferrer" aria-label="YouTube (νέα καρτέλα)"><img src="assets/images/social/youtube.svg" alt="" width="20" height="20"></a><a href="https://www.instagram.com/evagelakedulab/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (νέα καρτέλα)"><img src="assets/images/social/instagram.svg" alt="" width="20" height="20"></a><a href="https://www.tiktok.com/@evagelakedulab" target="_blank" rel="noopener noreferrer" aria-label="TikTok (νέα καρτέλα)"><img src="assets/images/social/tiktok.svg" alt="" width="20" height="20"></a></nav></div><div class="edl-footer-bottom"><span>© <span id="year">2026</span> EVAGELAK EDU LAB</span><span>Εκπαιδευτική ρομποτική</span></div></div></footer>
 
   <dialog class="workshop-modal" id="workshop-dialog" aria-labelledby="dialog-title"><div class="modal-wrap"><button type="button" class="modal-close" aria-label="Κλείσιμο παραθύρου">×</button><span class="section-label">ΜΙΑ ΙΔΕΑ ΓΙΑ ΚΑΤΑΣΚΕΥΗ</span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="modal-facts"><div><strong>Τι ανακαλύπτουμε</strong><p id="dialog-learn"></p></div><div><strong>Μια πρόκληση</strong><p id="dialog-challenge"></p></div></div><p class="modal-footnote">Πρόκειται για συνοπτική παρουσίαση της ιδέας — όχι για πλήρη οδηγό κατασκευής.</p><button type="button" class="btn btn-primary modal-done">Επιστροφή στις κατασκευές</button></div></dialog>
 <script id="homepage-collectible-card-loader">
