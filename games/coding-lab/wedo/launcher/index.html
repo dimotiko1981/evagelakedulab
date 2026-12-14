@@ -1,14 +1,14 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Ρομποτικός Εκτοξευτής — Sensor Reaction | EVAGELAK CODING LAB</title><link id="poster" rel="preload" as="image" fetchpriority="high" href="art/preview.webp"><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="challenge.css?v=lab-2"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Ρομποτικός Εκτοξευτής — Bullseye! | EVAGELAK CODING LAB</title><link id="poster" rel="preload" as="image" fetchpriority="high" href="art/preview.webp?v=ring3"><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="challenge.css?v=ring3"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
 <main id="launcher" class="wrap">
 
   <section id="intro" aria-labelledby="lab-title">
     <div id="showcase">
-      <canvas id="lab" width="1360" height="680" role="img" aria-label="Η κατασκευή του εργαστηρίου πάνω από έναν ανεξάρτητο πάγκο με αισθητήρα και κίτρινο κύβο."></canvas>
+      <canvas id="lab" width="1360" height="680" role="img" aria-label="Ένα κόκκινο λαστιχάκι πετάει προς τον στρογγυλό στόχο με το χρυσό αστέρι."></canvas>
     </div>
     <div class="intro-text">
       <div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 1</div>
-      <h1 id="lab-title">Ρομποτικός <br>Εκτοξευτής <em lang="en">Sensor Reaction</em></h1>
-      <p>Παρατήρησε τον κίτρινο κύβο. Πότε θα ανάψουν και τα τρία φώτα;</p>
+      <h1 id="lab-title">Ρομποτικός <br>Εκτοξευτής <em lang="en">Bullseye!</em></h1>
+      <p>Πάτησε τον στόχο για να πετάξει το κόκκινο λαστιχάκι. Μπορείς να μαζέψεις τρεις πόντους;</p>
       <div class="button-row">
         <button class="gold" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Παίξε τώρα</button>
         <button class="ghost" data-guide>Η κατασκευή</button>
@@ -33,8 +33,8 @@
 
   <section class="mission" id="build" aria-labelledby="title-build">
     <div class="mission-top">
-      <div><h2 id="title-build">Φτιάξε την αντίστροφη μέτρηση</h2>
-      <p>Ο μετρητής ξεκινά από το 3. Περίμενε να αλλάξει η απόσταση, άναψε το φως, παίξε έναν ήχο και αφαίρεσε 1.</p></div>
+      <div><h2 id="title-build">Φτιάξε τον πίνακα του σκορ</h2>
+      <p>Μόλις πάρεις το μήνυμα 1, άναψε το φως, παίξε έναν ήχο και πρόσθεσε 1 στο σκορ.</p></div>
       <button class="soft" data-guide="code">Δες το πρόγραμμα ↗</button>
     </div>
     <div class="workspace">
@@ -46,11 +46,11 @@
         <div class="bin-heading"><h3>Το πρόγραμμά μου</h3><button id="clear" disabled>↺ Από την αρχή</button></div>
         <div id="slots">
           <div class="start-row">
-            <div class="flow"><img src="blocks/start.webp" alt="Έναρξη"><span class="motor"><img src="blocks/display.webp" alt="Δείξε τον αριθμό"><b>3</b></span></div>
-            <strong>Ξεκίνα από το 3</strong>
+            <div class="flow"><img src="blocks/start.webp" alt="Έναρξη"><span class="motor"><img src="blocks/display.webp" alt="Δείξε τον αριθμό"><b>0</b></span></div>
+            <strong>Το σκορ ξεκινά από το 0</strong>
           </div>
           <div class="repeat-flow">
-            <div class="loop-label"><img src="blocks/repeat.webp" alt=""><strong>Επανάλαβε 3 φορές</strong></div>
+            <div class="loop-label">Κάθε φορά που πετυχαίνεις τον στόχο</div>
             <div class="sequence" role="group" aria-label="Σειρά εντολών">
               <button type="button" class="slot-btn" id="slot-0" data-slot="0"></button>
               <button type="button" class="slot-btn" id="slot-1" data-slot="1"></button>
@@ -65,92 +65,91 @@
     <div class="button-row"><button class="primary" id="check" disabled>Έλεγχος <span id="placed">0/4</span></button><button class="gold" id="to-game" hidden>Στη δοκιμή →</button></div></div>
   </section>
   <section id="simulate" aria-labelledby="title-simulate" hidden>
-    <div class="brief"><h2 id="title-simulate">Τι έκανε ο κύβος;</h2>
-      <div id="objectives"><span id="changes">Γύρος 1/4</span></div>
+    <div class="brief"><h2 id="title-simulate">Πέτυχε τον στόχο 3 φορές</h2>
+      <div id="objectives"><span id="changes">Γύρος 1/3</span></div>
     </div>
     <div id="console">
       <div id="dashboard">
         <div class="dash-head">
-          <span class="lamp"></span><h3 id="phase" aria-live="polite">Σε αναμονή</h3>
-          <span class="watt">Μετρητής <b id="count">3</b></span>
+          <span class="lamp"></span><h3 id="phase" aria-live="polite">Πάτησε τον στόχο</h3>
+          <span class="watt">Σκορ <b id="count">0 / 3</b></span>
           <button type="button" id="sound" aria-label="Ήχος" aria-pressed="false" title="Ενεργοποίηση ήχου">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></g></svg>
           </button>
         </div>
-        <div id="scene"></div>
+        <div id="scene">
+          <button type="button" id="hit" aria-keyshortcuts="Space Enter" aria-label="Στόχος στο κέντρο" aria-describedby="hint"></button>
+        </div>
         <div id="monitor">
-         <div><span>Απόσταση πριν</span><b id="distance">5</b></div>
-         <div id="track" aria-hidden="true"><i></i><i></i><i></i></div>
-         <div><span>Απόσταση τώρα</span><b id="reading">…</b></div>
+         <div><span>Επιτυχίες</span><div id="track" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div></div>
+         <div id="scoreline" aria-live="polite">Πάτησε μέσα στον κύκλο</div>
         </div>
       </div>
-      <aside class="controller" aria-label="Χειριστήρια">
-        <div id="direction" role="status"><b id="task">Παρατήρησε τον κύβο</b><p id="sim-note"></p></div>
-        <div class="signals" aria-label="Κίνηση σε σχέση με τον αισθητήρα" role="group">
-          <button data-command="-1" aria-keyshortcuts="ArrowLeft"><b aria-hidden="true">←</b><span>Πλησίασε</span><i aria-hidden="true">πιο κοντά</i></button>
-          <button data-command="0" aria-keyshortcuts="0"><b aria-hidden="true">=</b><span>Ακίνητος</span><i aria-hidden="true">ίδια θέση</i></button>
-          <button data-command="1" aria-keyshortcuts="ArrowRight"><b aria-hidden="true">→</b><span>Απομακρύνθηκε</span><i aria-hidden="true">πιο μακριά</i></button>
-        </div>
+      <aside class="controller" aria-label="Το παιχνίδι">
+        <div id="direction" role="status"><b id="task">Το κόκκινο λαστιχάκι</b><p id="sim-note">Πάτησε τον στόχο για να πετάξει το λαστιχάκι στο κέντρο του.</p></div>
+        <button type="button" class="model-link" data-guide aria-label="Δες τη φωτογραφία της κατασκευής και το πρόγραμμα">
+          <img alt="" src="../../../../workshops/2026-2027/13-robotic-launcher/cover.webp" width="1280" height="720">
+          <span>Η κατασκευή ↗</span>
+        </button>
         <div class="reading">
           <div id="live-block" class="flow" aria-hidden="true"></div>
-          <div><small>ΕΝΤΟΛΗ</small><strong id="drive">Αναμονή</strong></div>
+          <div><small>ΕΝΤΟΛΗ</small><strong id="drive">Μήνυμα 1</strong></div>
         </div>
-        <div class="commands"><button id="restart" class="soft">↺ Από την αρχή</button><button id="replay" class="soft">↺ Ξαναδές το</button><button id="advance" class="primary" hidden>Επόμενος γύρος →</button><button id="to-debug" class="primary" hidden>Συνέχεια →</button></div>
+        <div class="commands"><button id="restart" class="soft">↺ Από την αρχή</button><button id="to-debug" class="primary" hidden>Συνέχεια →</button></div>
       </aside>
     </div>
-    <div class="sim-foot"><span>Ο κύβος κινείται στον πάγκο κάτω από τη φωτογραφία. Διάλεξε απάντηση ή πάτησε <b>←</b>, <b>0</b> και <b>→</b>.</span><button data-guide="code" class="soft">Δες το πρόγραμμα ↗</button></div>
+    <div class="sim-foot"><span id="hint">Πάτησε τον στόχο με το ποντίκι ή με το δάχτυλο. Με πληκτρολόγιο χρησιμοποίησε το <b>Space</b>.</span><button data-guide="code" class="soft">Δες το πρόγραμμα ↗</button></div>
   </section>
   <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
-    <div class="mission-top"><div><h2 id="title-debug">Γιατί μετράει μόνο όταν ο κύβος πλησιάζει;</h2>
-      <p>Όταν ο κύβος απομακρύνεται, το φως μένει σβηστό, δεν ακούγεται ήχος και ο μετρητής κολλάει. Βρες ποιο μπλοκ το εμποδίζει να συνεχίσει.</p></div></div>
+    <div class="mission-top"><div><h2 id="title-debug">Μία επιτυχία, δύο πόντοι;</h2>
+      <p>Πέτυχες τον στόχο μία φορά, αλλά το σκορ πήγε από το 0 στο 2. Βρες την εντολή που χρειάζεται διόρθωση.</p></div></div>
     <div class="debug-grid">
       <div class="lab code"><h3 id="debug-label">Ποια εντολή θα άλλαζες;</h3>
         <div class="review">
-          <button class="bug-row" data-row="wait"><span class="motor"><img src="blocks/closer.webp" alt=""></span><span class="description">Περίμενε να πλησιάσει</span></button>
+          <button class="bug-row" data-row="message"><span class="motor"><img src="blocks/message.webp" alt=""><b>1</b></span><span class="description">Όταν λάβω το μήνυμα 1</span></button>
           <button class="bug-row" data-row="light"><span class="motor"><img src="blocks/light.webp" alt=""></span><span class="description">Άναψε το φως</span></button>
           <button class="bug-row" data-row="sound"><span class="motor"><img src="blocks/sound.webp" alt=""></span><span class="description">Παίξε έναν ήχο</span></button>
-          <button class="bug-row" data-row="subtract" aria-label="Αφαίρεσε 1"><span class="motor"><img src="blocks/subtract.webp" alt=""><b>1</b></span><span class="description">Αφαίρεσε 1</span></button>
+          <button class="bug-row" data-row="add"><span class="motor"><img class="plus" src="blocks/add.webp" alt=""><b>2</b></span><span class="description">Πρόσθεσε 2</span></button>
         </div>
       </div>
-      <div class="fix"><div id="intro-fix"><span class="trace-symbol" aria-hidden="true">←<b>?</b>→</span>
-        <h3>Δύο κατευθύνσεις</h3><p>Θέλουμε να μετράει κάθε φορά που αλλάζει η απόσταση. Πάτησε την εντολή που χρειάζεται διόρθωση.</p>
-        </div><div id="fix-panel" hidden><h3 id="choose-title">Τι πρέπει να ανιχνεύει ο αισθητήρας;</h3><div id="options"></div></div>
+      <div class="fix"><div id="intro-fix"><span class="trace-symbol" aria-hidden="true">0<b>→</b>2</span>
+        <h3>Ένας πόντος κάθε φορά</h3><p>Ποιο μπλοκ μετρά τους πόντους όταν το κόκκινο λαστιχάκι φτάνει στον στόχο;</p>
+        </div><div id="fix-panel" hidden><h3 id="choose-title">Τι θα βάλεις στη θέση του;</h3><div id="options"></div></div>
       </div>
     </div>
     <div class="foot-actions"><p class="message" id="debug-msg" role="status"></p><div class="button-row"><button id="again" class="soft">↺ Από την αρχή</button><button id="next" class="gold" hidden>Συνέχεια →</button></div></div>
   </section>
   <p id="save-note" hidden role="status">Η πρόοδος κρατιέται μόνο όσο αυτή η σελίδα είναι ανοιχτή. Μπορείς να κατεβάσεις την κάρτα μόλις την κερδίσεις.</p>
-
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-top"><h2 id="guide-title">Ρομποτικός Εκτοξευτής</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
     <div class="guide-body">
       <div class="model"><img id="photo" src="../../../../workshops/2026-2027/13-robotic-launcher/cover.webp" width="1280" height="720" loading="lazy" alt="Ρομποτικός Εκτοξευτής LEGO WeDo 2.0">
         <dl>
-          <div><dt>1</dt><dd>Βάλε τις εντολές στη σειρά.</dd></div>
-          <div><dt>2</dt><dd>Βρες πότε κινήθηκε ο κύβος.</dd></div>
-          <div><dt>3</dt><dd>Διόρθωσε την αναμονή.</dd></div>
+          <div><dt>1</dt><dd>Φτιάξε τον πίνακα του σκορ.</dd></div>
+          <div><dt>2</dt><dd>Πέτυχε τον στόχο 3 φορές.</dd></div>
+          <div><dt>3</dt><dd>Διόρθωσε τους πόντους.</dd></div>
         </dl>
       </div>
-      <p>Η φωτογραφία δείχνει την κατασκευή του εργαστηρίου. Στον ξεχωριστό ψηφιακό πάγκο δοκιμάζεις ένα παιχνίδι μετρήσεων χωρίς σύνδεση με SmartHub.</p>
+      <p>Στο παιχνίδι πατάς τον στρογγυλό στόχο και το κόκκινο λαστιχάκι πετάει στο κέντρο του. Όλα γίνονται στην οθόνη, χωρίς σύνδεση με SmartHub.</p>
       <a class="soft" id="workshop" href="../../../../workshops/2026-2027/13-robotic-launcher/index.html">Δες την κατασκευή →</a>
-      <div class="program-title"><h3>Πρόγραμμα παιχνιδιού</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
-      <div id="scroll-code" tabindex="0" role="region" aria-label="Πρόγραμμα για την αντίστροφη μέτρηση">
+      <div class="program-title"><h3>Πρόγραμμα του σκορ</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
+      <div id="scroll-code" tabindex="0" role="region" aria-label="Πρόγραμμα που προσθέτει έναν πόντο">
         <div id="program-strip">
-          <div class="flow"><img src="blocks/start.webp" alt="Έναρξη"><span class="motor"><img src="blocks/display.webp" alt="Δείξε"><b>3</b></span></div>
+          <div class="flow"><img src="blocks/start.webp" alt="Έναρξη"><span class="motor"><img src="blocks/display.webp" alt="Δείξε"><b>0</b></span></div>
           <div class="loop-strip">
-            <strong>Επανάλαβε 3 φορές</strong>
+            <strong>Σε κάθε επιτυχία</strong>
             <div class="flow">
-              <span class="motor"><img src="blocks/wait.webp" alt="Περίμενε μια αλλαγή απόστασης"></span>
+              <span class="motor"><img src="blocks/message.webp" alt="Όταν λάβω το μήνυμα"><b>1</b></span>
               <span class="motor"><img src="blocks/light.webp" alt="Άναψε το φως"></span>
               <span class="motor"><img src="blocks/sound.webp" alt="Παίξε ήχο"></span>
-              <span class="motor"><img src="blocks/subtract.webp" alt="Αφαίρεσε"><b>1</b></span>
+              <span class="motor"><img class="plus" src="blocks/add.webp" alt="Πρόσθεσε"><b>1</b></span>
             </div>
           </div>
         </div>
       </div>
-      <p>Το πορτοκαλί μπλοκ με τα <b>δύο βέλη</b> αναγνωρίζει και τις δύο κινήσεις. Μετράει όταν ο κύβος πλησιάζει τον αισθητήρα και όταν απομακρύνεται.</p>
-      <p>Με κάθε αλλαγή ανάβει το φως, ακούγεται ένας ήχος αν τον έχεις ενεργοποιήσει και ο αριθμός μικραίνει κατά 1. Στο <b>0</b> έχουν ανάψει και τα τρία φώτα.</p>
-      <p><b>Σε έναν από τους τέσσερις γύρους ο κύβος μένει ακίνητος.</b> Η απόσταση μένει ίδια και το πρόγραμμα περιμένει. Αν χάσεις την κίνηση, πάτησε «Ξαναδές το».</p>
+      <p>Στην αρχή το σκορ είναι <b>0</b>. Κάθε φορά που το λαστιχάκι πετυχαίνει τον στόχο, το παιχνίδι στέλνει στον πίνακα το <b>μήνυμα 1</b>.</p>
+      <p>Το μπλοκ με τον φάκελο ξεκινά τη σειρά εντολών. Ανάβει το φως, παίζει ένας ήχος και το μπλοκ με το <b>+</b> προσθέτει έναν πόντο.</p>
+      <p>Αν πατήσεις έξω από τον κύκλο, ο πίνακας δεν παίρνει μήνυμα και το σκορ μένει ίδιο. Παίξε μέχρι να μαζέψεις τρεις πόντους.</p>
     </div>
   </dialog>
   <dialog id="prize" aria-labelledby="prize-title">
@@ -169,13 +168,13 @@
   <dialog id="road" aria-labelledby="road-title"><div class="dialog-top"><h2 id="road-title">Μπρονζέ κάρτα · LEVEL 1</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
     <div class="road-body"><p>Κέρδισε την κάρτα του Ρομποτικού Εκτοξευτή ολοκληρώνοντας και τις 3 αποστολές.</p>
       <button data-go="build"><b>01</b> Φτιάξε το πρόγραμμα <span></span></button>
-      <button data-go="simulate"><b>02</b> Αναγνώρισε τις αλλαγές απόστασης <span></span></button>
-      <button data-go="debug"><b>03</b> Διόρθωσε την αναμονή <span></span></button>
+      <button data-go="simulate"><b>02</b> Πέτυχε τον στόχο 3 φορές <span></span></button>
+      <button data-go="debug"><b>03</b> Διόρθωσε το σκορ <span></span></button>
     </div>
   </dialog>
 </main>
 <footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
-<script src="../../../../assets/js/badges.js?v=lab-2"></script>
-<script src="lab.js?v=lab-2"></script>
-<script src="challenge.js?v=lab-2"></script>
+<script src="../../../../assets/js/badges.js?v=ring3"></script>
+<script src="lab.js?v=ring3"></script>
+<script src="challenge.js?v=ring3"></script>
 </body></html>

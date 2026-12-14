@@ -79,15 +79,15 @@
     o.connect(g);g.connect(ctx.destination);o.start(time);o.stop(time+len+.01);
   }
   function live(){return tab==='simulate'&&!document.hidden&&!document.querySelector('dialog[open]')}
-  const words={wait:'Αναμονή',light:'Φως',sound:'Ήχος',subtract:'Αφαίρεσε 1',
-    closer:'Μόνο όταν πλησιάζει',away:'Μόνο όταν απομακρύνεται',any:'Κάθε αλλαγή απόστασης'};
-  const order=['wait','light','sound','subtract'];
-  const hints=['Πρώτα περίμενε να αλλάξει η απόσταση.','Μόλις αλλάξει η απόσταση, άναψε το φως.',
-    'Μετά το φως, παίξε έναν ήχο.','Στο τέλος, αφαίρεσε 1 από τον μετρητή.'];
-  function block(name){
+  const words={message:'Μήνυμα 1',light:'Φως',sound:'Ήχος',add:'Πρόσθεσε 1'};
+  const order=['message','light','sound','add'];
+  const hints=['Ξεκίνα με το μήνυμα 1.','Μόλις πάρεις το μήνυμα, άναψε το φως.',
+    'Μετά το φως, παίξε έναν ήχο.','Στο τέλος, πρόσθεσε 1 στο σκορ.'];
+  function block(name,n=1){
     const pic=document.createElement('img');pic.src=src('blocks/'+name+'.webp');pic.alt='';pic.draggable=false;
     const icon=label('span','');icon.className='motor';icon.append(pic);
-    if(name==='subtract')icon.append(label('b','1'));
+    if(name==='add')pic.className='plus';
+    if(name==='add'||name==='message')icon.append(label('b',String(n)));
     icon.setAttribute('aria-hidden','true');return icon;
   }
   const choices=[],cells=all('[data-slot]');
@@ -142,80 +142,72 @@
       cells[wrong].focus({preventScroll:true});tone(220);return;
     }
     verified=true;paintBuild();tone(620);tone(830,.25,.13);
-    message('build','Σωστά! Με τρεις αλλαγές απόστασης ο μετρητής θα φτάσει στο 0.','good');
+    message('build','Σωστά! Τώρα κάθε επιτυχία θα σου δίνει έναν πόντο.','good');
     finish('build');$('to-game').textContent=done.has('simulate')?(done.has('debug')?'Κάρτα →':'Βρες το λάθος →'):'Στη δοκιμή →';
   };
   $('to-game').onclick=()=>!done.has('simulate')?show('simulate'):next();
   const bugRows=all('[data-row]');let found=false,fixed=false;
-  function condition(icon,text){
-    const b=bugRows[0];
-    b.querySelector('.motor').replaceChildren(...Array.from(block(icon).children));
-    b.querySelector('.description').textContent=text;
-    b.setAttribute('aria-label',text)
+  function setAmount(n){
+    const row=bugRows[3];
+    row.querySelector('.motor').replaceChildren(...Array.from(block('add',n).children));
+    row.querySelector('.description').textContent='Πρόσθεσε '+n;
+    row.setAttribute('aria-label','Πρόσθεσε '+n)
   }
-  function repair(id,answer){
+  function repair(n,btn){
     if(!found||fixed)return;
     all('#options button').forEach(b=>b.classList.remove('bad'));
-    if(id!=='any'){
-      message('debug',id==='closer'?'Αυτό είναι το αρχικό μπλοκ. Δεν μετράει όταν ο κύβος απομακρύνεται.':
-        'Έτσι ο μετρητής θα αγνοεί το πλησίασμα. Βρες το μπλοκ με τα δύο βέλη.','bad');
-      tone(220);answer.classList.add('bad');return;
+    if(n!==1){
+      message('debug',n===0?'Με το 0 το σκορ θα μείνει για πάντα ίδιο. Δοκίμασε ξανά.':
+        'Με το 2 παίρνεις διπλούς πόντους. Πόσο θέλουμε να ανεβαίνει το σκορ κάθε φορά;','bad');
+      tone(220);btn.classList.add('bad');return;
     }
-    fixed=true;condition('wait','Περίμενε μια αλλαγή απόστασης');bugRows[0].classList.add('good');
-    $('choose-title').textContent='Σωστά! Και στις δύο κατευθύνσεις.';
-    answer.classList.add('good');all('#options button').forEach(b=>b.disabled=true);
-    message('debug','Τώρα ο μετρητής αλλάζει και όταν ο κύβος πλησιάζει και όταν απομακρύνεται.','good');
+    fixed=true;setAmount(1);bugRows[3].classList.add('good');
+    $('choose-title').textContent='Σωστά! Ένας πόντος κάθε φορά.';
+    btn.classList.add('good');all('#options button').forEach(b=>b.disabled=true);
+    message('debug','Τώρα το σκορ από το 0 θα πάει στο 1, στο 2 και μετά στο 3.','good');
     $('next').hidden=false;tone(680);tone(910,.22,.11);finish('debug');
     $('next').textContent=done.size===3?'Κάρτα →':!done.has('build')?'Σύνθεση →':'Στη δοκιμή →';
   }
   function setupDebug(){
     found=fixed=false;$('next').hidden=true;$('fix-panel').hidden=true;$('intro-fix').hidden=false;
     $('debug-label').textContent='Ποια εντολή θα άλλαζες;';
-    $('choose-title').textContent='Τι πρέπει να ανιχνεύει ο αισθητήρας;';message('debug','');
-    condition('closer','Περίμενε να πλησιάσει');
+    $('choose-title').textContent='Τι θα βάλεις στη θέση του;';message('debug','');setAmount(2);
     bugRows.forEach((b,i)=>{
       b.disabled=false;b.classList.remove('good','bad','selected');
       b.onclick=()=>{
         if(found)return;
         bugRows.forEach(btn=>btn.classList.remove('bad'));
-        if(i!==0){
+        if(i!==3){
           b.classList.add('bad');tone(225);
-          message('debug',['','Το φως δεν ανάβει επειδή το πρόγραμμα περιμένει σε προηγούμενη εντολή.',
-            'Ο ήχος έρχεται μετά το φως. Ποιο μπλοκ περιμένει το σήμα του αισθητήρα;',
-            'Η αφαίρεση είναι σωστή. Ποια εντολή αποφασίζει πότε θα ξεκινήσει η μέτρηση;'][i],'bad');return;
+          message('debug',['Το μήνυμα ξεκινά τις εντολές. Ποια εντολή κάνει την πρόσθεση;',
+            'Το φως δείχνει ότι πέτυχες τον στόχο. Ποιο μπλοκ αλλάζει τον αριθμό;',
+            'Ο ήχος ακούγεται μόλις πετύχεις τον στόχο. Ψάξε το μπλοκ με το σύμβολο +.'][i],'bad');return;
         }
         found=true;tone(580);b.classList.add('selected');bugRows.forEach(btn=>btn.disabled=true);
-        $('intro-fix').hidden=true;$('fix-panel').hidden=false;$('debug-label').textContent='Το λάθος είναι στην αναμονή';
-        message('debug','Σωστά! Τώρα διάλεξε τι θα περιμένει το πρόγραμμα.','good');
+        $('intro-fix').hidden=true;$('fix-panel').hidden=false;$('debug-label').textContent='Το λάθος είναι στην πρόσθεση';
+        message('debug','Διάλεξε πόσους πόντους θα προσθέτει το μπλοκ.','good');
         $('options').firstElementChild?.focus({preventScroll:true});
         if(innerWidth<681)$('fix-panel').scrollIntoView({block:'nearest'});
       };
     });
     $('options').replaceChildren();
-    for(const id of shuffle(['closer','away','any'])){
-      const b=button('fix-btn',()=>repair(id,b));b.dataset.option=id;b.append(block(id),label('span',words[id]));$('options').append(b);
+    for(const n of shuffle([0,1,2])){
+      const b=button('fix-btn',()=>repair(n,b));b.dataset.option=String(n);
+      b.append(block('add',n),label('span','Πρόσθεσε '+n));$('options').append(b);
     }
   }
   $('again').onclick=setupDebug;$('next').onclick=next;
 
-
-  // Only the yellow cube on the virtual workbench moves. The photo stays still.
-  const canvas=$('lab'),scene=window.ReactionScene(canvas,src,$('photo').src);
+  const canvas=$('lab'),scene=window.BullseyeScene(canvas,src);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const commands=all('[data-command]'),tripKey='evagelak-edulab-launcher-lab-v2';
-  // Each set has three changes in both directions plus one pause.
-  const tracks=[[5,2,2,8,5],[5,2,8,8,5],[5,8,8,2,5],[5,8,2,2,5],
-                [5,2,2,5,8],[5,2,5,5,2],[5,8,8,5,2],[5,8,5,5,8]];
+  const tripKey='evagelak-edulab-launcher-bullseye-v3';
   const checkpoint=load(tripKey,{});
-  const resume=!done.has('simulate')&&Number.isInteger(checkpoint.path)&&!!tracks[checkpoint.path]&&
-      Number.isInteger(checkpoint.round)&&checkpoint.round>0&&checkpoint.round<4;
-  const newPath=()=>Math.floor(Math.random()*tracks.length);
-  let path=resume?checkpoint.path:newPath(),round=resume?checkpoint.round:0;
-  let count=3,stage='idle',clock=null,tab='build',sound=false,engine=null,elapsed=0;
-  let ready=false,visible=true,activeFrame=0,lastPaint=-Infinity,seen=0,demoTime=0,deadline,errorChoice=null;
-  const from=()=>tracks[path][round],to=()=>tracks[path][round+1],answer=()=>Math.sign(to()-from());
-  const remaining=()=>3-tracks[path].slice(0,round).filter((v,i)=>v!==tracks[path][i+1]).length;
+  const resume=!done.has('simulate')&&[1,2].includes(checkpoint.score);
+  let score=resume?checkpoint.score:0,round=score;
+  let stage='idle',clock=null,tab='build',sound=false,engine=null,elapsed=0;
+  let ready=false,visible=true,activeFrame=0,lastPaint=-Infinity,seen=0,demoTime=0,deadline,focus=false;
   const liveIcons=order.map(name=>block(name));
+  const pad=$('hit');
   $('live-block').append(...liveIcons);
   canvas.style.background='center / contain no-repeat url("'+$('poster').href+'")';
   $('sound').onclick=()=>{
@@ -235,114 +227,115 @@
     $('task').textContent=title;$('sim-note').textContent=line;
     $('direction').classList.toggle('good',ok);
   }
+  const places=['στο κέντρο','αριστερά','δεξιά'];
+  const prompts=['Πάτησε μέσα στον κύκλο','Τώρα αριστερά','Τελευταίος στόχος'];
   function syncUI(){
-    const watching=stage==='watch',asking=stage==='ask',solved=stage==='solved',end=stage==='end';
-    const before=from(),after=to();
-    $('count').textContent=count;
-    $('changes').textContent=end?'4/4 σωστά':'Γύρος '+(round+1)+'/4';
+    const end=stage==='end',waiting=stage==='ready',hit=stage==='hit',flying=stage==='flight';
+    $('count').textContent=score+' / 3';
+    $('changes').textContent=end?'3/3 επιτυχίες':'Γύρος '+(round+1)+'/3';
     $('changes').classList.toggle('done',end);
-    $('distance').textContent=before;
-    $('reading').textContent=watching?'…':after;
-    $('phase').textContent=end?'Τα κατάφερες!':watching?'Παρατήρησε':asking?'Διάλεξε':answer()?'Αλλαγή!':'Ίδια απόσταση';
-    $('dashboard').classList.toggle('moving',watching);
-    $('dashboard').classList.toggle('on-target',solved||end);
-    all('#track i').forEach((el,i)=>el.classList.toggle('detected',i<3-count));
-    commands.forEach(b=>{
-      const v=Number(b.dataset.command);
-      b.disabled=!asking;
-      b.classList.toggle('sending',!watching&&!asking&&v===answer());
-      b.classList.toggle('incorrect',asking&&v===errorChoice);
-    });
-    $('advance').hidden=!solved;$('replay').hidden=!asking&&!watching;$('replay').disabled=watching;
+    $('phase').textContent=end?'Τα κατάφερες!':hit?'Διάνα!':flying?'Πετάει!':stage==='miss'?'Ξαναδοκίμασε':'Πάτησε τον στόχο';
+    $('scoreline').textContent=end?'Τρεις πόντοι!':hit?'Στο κέντρο!':flying?'Κοίτα το λαστιχάκι':stage==='miss'?'Το σκορ μένει ίδιο':prompts[round];
+    $('dashboard').classList.toggle('moving',flying);
+    $('dashboard').classList.toggle('on-target',hit||end);
+    all('#track i').forEach((el,i)=>el.classList.toggle('detected',i<score));
     $('to-debug').hidden=!end;
     $('to-debug').textContent=done.has('debug')?(done.has('build')?'Κάρτα →':'Σύνθεση →'):'Βρες το λάθος →';
-    canvas.setAttribute('aria-label','Πάγκος δοκιμών με κίτρινο κύβο. Απόσταση πριν '+before+'. '+(watching?'Παρατήρησε.':'Απόσταση τώρα '+after+'. Μετρητής '+count+'.'));
+    const p=scene.layout(round),r=p.size*217;
+    pad.style.left=(p.x-r)/13.6+'%';pad.style.top=(p.y-r)/6.8+'%';
+    pad.style.width=2*r/13.6+'%';pad.style.height=2*r/6.8+'%';
+    pad.setAttribute('aria-label','Στόχος '+places[round]);
+    pad.setAttribute('aria-disabled',String(!waiting));
+    canvas.setAttribute('aria-label','Κόκκινο λαστιχάκι και στρογγυλός στόχος '+places[round]+'. Σκορ '+score+' από 3.');
+    $('restart').textContent=end?'↺ Παίξε ξανά':'↺ Από την αρχή';
   }
-  function ask(){
-    stage='ask';elapsed=0;command(0);
-    prompt('Τι έκανε ο κύβος;','Σύγκρινε τις δύο ενδείξεις. Όσο μικραίνει ο αριθμός, ο κύβος πλησιάζει τον αισθητήρα.');
+  function waitTurn(afterMiss=false){
+    stage='ready';elapsed=0;round=score;command(0);
+    if(afterMiss)prompt('Λίγο πιο δίπλα!','Πάτησε μέσα στον στόχο '+places[round]+'. Δοκίμασε όσες φορές θέλεις.');
+    else if(!round)prompt('Το κόκκινο λαστιχάκι','Πάτησε τον στόχο για να πετάξει το λαστιχάκι στο κέντρο του.');
+    else prompt(round===1?'Ένας πόντος!':'Άλλος ένας πόντος!',
+      round===1?'Ο στόχος πήγε αριστερά. Πάτησέ τον για τη δεύτερη επιτυχία.':'Πάτησε τον στόχο δεξιά για να συμπληρώσεις τρεις πόντους.',true);
     syncUI()
   }
-  function observe(){
-    count=remaining();stage='watch';errorChoice=null;elapsed=0;clock=performance.now();
-    command(0);prompt('Κοίτα τον κίτρινο κύβο','Παρατήρησε την απόστασή του από τον αισθητήρα στα αριστερά.');
-    if(motion.matches)ask();else syncUI();
-    updateDeadline();kick()
-  }
   function enterLab(){
-    if(stage==='idle')observe();else syncUI()
+    if(stage==='idle')waitTurn();else syncUI()
   }
-  function send(delta){
-    if(!live()||stage!=='ask'||![-1,0,1].includes(delta))return;
-    if(delta!==answer()){
-      errorChoice=delta;syncUI();
-      prompt('Δοκίμασε ξανά',from()===to()?'Οι δύο ενδείξεις είναι ίδιες. Άλλαξε θέση ο κύβος;':
-       'Πριν έδειχνε '+from()+', τώρα δείχνει '+to()+'. '+(answer()<0?'Η απόσταση μίκρυνε.':'Η απόσταση μεγάλωσε.'));
-      return;
-    }
-    errorChoice=null;stage='confirm';elapsed=0;clock=performance.now();
-    if(delta){
-      command(1);
-      prompt(delta<0?'Σωστά, πλησίασε!':'Σωστά, απομακρύνθηκε!',
-          'Η απόσταση άλλαξε από '+from()+' σε '+to()+'. Ο μετρητής κατεβαίνει κατά 1.',true);
+  function send(ok){
+    if(!live()||stage!=='ready')return;
+    clock=performance.now();elapsed=0;
+    stage=ok?'flight':'miss';
+    if(ok){
+      tone(410,.125);tone(585,.118,.089);
+      prompt('Το λαστιχάκι πετάει!','Μόλις φτάσει στον στόχο, ο πίνακας θα πάρει το μήνυμα 1.');
     }else{
-      command(0);
-      prompt('Σωστά, έμεινε ακίνητος!','Η απόσταση έμεινε ίδια. Το πρόγραμμα περιμένει και ο μετρητής μένει στο '+count+'.',true);
+      prompt('Έξω από τον κύκλο','Το σκορ μένει ίδιο. Ξαναδοκίμασε!');
+      tone(239,.15)
     }
     syncUI();updateDeadline();kick()
   }
-  function commit(){
-    if(stage!=='confirm')return;
-    stage=round===3?'end':'solved';elapsed=0;
-    count=remaining()-(answer()?1:0);
-    if(stage==='end'){
-      command(-1);
-      prompt('Άναψες και τα τρία φώτα!','Βρήκες τρεις αλλαγές απόστασης και μία παύση. Μόνο οι αλλαγές μέτρησαν.',true);
-      save(tripKey,{});[520,660,784].forEach((hz,i)=>tone(hz,.29,.12*i));
-      syncUI();finish('simulate')
-    }else{
-      save(tripKey,{path,round:round+1});syncUI()
-    }
-  }
   function reset(){
-    path=(path+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length;
-    round=0;count=3;save(tripKey,{});stage='idle';
-    if(live())observe();else syncUI()
+    score=0;round=0;elapsed=0;stage='idle';clock=null;
+    clearTimeout(deadline);save(tripKey,{});
+    if(live())waitTurn();else syncUI();
+    kick()
   }
   $('restart').onclick=reset;
-  $('replay').onclick=()=>{if(stage==='ask')observe()};
-  $('advance').onclick=()=>{if(stage==='solved'){round++;observe()}};
   $('to-debug').onclick=()=>!done.has('debug')?show('debug'):next();
-  commands.forEach(b=>b.onclick=()=>send(Number(b.dataset.command)));
+  pad.onclick=()=>send(true);canvas.onclick=()=>send(false);
+  pad.addEventListener('focus',()=>{focus=true;kick()});
+  pad.addEventListener('blur',()=>{focus=false;kick()});
   document.addEventListener('keydown',e=>{
     if(!live()||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target?.matches?.('input,textarea,select,[contenteditable]'))return;
-    const cmd=({'0':0,ArrowRight:1,ArrowLeft:-1})[e.key];
-    if(!Number.isInteger(cmd))return;
-    e.preventDefault();if(!e.repeat)send(cmd)
+    if(e.key!==' '&&!(e.key==='Enter'&&e.target===pad))return;
+    if(e.target!==pad&&e.target?.closest?.('button,a')&&!e.target?.matches?.('[data-tab="simulate"],[data-go="simulate"],#restart,#to-game'))return;
+    e.preventDefault();if(!e.repeat)send(true)
   });
+  const busy=()=>['flight','hit','miss'].includes(stage);
+  function events(){
+    if(stage==='miss')return [motion.matches?180:420];
+    const hit=motion.matches?64:scene.airborne;
+    return [hit,hit+170,hit+355,hit+(motion.matches?570:scene.resetAt)]
+  }
   function step(now){
     if(!live()){clock=null;return}
     const dt=clock===null?0:Math.max(0,now-clock);clock=now;
-    const last=elapsed;seen+=dt;elapsed+=dt;
-    if(stage==='watch'&&(elapsed>=1250||motion.matches))ask();
-    else if(stage==='confirm'){
-      if(answer()&&last<295&&elapsed>=295){command(2);tone(660+(3-count)*88,.18)}
-      if(answer()&&last<590&&elapsed>=590){command(3);count=remaining()-1;syncUI()}
-      if(elapsed>=(answer()?945:330))commit()
+    seen+=dt;if(!busy())return;
+    const before=elapsed;elapsed+=dt;
+    const [hitAt,chimeAt,scoreAt,endAt]=events();
+    if(stage==='miss'){
+      if(elapsed>=hitAt)waitTurn(true);
+      return
+    }
+    if(stage==='flight'&&elapsed>=hitAt){
+      stage='hit';command(1);syncUI();
+      prompt('Διάνα!','Το μήνυμα έφτασε. Δες ποια εντολή εκτελείται στον πίνακα.',true)
+    }
+    if(before<chimeAt&&elapsed>=chimeAt){command(2);tone(784+round*100,.27);tone(1046+round*100,.22,.102)}
+    if(score===round&&elapsed>=scoreAt){
+      score++;command(3);syncUI();
+      if(score<3)save(tripKey,{score});
+    }
+    if(elapsed>=endAt){
+      if(score<3)waitTurn();else{
+        stage='end';command(-1);
+        prompt('Τρεις στις τρεις!','Κάθε επιτυχία έδωσε έναν πόντο. Το σκορ ανέβηκε από το 0 στο 3.',true);
+        save(tripKey,{});syncUI();
+        if(done.has('simulate')||done.size!==2)[523,659,784,1046].forEach((hz,i)=>tone(hz,.29,.12*i));
+        finish('simulate')
+      }
     }
   }
-  // Clocks pause behind overlays and in hidden tabs. Scoring never depends on frame rate.
   function updateDeadline(){
     clearTimeout(deadline);
-    if(!live())return;
-    const times=stage==='watch'?[1250]:stage==='confirm'?(answer()?[295,590,945]:[330]):[];
-    const next=times.find(n=>n>elapsed);
-    if(next===undefined)return;
-    deadline=setTimeout(()=>{if(!live())return;step(performance.now());updateDeadline();kick()},Math.max(10,Math.ceil(next-elapsed)))
+    if(!live()||!busy())return;
+    const due=events().find(t=>t>elapsed);
+    if(due===undefined)return;
+    deadline=setTimeout(()=>{if(!live())return;step(performance.now());updateDeadline();kick()},maxDelay(due-elapsed))
   }
+  function maxDelay(ms){return Math.max(12,Math.ceil(ms))}
   function holdClock(){clock=live()?performance.now():null;updateDeadline();kick()}
   function request(){
-    if(!activeFrame&&!document.hidden&&!document.querySelector('dialog[open]'))activeFrame=requestAnimationFrame(loop);
+    if(!activeFrame&&!document.hidden&&!document.querySelector('dialog[open]'))activeFrame=requestAnimationFrame(loop)
   }
   function kick(){lastPaint=-Infinity;request()}
   function fit(){if(ready)scene.resize();kick()}
@@ -350,18 +343,16 @@
     activeFrame=0;
     if(document.hidden||document.querySelector('dialog[open]'))return;
     if(tab==='simulate'){
-      if(now-lastPaint>=(stage==='watch'||stage==='confirm'?22:52)){
+      if(now-lastPaint>=(busy()?14:48)){
         step(performance.now());lastPaint=now;
         if(ready){
-          const z=stage==='watch'?Math.max(0,Math.min(1,(elapsed-210)/860)):1;
-          const pos=from()+(to()-from())*z*z*(3-2*z);
-          const pulse=stage==='confirm'&&answer()?Math.min(1,(945-elapsed)/490):0;
-          scene.draw(motion.matches?0:seen,pos,from(),count,pulse)
+          const ms=stage==='end'?2000:stage==='hit'&&motion.matches?scene.airborne+175:busy()?elapsed:-1;
+          scene.draw(seen,round,ms,focus&&stage==='ready',stage==='miss');
         }
       }
-      if(stage==='watch'||stage==='confirm'||visible&&!motion.matches)request();
+      if(busy()||visible&&!motion.matches)request();
     }else if(visible&&ready){
-      if(now-lastPaint>=42){
+      if(now-lastPaint>=39){
         if(clock!==null)demoTime+=Math.max(0,now-clock);
         clock=now;lastPaint=now;scene.demo(demoTime)
       }
@@ -439,7 +430,8 @@
   scene.loaded.then(()=>{
     ready=true;fit();
   },()=>{
-    canvas.setAttribute('aria-label','Χρησιμοποίησε τα κουμπιά και παρακολούθησε τον μετρητή.');
+    $('scene').classList.add('simple');
+    canvas.style.background='#14244c';
   });
   setupBuild();setupDebug();progress();command(0);
   if(resume)show('simulate');

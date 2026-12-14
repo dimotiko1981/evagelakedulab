@@ -1,4 +1,4 @@
-/* WeDo 2.0 • Sensor Reaction */
+/* WeDo 2.0 • Bullseye! */
 html{scroll-padding-top:0;scroll-behavior:auto}
 #launcher{--night:#071730;--ink:#12344a;--line:#d5e4eb;--sky:#2edffc;--pink:#ff4384;--gold:#ffda46;color:var(--ink);padding:24px 0 42px;max-width:1180px}
 #launcher h1,#launcher h2,#launcher h3,#launcher p{margin:0;color:inherit}
@@ -19,7 +19,7 @@ html{scroll-padding-top:0;scroll-behavior:auto}
 #launcher :is(.primary,.gold):disabled{opacity:.52}
 #launcher .primary span{background:#ffffff20;font-size:13px;border-radius:5px;padding:3px 5px}
 @media(hover:hover){
- #launcher :is(.gold,.ghost,.primary,.soft,.signals button):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}
+ #launcher :is(.gold,.ghost,.primary,.soft):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}
  #launcher .ghost:hover{background:#ffffff24}
  #launcher .soft:hover{background:#d6e5ec}
 }
@@ -298,14 +298,6 @@ html:has(#launcher){scrollbar-gutter:stable;}
 #direction b{font-size:18px}
 #direction.good{background:#d3fbeb;color:#096247}
 #launcher #sim-note{font-size:15px;color:inherit;margin-top:6px;line-height:1.42}
-.signals{display:grid;gap:8px}
-#launcher .signals button{display:flex;align-items:center;background:#f0f6fa;border:2px solid #d3e2ea;border-radius:13px;padding:7px 14px 7px 9px;gap:16px;text-align:left;color:#163d55;font-size:17px}
-.signals button b{display:grid;place-items:center;background:#193e5b;color:white;width:37px;height:37px;border-radius:9px;font-size:21px}
-.signals i{margin-left:auto;font-style:normal;font-size:22px}
-#launcher .signals button[data-command="0"]{background:#fff4ea;border-color:#ffd5b5;color:#953519}
-.signals button[data-command="0"] b{background:#c94526}
-#launcher .signals button:hover,#launcher .signals button[aria-pressed=true]{border-color:#227188;background:#d3f2f7}
-#launcher .signals button[data-command="0"]:is(:hover,[aria-pressed=true]){border-color:#d94b22;background:#ffe5d4}
 .reading{--icon:48px;justify-content:center;gap:18px}
 .reading small{display:block;color:#476378;font-weight:850;font-size:11px;letter-spacing:.08em}
 .reading #drive{font-size:15px;display:block;min-width:14ch;line-height:1.4;margin-top:3px}
@@ -357,11 +349,9 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #console{grid-template-columns:100%;gap:10px}
  .controller{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:'guide guide' 'buttons status' 'buttons action';gap:9px}
  #direction{grid-area:guide;min-height:auto;padding:10px 12px}
- .signals{grid-area:buttons}
  .reading{grid-area:status;gap:8px}
  .commands{grid-area:action;flex-wrap:wrap}
  .sim-foot{align-items:flex-start}
- #launcher .signals button{padding-block:5px}
 }
 @media(max-width:760px){
  .workspace{grid-template-columns:100%}
@@ -402,10 +392,6 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #monitor>div:last-child{min-width:69px}
  #track{height:10px}
  .controller{grid-template-columns:100%;grid-template-areas:'guide' 'buttons' 'status' 'action';padding:9px 10px 11px;gap:10px;border-radius:16px}
- .signals{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- #launcher .signals button{padding:8px 3px;flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:14px}
- .signals button b{width:32px;height:32px;font-size:19px}
- .signals i{display:none}
  #direction{padding:10px;min-height:89px}
  #direction b{font-size:16px}
  #launcher #sim-note{font-size:14px;line-height:1.35;margin-top:4px}
@@ -437,13 +423,11 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher .bin{padding:7px}
  #launcher .block-choice{font-size:12px}
  #launcher .commands button{font-size:12px}
- #launcher .signals button{font-size:13px}
  #launcher .bug-row{font-size:13px}
  #launcher #mission-head{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){#launcher *{transition:none!important;animation:none!important}}
 
-#launcher .signals button:disabled{opacity:.55}
 #launcher .reading .flow{gap:4px}
 #launcher .slot-btn{touch-action:manipulation}
 @media(min-width:681px) and (max-width:980px){
@@ -479,10 +463,7 @@ html:has(#launcher){scrollbar-gutter:stable;}
 #launcher #guide.just-code :is(.model,.model+p,#workshop){display:none}
 #launcher #guide.just-code .program-title{margin-top:0}
 #launcher #prize button.ghost{width:100%;margin-top:12px}
-#launcher .signals button:disabled{opacity:.6}
 #launcher .controller [hidden],#launcher .commands [hidden]{display:none}
-#launcher .signals span{line-height:1.2}
-#launcher .signals button{touch-action:manipulation}
 #launcher #dashboard.on-target #phase{color:#81ffd1}
 #launcher #monitor>div:last-child{min-width:105px}
 #launcher #monitor>div:first-child{min-width:53px}
@@ -491,9 +472,6 @@ html:has(#launcher){scrollbar-gutter:stable;}
 @media(max-width:925px){#launcher .reading{gap:8px;--icon:40px}#launcher .reading #drive{font-size:14px}}
 @media(max-width:680px){
  #launcher .brief{gap:7px}
- #launcher .signals{grid-template-columns:1.04fr .76fr 1.24fr}
- #launcher .signals button{font-size:clamp(11px,3.25vw,15px);letter-spacing:-.03em}
- #launcher .signals button{position:relative}
  #launcher #monitor>div:last-child{min-width:79px}
  #launcher #monitor>div:first-child{min-width:42px}
  #launcher .reading{gap:17px;--icon:43px}
@@ -503,7 +481,6 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher #objectives{max-width:100%}
 }
 @media(max-width:410px){
- #launcher .signals i{display:none}
  #launcher .brief{flex-direction:column;align-items:flex-start}
  #launcher #objectives span{padding:5px 7px;font-size:11.5px;line-height:1.3}
  #launcher #objectives{gap:4px}
@@ -516,12 +493,11 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher .watt{font-size:12px}
  #launcher #phase{font-size:14px}
  #launcher #objectives span{font-size:11px;padding:4px}
- #launcher .signals button{font-size:10.4px}
 }
 
 #launcher #missions button{transition:box-shadow .16s,transform .15s}
 #launcher .intro-text p{text-wrap:pretty}
-/* Sensor Reaction */
+/* Bullseye! */
 #launcher [hidden]{display:none!important}
 #launcher #reward,#launcher #reward.earned,#launcher #prize .gold{
   color:#44240f;background:linear-gradient(115deg,#ffe6c6,#e2ad80 56%,#d89b67);
@@ -554,24 +530,17 @@ html:has(#launcher){scrollbar-gutter:stable;}
 #launcher .start-row{justify-content:center;--icon:clamp(40px,4.25vw,51px);font-size:15px;gap:12px}
 #launcher .repeat-flow{flex-direction:column;justify-content:center;gap:13px;border:1px solid #ffda4666;background:#ffffff0b}
 .loop-label{display:flex;align-items:center;gap:10px;font-size:15px;color:#ffdd62}
-.loop-label img{max-width:46px;background:#fff;border-radius:6px}
 .sequence{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,2.4vw,27px);width:100%}
 #launcher .slot-btn{min-height:calc(var(--icon)*1.5 + 9px)}
 #launcher .slot-btn.filled{align-items:flex-start;background:#fff;color:#082338}
 #launcher .slot-btn:disabled{opacity:1}
 #launcher .slot-btn:disabled img{opacity:1}
-#launcher #scene{aspect-ratio:2;min-height:0;flex:0 0 auto;touch-action:pan-y;cursor:grab}
-#launcher #scene:active{cursor:grabbing}
+#launcher #scene{aspect-ratio:2;min-height:0;flex:0 0 auto;touch-action:pan-y;cursor:default}
+#launcher #scene:active{cursor:default}
 #launcher #scene #lab{object-fit:contain}
 #launcher #dashboard{justify-content:center}
 #launcher #monitor,#launcher .dash-head{flex:1}
 #launcher #monitor{min-height:60px;padding-block:10px}
-#launcher #monitor #reading{color:#6bfada}
-#launcher #track{display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:36%;max-width:226px;flex:none;background:#355778;height:4px;border-radius:2px}
-#launcher #track i{display:block;width:18px;height:18px;background:#224669;border:3px solid #6081a2;box-shadow:0 0 0 4px #081c36;border-radius:50%}
-#launcher #track i.detected{background:#5ef0be;border-color:#96ffd2;box-shadow:0 0 12px #00ffc58c}
-#launcher .signals button.sending{border-color:#00b783;color:#035238;background:#b9ffdc;opacity:1}
-#launcher .signals i{font-size:12px;font-style:normal;line-height:1.38;color:#496374;font-weight:600}
 #launcher .reading{gap:16px;justify-content:center;--icon:42px}
 #launcher .reading .flow{gap:7px;align-items:flex-start}
 #launcher .reading .motor{opacity:.54;border-radius:6px}
@@ -598,9 +567,7 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher #console{grid-template-columns:minmax(0,1fr) 320px}
  #launcher .controller{gap:12px;padding:14px}
  #launcher #direction{min-height:114px}
- #launcher .signals button{padding-block:6px}
  #launcher .reading{--icon:38px;gap:10px}
- #launcher .signals i{font-size:11.5px}
  #launcher .commands button{font-size:13px;padding:8px}
 }
 @media(min-width:681px) and (max-width:1050px){
@@ -627,7 +594,6 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher .reading{--icon:37px;gap:6px}
  #launcher #live-block{gap:5px}
  #launcher .reading #drive{font-size:13px}
- #launcher .signals i{display:none}
  #launcher #monitor{padding-block:10px}
  #launcher #dashboard{align-self:start}
  #launcher #console .controller{grid-template-columns:1fr minmax(255px,.92fr)}
@@ -653,13 +619,9 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher #intro .button-row{gap:8px;margin-top:14px}
  #launcher .repeat-flow{gap:9px;padding:8px 3px}
  .loop-label{font-size:14px}
- .loop-label img{max-width:39px}
  #launcher #console .controller{grid-template-columns:100%}
  #launcher .reading{--icon:37px;gap:20px}
  #launcher #monitor{min-height:50px;padding:8px 13px}
- #launcher #track{width:31%}
- #launcher #track i{width:13px;height:13px;border-width:2px}
- #launcher .signals button{font-size:clamp(11.6px,3.55vw,15px)}
  #launcher #direction{min-height:93px}
  #launcher #phase{font-size:15px}
  #launcher .dash-head{flex:0 0 auto}
@@ -692,61 +654,113 @@ html:has(#launcher){scrollbar-gutter:stable;}
  #launcher .intro-text .button-row button{font-size:12px;padding-inline:8px}
  #launcher .review{grid-template-columns:1fr}
  #launcher .bug-row{min-height:45px;padding:4px 8px;gap:14px;font-size:13px}
- #launcher .signals button{font-size:11.4px}
  #launcher #direction{min-height:109px}
  #launcher .reading{gap:11px}
  #launcher #monitor{padding-inline:11px}
- #launcher #track{width:27%}
  #launcher .watt{gap:3px}
  #launcher #phase{font-size:14px}
  #launcher #sound{width:33px;height:33px}
 }
-/* Lab signal readings */
-#launcher #scene,#launcher #scene:active{cursor:default}
-#launcher #monitor>div{min-width:102px}
-#launcher #monitor b{font-variant-numeric:tabular-nums;font-size:23px}
-#launcher #monitor>div:first-child,#launcher #monitor>div:last-child{min-width:100px}
-#launcher .signals button.incorrect{color:#8e2718;background:#ffedea;border-color:#de6f55}
-#launcher .signals button.sending{border-color:#00b783;color:#035238;background:#b9ffdc;opacity:1}
-#launcher .signals button.sending b{background:#08775a}
-#launcher #intro .intro-text p{max-width:31ch}
-#launcher .commands button{white-space:normal}
-#launcher .signals button[data-command="0"]:not(.sending):not(.incorrect){border-color:#d3e2ea;background:#f0f6fa;color:#193e5b}
-#launcher .signals button[data-command="0"]:not(.sending) b{background:#193e5b}
-#launcher #guide .model dt{background:#193e5b}
-#launcher .dash-head #phase{white-space:nowrap}
+#launcher #hit,#launcher #hit:active{
+ position:absolute;z-index:3;display:block;touch-action:manipulation;cursor:pointer;
+ background:transparent;padding:0;margin:0;border:0;border-radius:50%;clip-path:circle(50% at center);
+ outline:0;transform:none;-webkit-tap-highlight-color:transparent
+}
+#launcher #hit[aria-disabled=true]{cursor:default}
+#launcher #hit:focus-visible{box-shadow:inset 0 0 0 4px #fffa8a}
+#launcher #scene.simple #hit{background:radial-gradient(circle,#ffdd51 0 12%,#de1840 13% 25%,white 26% 39%,#de1840 40% 54%,white 55% 61%,#de1840 62% 71%,#00396d 72%)}
+#launcher #scene{touch-action:manipulation;cursor:default}
+#launcher #showcase #lab{object-fit:cover;object-position:50% 50%}
+#launcher #showcase:after{background:linear-gradient(to right,#091934,transparent 17%)}
+#launcher #intro .intro-text p{max-width:33ch}
+#launcher #intro .intro-text{padding-block:22px}
+#launcher #lab-title em{color:#ffe278}
+#launcher #monitor{justify-content:space-between}
+#launcher #monitor>div:first-child{display:flex;align-items:center;gap:12px}
+#launcher #monitor span{margin:0}
+#launcher #scoreline{font-size:15px;line-height:1.2;color:#fff4c0;font-weight:730;flex-shrink:1}
+#launcher #track{display:flex;height:auto;background:none;gap:6px;flex:none;line-height:1}
+#launcher #track i{display:block;color:#4e6f91;font-size:26px;font-style:normal;text-shadow:0 2px 3px #010619;transition:color .17s}
+#launcher #track i.detected{color:#ffdc4c;text-shadow:0 0 10px #ffb1008f}
+#launcher .model-link{position:relative;grid-area:buttons;padding:0;border-radius:13px;border:0;color:white;background:#20212a;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #ffffff18}
+#launcher .model-link img{display:block;width:100%;height:auto;max-height:186px;aspect-ratio:16/9;object-fit:contain}
+#launcher .model-link span{position:absolute;background:#03152ada;border:1px solid #ffffff36;color:white;bottom:8px;left:8px;padding:6px 10px;font-size:12px;line-height:1.1;border-radius:9px}
+#launcher .model-link:hover span{background:#124d73}
 #launcher #sim-note{text-wrap:pretty}
-#launcher #showcase #lab{object-fit:contain;object-position:center}
-#launcher #showcase{background:#091934}
-#launcher #showcase:after{background:linear-gradient(to right,#091934,transparent 11%)}
+#launcher #direction{min-height:110px}
+#launcher #phase{white-space:nowrap}
+#launcher .watt{white-space:nowrap}
+#launcher .commands button{white-space:normal}
+#launcher .loop-label{text-align:center}
+#launcher #guide .model dt{background:#193e5b}
+#launcher img.plus,#launcher #program-strip .flow img.plus{object-position:center top;object-fit:cover;width:var(--icon);height:calc(var(--icon)*.955);border-bottom-left-radius:0;border-bottom-right-radius:0}
+#launcher .motor img.plus+b{margin-top:0}
+#launcher .fix-btn{--icon:44px}
+#launcher #debug-label{color:white}
+@media(min-width:926px) and (max-width:1110px){
+ #launcher .model-link img{max-height:139px}
+ #launcher .controller{padding:10px;gap:10px}
+ #launcher #direction{padding:10px;min-height:102px}
+ #launcher #sim-note{font-size:14px}
+}
 @media(min-width:681px) and (max-width:1030px){
- #launcher #showcase #lab{object-fit:contain;object-position:center}
- #launcher #showcase:after{background:linear-gradient(to right,#091934,transparent 13%),linear-gradient(to bottom,#091934 0%,transparent 14%,transparent 86%,#091934 100%)}
  #launcher .intro-text{width:39%}
  #launcher #showcase{left:39%}
+ #launcher #showcase:after{background:linear-gradient(to right,#091934,transparent 11%)}
+}
+@media(max-width:925px){
+ #launcher #console .controller{grid-template-areas:'buttons guide' 'buttons status' 'buttons action';grid-template-columns: minmax(205px,.84fr) minmax(265px,1fr);align-items:center;gap:10px}
+ #launcher #console .model-link{align-self:stretch}
+ #launcher #console .model-link img{max-height:203px}
+ #launcher #direction{min-height:90px;padding:9px 12px}
+ #launcher #sim-note{font-size:14px;margin-top:3px}
+ #launcher .reading{gap:15px}
 }
 @media(max-width:680px){
- #launcher #monitor span{font-size:11.5px}
- #launcher #monitor>div:first-child,#launcher #monitor>div:last-child{min-width:0}
- #launcher #monitor b{font-size:19px}
- #launcher #track{flex:auto;min-width:22px;max-width:30%}
+ #launcher #intro .intro-text{padding-block:5px 17px}
  #launcher #showcase:after{background:linear-gradient(transparent 94%,#091934)}
- #launcher .signals{grid-template-columns:1fr .85fr 1.36fr}
- #launcher .signals button{font-size:clamp(11.5px,3.2vw,15px)}
- #launcher #phase{font-size:14px}
  #launcher .brief{flex-direction:row;align-items:center}
- #launcher #direction{min-height:110px}
- #launcher #sim-note{font-size:14px;line-height:1.35}
- #launcher .commands button{font-size:13px}
+ #launcher #console .controller{grid-template-areas:'guide guide' 'status status' 'buttons action';grid-template-columns:1fr 1fr}
+ #launcher #console .model-link{height:88px;align-self:center}
+ #launcher #console .model-link img{height:100%}
+ #launcher .model-link span{font-size:10px;bottom:1px;left:2px;padding:4px 6px}
+ #launcher #track i{font-size:21px}
+ #launcher #monitor{min-height:45px;padding:7px 12px}
+ #launcher #monitor>div:first-child{gap:7px}
+ #launcher #track{gap:3px}
+ #launcher #scoreline{font-size:13px}
+ #launcher #monitor span{font-size:11.5px}
+ #launcher #direction{min-height:84px}
+ #launcher #phase{font-size:15px}
+ #launcher .watt{gap:5px}
+ #launcher .sim-foot{align-items:center}
+ #launcher .sim-foot span{font-size:12px}
+ #launcher .commands{gap:7px}
+ #launcher .commands button{width:100%;min-height:40px}
+ #launcher .reading{--icon:35px}
+ #launcher .fix-btn{--icon:38px}
+ #launcher .reading .motor b{font-size:12px}
 }
-@media(max-width:360px){
- #launcher .signals button{font-size:10.7px;letter-spacing:-.04em}
- #launcher .signals{gap:4px;grid-template-columns:.94fr .82fr 1.35fr}
+@media(max-width:440px){
+ #launcher #monitor span{display:none}
+ #launcher #monitor{min-height:39px}
+ #launcher #phase{font-size:13px}
+ #launcher #console .controller{grid-template-columns:1fr minmax(122px,1fr);gap:8px}
  #launcher .commands button{font-size:12px}
  #launcher .brief h2{font-size:16px}
- #launcher .watt{font-size:11.5px}
+ #launcher #objectives span{white-space:nowrap}
+ #launcher .watt{font-size:11px}
+ #launcher #count{font-size:14px;padding:3px 5px}
+ #launcher .reading{gap:10px;--icon:32px}
+ #launcher #direction{min-height:93px}
+}
+@media(max-width:360px){
  #launcher .dash-head{padding-inline:7px;gap:6px}
- #launcher #phase{font-size:13px}
- #launcher #monitor span{font-size:10px}
- #launcher #direction{min-height:118px}
+ #launcher .brief h2{font-size:14px}
+ #launcher #objectives span{padding:5px 6px;font-size:11px}
+ #launcher #direction{min-height:103px}
+ #launcher #scoreline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #launcher #track i{transition:none}
 }
