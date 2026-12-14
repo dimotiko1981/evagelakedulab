@@ -137,6 +137,14 @@
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές για να κερδίσεις τη χρυσή κάρτα του Πυγμάχου.',
       quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
       fallbackHref: '../assets/images/cards/robotic-boxer-level3.webp'
+    },
+    {
+      id: 'boxer', prefix: 'wedoboxer', name: 'Boxer',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η μπρονζέ κάρτα Boxer LEVEL 1 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Punch Rhythm για να κερδίσεις την μπρονζέ κάρτα.',
+      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      fallbackHref: '../assets/images/cards/boxer-level1.webp'
     }
   ];
 

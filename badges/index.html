@@ -189,8 +189,8 @@
 #crane-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}
 @media(max-width:470px){#turtle-visual img{max-height:167px}#turtle-visual{min-height:158px}}
 </style>
-<script defer="" src="../assets/js/badges.js?v=boxer-1"></script>
-<script defer="" src="gallery.js?v=boxer-1"></script>
+<script defer="" src="../assets/js/badges.js?v=punch1"></script>
+<script defer="" src="gallery.js?v=punch1"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/css/edulab-ui.css?v=actions3" rel="stylesheet"/>
 <style id="album-back-button-unified">
@@ -244,7 +244,7 @@
 <style>
 #helicopter-visual img{display:block;width:auto;height:auto;max-width:100%;max-height:237px;aspect-ratio:auto;object-fit:contain}#helicopter-visual{min-height:207px}.helicopter-card-level{margin:0 0 6px;color:#698293;font-size:10px;font-weight:900;line-height:1.4;letter-spacing:.02em}#helicopter-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}@media(max-width:470px){#helicopter-visual img{max-height:167px}#helicopter-visual{min-height:158px}}
 </style><style>
-#boxer-visual img{display:block;width:auto;height:auto;max-width:100%;max-height:237px;aspect-ratio:auto;object-fit:contain}#boxer-visual{min-height:207px}.boxer-card-level{margin:0 0 6px;color:#698293;font-size:10px;font-weight:900;line-height:1.4;letter-spacing:.02em}#boxer-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}@media(max-width:470px){#boxer-visual img{max-height:167px}#boxer-visual{min-height:158px}}
+#wedoboxer-visual img,#boxer-visual img{display:block;width:auto;height:auto;max-width:100%;max-height:237px;aspect-ratio:auto;object-fit:contain}#wedoboxer-visual,#boxer-visual{min-height:207px}.boxer-card-level{margin:0 0 6px;color:#698293;font-size:10px;font-weight:900;line-height:1.4;letter-spacing:.02em}#wedoboxer-preview .preview-image,#boxer-preview .preview-image{aspect-ratio:63/88;width:auto;max-width:100%;max-height:min(65dvh,640px);height:auto;object-fit:contain}@media(max-width:470px){#wedoboxer-visual img,#boxer-visual img{max-height:167px}#wedoboxer-visual,#boxer-visual{min-height:158px}}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet"/>
 <link href="album-v4.css?v=2" rel="stylesheet"/>
 <script defer="" src="album-v4.js?v=1"></script>
@@ -398,9 +398,9 @@
 <div class="slot-top"><span class="slot-num">18 / 18</span><span class="slot-state" id="wedoboxer-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="wedoboxer-visual"><img alt="Συλλεκτική κάρτα Boxer LEVEL 1" height="1760" loading="lazy" src="../assets/images/cards/boxer-level1.webp" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="wedoboxer-title">Boxer</h3><p class="boxer-card-level" style="color:#95663f">LEVEL 1 · BRONZE</p>
-<p class="slot-help" id="wedoboxer-description">Το Challenge του Boxer θα προστεθεί σύντομα.</p>
+<p class="slot-help" id="wedoboxer-description">Ολοκλήρωσε τις 3 αποστολές του Punch Rhythm για να κερδίσεις την μπρονζέ κάρτα.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="wedoboxer-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><a class="action secondary" href="../workshops/2026-2027/17-boxer/index.html">Δες την κατασκευή →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="wedoboxer-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" hidden="" href="../assets/images/cards/boxer-level1.webp" id="wedoboxer-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/boxer/index.html" id="wedoboxer-quiz-link">Άνοιγμα Challenge →</a></div>
 </article></div><p hidden="" id="collection-empty">Δεν υπάρχουν κάρτες με αυτές τις επιλογές.</p></div>
 <div aria-label="Επεξήγηση καταστάσεων" class="legend"><span><i></i>Κερδισμένη κάρτα</span><span class="soon"><i></i>Σε προετοιμασία</span></div>
 </section>
@@ -473,6 +473,11 @@
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Πυγμάχος LEVEL 3" class="preview-image" height="1760" src="../assets/images/cards/robotic-boxer-level3.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
 <div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp" href="../assets/images/cards/robotic-boxer-level3.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/boxer/index.html">Παίξε ξανά →</a></div></dialog>
+<dialog aria-labelledby="wedoboxer-preview-title" class="preview-dialog" id="wedoboxer-preview">
+<div class="preview-head"><h2 id="wedoboxer-preview-title">Η συλλεκτική κάρτα μου · Boxer</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="wedoboxer-preview-close" type="button">×</button></div>
+<img alt="Ξεκλειδωμένη συλλεκτική κάρτα Boxer LEVEL 1" class="preview-image" height="1760" src="../assets/images/cards/boxer-level1.webp" width="1260"/>
+<p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" href="../assets/images/cards/boxer-level1.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/boxer/index.html">Παίξε ξανά →</a></div></dialog>
 </main>
 <footer class="edl-global-footer"><div class="edl-footer-inner"><div class="edl-footer-row"><a aria-label="EVAGELAK EDU LAB — Αρχική" class="edl-brand" href="../index.html"><img alt="" height="40" loading="lazy" src="../assets/images/branding/evagelak-logo.png" width="40"/><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><div class="edl-footer-links"><a href="../index.html#workshops">Κατασκευές</a><a href="../games/index.html">Εργαστήριο</a><a href="../badges/index.html">Άλμπουμ</a></div><nav aria-label="Κοινωνικά δίκτυα" class="edl-social"><a aria-label="YouTube (νέα καρτέλα)" href="https://www.youtube.com/@EVAGELAKEDULAB" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/youtube.svg" width="20"/></a><a aria-label="Instagram (νέα καρτέλα)" href="https://www.instagram.com/evagelakedulab/" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/instagram.svg" width="20"/></a><a aria-label="TikTok (νέα καρτέλα)" href="https://www.tiktok.com/@evagelakedulab" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/tiktok.svg" width="20"/></a></nav></div><div class="edl-footer-bottom"><span>© <span data-edl-year="">2026</span> EVAGELAK EDU LAB</span><span>Εκπαιδευτική ρομποτική</span></div></div></footer>
 </body></html>
