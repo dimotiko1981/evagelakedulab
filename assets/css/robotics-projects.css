@@ -55,3 +55,11 @@ body:has(.ws-project-nav) .ws-page .ws-program-area img.ws-program {
 @media(max-width:600px){
   body:has(.ws-project-nav) .ws-page .ws-program-area img.ws-program {max-height:260px;}
 }
+
+/* SPIKE Word Blocks need more space than compact WeDo previews. */
+body[data-equipment~="spike"]:has(.ws-project-nav) .ws-page .ws-program-area {
+  max-width:1000px;
+}
+body[data-equipment~="spike"]:has(.ws-project-nav) .ws-page .ws-program-area img.ws-program {
+  width:100%; max-width:100%; height:auto; max-height:none;
+}
