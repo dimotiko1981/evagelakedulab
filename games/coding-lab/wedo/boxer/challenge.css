@@ -247,7 +247,10 @@ html:has(#boxer){scrollbar-gutter:stable;}
 #intro::after{opacity:.42}
 #boxer .intro-text{max-width:48%;padding-block:26px}
 #boxer h1{line-height:.98;font-size:clamp(56px,6.45vw,82px);margin:14px 0 11px}
-#boxer .boxing-word{display:block;width:fit-content;font-family:Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.052em;line-height:.97;font-weight:1000;transform:skewX(-11deg) scaleX(.94);transform-origin:left center;-webkit-text-stroke:.026em currentColor;filter:drop-shadow(0 4px 0 #1b436b)}
+/* Fixed letter shapes and spacing keep the wordmark independent of device fonts. */
+#boxer .boxing-word{position:relative;display:block;flex:none;width:3.37em;height:.97em;max-width:100%;color:#fff}
+#boxer .boxing-word svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .041em 0 #1b436b)}
+#boxer .boxing-name{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
 #lab-title em{display:flex;align-items:center;color:var(--mint);font-style:italic;letter-spacing:.065em;line-height:1.15;font-size:.313em;font-weight:900;text-transform:uppercase;gap:12px;margin:6px 0 0}
 #lab-title em:after{content:'';display:block;width:1.25em;height:.67em;transform:skewX(-21deg);background:repeating-linear-gradient(90deg,#ffdb48 0 19%,transparent 19% 34%)}
 #boxer .intro-text p{max-width:36ch;color:#dcecff;font-weight:500;line-height:1.4;font-size:clamp(15px,1.3vw,17px)}
