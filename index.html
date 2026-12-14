@@ -707,6 +707,19 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 @media(max-width:480px){#workshops .workshop-catalog-toolbar{gap:10px;}#workshops .workshop-catalog-toolbar :is(input,select){font-size:14px;}#workshops .workshop-category-field,#workshops .workshop-equipment-field{width:100%;}#workshop-list .workshop-info h3{font-size:19px;}}
 </style>
 <link href="assets/css/site-chrome.css?v=5" rel="stylesheet"/><script defer="" src="assets/js/site-chrome.js?v=5"></script>
+<style id="workshop-category-colors">
+/* Subtle thematic colors; equipment labels and catalog behavior stay unchanged. */
+#workshop-list .workshop-card[data-category] .workshop-info .workshop-meta .category {
+  display:inline-block; padding:2px 6px; border-radius:3px; border:0;
+  background:var(--category-bg,#f0f3f5); color:var(--category-ink,#435b68);
+  font-size:10px; font-weight:600; line-height:1.35; letter-spacing:0;
+  box-shadow:none; white-space:normal;
+}
+#workshop-list .workshop-card[data-category="vehicles"] {--category-bg:#e8efff;--category-ink:#2454a6;}
+#workshop-list .workshop-card[data-category="nature"] {--category-bg:#e9f3eb;--category-ink:#376449;}
+#workshop-list .workshop-card[data-category="technology"] {--category-bg:#f2eaff;--category-ink:#7a45b7;}
+#workshop-list .workshop-card[data-category="games"] {--category-bg:#fbf0e2;--category-ink:#865a2c;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
