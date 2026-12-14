@@ -634,7 +634,7 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 #workshops .workshop-results-count {color:var(--robot-muted);font-weight:500;}
 #workshop-list {gap:20px;}
 #workshop-list .workshop-card {border:1px solid var(--robot-line);border-radius:10px;background:white;box-shadow:0 2px 5px #102c3a07;overflow:hidden;transform:none;}
-#workshop-list .workshop-card:hover {transform:none;border-color:#b7cbd0;box-shadow:0 5px 14px #102c3a10;}
+
 #workshop-list .workshop-image {aspect-ratio:16/9;}
 #workshop-list .workshop-image img,#workshop-list .workshop-card:hover .workshop-image img {transform:none;}
 #workshop-list .workshop-card .workshop-image::after {opacity:0;box-shadow:none;}
@@ -719,6 +719,17 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 #workshop-list .workshop-card[data-category="nature"] {--category-bg:#e9f3eb;--category-ink:#376449;}
 #workshop-list .workshop-card[data-category="technology"] {--category-bg:#f2eaff;--category-ink:#7a45b7;}
 #workshop-list .workshop-card[data-category="games"] {--category-bg:#fbf0e2;--category-ink:#865a2c;}
+</style>
+<style id="workshop-glow-restored">
+/* Equipment-specific outline: WeDo green, SPIKE yellow. */
+#workshop-list .workshop-card {transition:border-color .26s ease,box-shadow .3s ease;}
+#workshop-list .workshop-card[data-equipment~="wedo2"] {--equipment-glow-border:#31B44B;--equipment-glow-ring:rgba(49,180,75,.94);--equipment-glow-halo:rgba(49,180,75,.48);}
+#workshop-list .workshop-card[data-equipment~="spike"] {--equipment-glow-border:#F4CB33;--equipment-glow-ring:rgba(244,203,51,.94);--equipment-glow-halo:rgba(244,203,51,.48);}
+@media (hover:hover) and (pointer:fine) {
+  #workshop-list .workshop-card:is([data-equipment~="wedo2"],[data-equipment~="spike"]):hover {transform:none;border-color:var(--equipment-glow-border);box-shadow:0 0 0 2px var(--equipment-glow-ring),0 0 24px 7px var(--equipment-glow-halo),0 18px 34px rgba(14,63,87,.17);}
+}
+#workshop-list .workshop-card:is([data-equipment~="wedo2"],[data-equipment~="spike"]):focus-within {border-color:var(--equipment-glow-border);box-shadow:0 0 0 2px var(--equipment-glow-ring),0 0 24px 7px var(--equipment-glow-halo),0 18px 34px rgba(14,63,87,.17);}
+@media (prefers-reduced-motion:reduce) {#workshop-list .workshop-card {transition:none!important;}}
 </style>
 </head>
 <body>
