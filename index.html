@@ -733,30 +733,58 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 </style>
 
 <style id="homepage-spotlight-dual-carousel">
-#spotlight{padding:24px 0 30px;background:linear-gradient(180deg,#f7f9fa,#eef5f6)}
-#spotlight .dual-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px;color:#102c3a}
-#spotlight .dual-head h2{margin:4px 0;font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.035em}#spotlight .dual-head p{margin:0;font-size:13px;color:#526976}
-#spotlight .dual-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:#087c8c}
-#spotlight .dual-stage{--metal:#a87850;position:relative;isolation:isolate;overflow:hidden;border:1px solid #264957;border-radius:16px;background:radial-gradient(ellipse at 82% 35%,color-mix(in srgb,var(--metal) 22%,transparent),transparent 52%),linear-gradient(125deg,#102c3a,#071e2b 82%);color:#fff;padding:clamp(14px,2.4vw,30px);box-shadow:0 12px 28px #102c3a1c}
-#spotlight .dual-stage[data-level="2"]{--metal:#bdc7cf}#spotlight .dual-stage[data-level="3"]{--metal:#c5a04d}
-#spotlight .dual-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(120deg,transparent 0 80px,#ffffff03 81px 82px);pointer-events:none}
-#spotlight .dual-pair{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,42px)}
-#spotlight .dual-build,#spotlight .dual-card{min-width:0;margin:0;position:relative}
-#spotlight .dual-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#081923;border:1px solid #b1d3dc40;border-radius:10px}
-#spotlight .dual-card-link{display:block;width:min(100%,260px);margin:auto;perspective:900px;outline-offset:6px;touch-action:pan-y}
-#spotlight .dual-card-face{position:relative;display:block;aspect-ratio:63/88;transform:rotateY(var(--ry,-7deg)) rotateX(var(--rx,3deg));transition:transform .22s ease-out;filter:drop-shadow(0 16px 16px #0007);border-radius:8px;isolation:isolate}
-#spotlight .dual-card-face img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
-#spotlight .dual-card-face:after{content:"";position:absolute;inset:1%;border-radius:inherit;background:radial-gradient(circle at var(--lx,70%) var(--ly,20%),#ffffff30,transparent 54%);mix-blend-mode:screen;pointer-events:none}
-#spotlight .dual-label{display:block;font-size:10px;letter-spacing:.13em;font-weight:800;color:#b9dbe2;margin-bottom:8px;text-transform:uppercase}
-#spotlight .dual-card figcaption{text-align:center;margin-top:12px;color:var(--metal);font-weight:800;font-size:12px;letter-spacing:.08em}
-#spotlight .dual-info{margin-top:16px;min-width:0}#spotlight .dual-info h3{margin:4px 0;color:#fff;font-size:clamp(22px,3vw,34px);line-height:1.14;letter-spacing:-.025em}#spotlight .dual-info p{margin:7px 0 0;color:#d0e4e9;font-size:13px;line-height:1.5}
-#spotlight .dual-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}#spotlight .dual-action{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 14px;border:1px solid #65bac6;border-radius:7px;background:#087c8c;color:white;font-size:13px;font-weight:750;text-decoration:none}#spotlight .dual-action.challenge{background:transparent;border-color:var(--metal);color:#fff}#spotlight .dual-action:hover{background:#145264}#spotlight .dual-action[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
-#spotlight .dual-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid #ffffff20;padding-top:13px}#spotlight .dual-index{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:#d5e8ed}#spotlight .dual-buttons{display:flex;gap:8px}#spotlight .dual-control{display:grid;place-items:center;width:42px;height:42px;border-radius:7px;background:#ffffff0b;border:1px solid #ffffff38;color:#fff;cursor:pointer}#spotlight .dual-control:hover{background:#ffffff22}#spotlight .dual-control svg{width:20px;height:20px;fill:currentColor}#spotlight .dual-control[data-paused="true"] .icon-pause,#spotlight .dual-control[data-paused="false"] .icon-play{display:none}
-#spotlight .dual-pair.swap{animation:dual-in .38s ease-out}@keyframes dual-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
-#badges .album-home-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;background:none;border:0;box-shadow:none;padding:0}#badges .home-summary-card{min-width:0;background:#fff;border:1px solid #d7e7eb;border-radius:9px;padding:15px;color:#102c3a}#badges .home-summary-card strong{display:block;font-size:11px;letter-spacing:.07em;margin-bottom:8px}#badges .home-summary-card b{display:block;font-size:24px;line-height:1;color:#102c3a;margin-bottom:5px;font-variant-numeric:tabular-nums}#badges .home-summary-card span{display:block;font-size:11px;color:#526976}#badges .home-summary-card[data-tier="1"]{border-top:3px solid #a87850}#badges .home-summary-card[data-tier="2"]{border-top:3px solid #b4bec7}#badges .home-summary-card[data-tier="3"]{border-top:3px solid #c5a04d}
-@media(max-width:600px){#spotlight{padding:15px 0 18px}#spotlight .dual-pair{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start}#spotlight .dual-info{grid-column:1/-1;margin-top:0}#spotlight .dual-card figcaption{font-size:9px;margin-top:6px}#spotlight .dual-label{font-size:9px}#spotlight .dual-actions .dual-action{flex:1 1 135px}#spotlight .dual-head p{font-size:12px}#spotlight .dual-head{align-items:start;flex-direction:column}#spotlight .dual-controls{margin-top:12px}#badges .album-home-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}#badges .home-summary-card{padding:9px}#badges .home-summary-card b{font-size:18px}}
-@media(min-width:601px){#spotlight .dual-build{grid-column:1;grid-row:1}#spotlight .dual-card{grid-column:2;grid-row:1/3}#spotlight .dual-info{grid-column:1;grid-row:2;margin-top:0}}
-@media(prefers-reduced-motion:reduce){#spotlight .dual-pair.swap{animation:none}#spotlight .dual-card-face{transform:none;transition:none}}
+#spotlight{padding:28px 0 12px;background:linear-gradient(180deg,#f7fbfc 0%,#eff6f8 100%)}
+.spotlight-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:26px;align-items:center}
+.spotlight-copy{min-width:0}
+.spotlight-overline{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#e8f4f6;border:1px solid #cbe5e8;color:#0f5b6a;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.spotlight-copy h2{margin:14px 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-.045em;color:#102c3a}
+.spotlight-copy h2 em{color:#087c8c;font-style:normal}
+.spotlight-copy p{margin:0;color:#4f6978;font-size:16px;line-height:1.7;max-width:58ch}
+.spotlight-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.spotlight-actions .btn{min-height:48px;padding:0 18px;border-radius:14px;font-weight:800}
+.spotlight-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.spotlight-stat{background:#fff;border:1px solid #d7e7eb;border-radius:16px;padding:14px 14px 12px;box-shadow:0 12px 28px rgba(8,53,74,.05)}
+.spotlight-stat strong{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#607985;margin-bottom:8px}
+.spotlight-stat b{display:block;font-size:24px;letter-spacing:-.04em;color:#102c3a;margin-bottom:4px}
+.spotlight-stat span{display:block;font-size:12px;color:#6d8490}
+.spotlight-stat[data-tier="1"]{background:linear-gradient(180deg,#fffaf5,#f6ece0)}
+.spotlight-stat[data-tier="2"]{background:linear-gradient(180deg,#ffffff,#f0f4f6)}
+.spotlight-stat[data-tier="3"]{background:linear-gradient(180deg,#fffdf6,#f8efd5)}
+.spotlight-stage{min-width:0;background:radial-gradient(circle at top,#0d5363 0,#0b3b4a 38%,#0b3140 100%);border:1px solid #204b5d;border-radius:28px;padding:22px;box-shadow:0 22px 52px rgba(8,30,44,.22);position:relative;overflow:hidden}
+.spotlight-stage:before{content:"";position:absolute;inset:auto -10% 52% 48%;height:280px;background:radial-gradient(circle,rgba(86,213,231,.16),transparent 67%);pointer-events:none}
+.spotlight-pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(230px,.82fr);gap:18px;align-items:end;position:relative;z-index:1}
+.spotlight-build,.spotlight-card{display:block;text-decoration:none;min-width:0}
+.spotlight-build{background:rgba(255,255,255,.06);border:1px solid rgba(207,241,247,.18);border-radius:22px;padding:18px 18px 16px;color:#eaf7fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.spotlight-build .spotlight-visual{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#082130;border:1px solid rgba(214,242,248,.12);display:flex;align-items:center;justify-content:center}
+.spotlight-build img{display:block;width:100%;height:100%;object-fit:cover}
+.spotlight-card{justify-self:end;width:min(100%,290px);transform:translateY(4px)}
+.spotlight-card .spotlight-visual{aspect-ratio:63/88;border-radius:20px;overflow:hidden;background:rgba(5,17,27,.32);border:1px solid rgba(225,242,246,.2);box-shadow:0 18px 40px rgba(3,14,23,.38)}
+.spotlight-card img{display:block;width:100%;height:100%;object-fit:contain}
+.spotlight-panel-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px}
+.spotlight-kicker{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a9dbe4;margin-bottom:6px}
+.spotlight-build h3,.spotlight-card h3{margin:0;font-size:clamp(22px,2.7vw,32px);line-height:1.08;letter-spacing:-.03em;color:#fff}
+.spotlight-build p,.spotlight-card p{margin:7px 0 0;font-size:13px;line-height:1.55;color:#c7e3e9}
+.spotlight-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;border:1px solid rgba(210,239,244,.2);background:rgba(255,255,255,.07);font-size:11px;font-weight:800;color:#eaf8fb;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.spotlight-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;position:relative;z-index:1}
+.spotlight-index{font-size:13px;font-weight:800;color:#d4edf1;letter-spacing:.04em}
+.spotlight-control-row{display:flex;align-items:center;gap:10px}
+.spotlight-control{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;border:1px solid rgba(208,241,246,.22);background:rgba(255,255,255,.08);color:#f5fcfd;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.spotlight-control:hover,.spotlight-control:focus-visible{transform:translateY(-1px);background:rgba(255,255,255,.14);border-color:rgba(208,241,246,.42)}
+.spotlight-control svg{width:18px;height:18px;display:block;fill:currentColor}
+.spotlight-control[data-paused="true"] .icon-pause{display:none}.spotlight-control[data-paused="false"] .icon-play{display:none}
+.spotlight-level{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(222,245,248,.17);font-size:11px;font-weight:900;letter-spacing:.08em;color:#eaf7fb;text-transform:uppercase}
+.spotlight-level[data-level="1"]{color:#ffd8b3}.spotlight-level[data-level="2"]{color:#e8f3f7}.spotlight-level[data-level="3"]{color:#ffe59b}
+#badges .album-home-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;background:none;border:0;box-shadow:none;padding:0}
+#badges .home-summary-card{background:#fff;border:1px solid #d7e7eb;border-radius:16px;padding:15px;box-shadow:0 10px 24px rgba(16,44,58,.04)}
+#badges .home-summary-card strong{display:block;font-size:11px;font-weight:900;letter-spacing:.07em;color:#587180;text-transform:uppercase;margin-bottom:8px}
+#badges .home-summary-card b{display:block;font-size:26px;line-height:1;color:#102c3a;letter-spacing:-.04em;margin-bottom:5px}
+#badges .home-summary-card span{display:block;font-size:12px;color:#677f8c;line-height:1.55}
+#badges .home-summary-card[data-tier="1"]{background:linear-gradient(180deg,#fffaf5,#f6ece0)}
+#badges .home-summary-card[data-tier="2"]{background:linear-gradient(180deg,#ffffff,#f0f4f6)}
+#badges .home-summary-card[data-tier="3"]{background:linear-gradient(180deg,#fffdf6,#f8efd5)}
+@media(max-width:980px){.spotlight-shell{grid-template-columns:1fr;gap:18px}.spotlight-pair{grid-template-columns:1fr minmax(180px,260px)}#badges .album-home-showcase{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){#spotlight{padding:18px 0 4px}.spotlight-copy h2{font-size:34px}.spotlight-meta{grid-template-columns:1fr}.spotlight-pair{grid-template-columns:1fr}.spotlight-card{justify-self:center;width:min(72vw,260px)}.spotlight-controls{flex-direction:column;align-items:flex-start}.spotlight-build h3,.spotlight-card h3{font-size:24px}#badges .album-home-showcase{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.spotlight-control{transition:none}}
 </style>
 
 </head>
@@ -765,13 +793,58 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 <header class="edl-global-header site-header" id="top"><div class="edl-header-inner"><a aria-label="EVAGELAK EDU LAB — Αρχική" class="edl-brand" href="index.html"><img alt="" height="40" src="assets/images/branding/evagelak-logo.png" width="40"/><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><nav aria-label="Κεντρική πλοήγηση" class="edl-menu main-nav" id="main-menu"><a aria-current="page" class="edl-link nav-link current" href="#workshops">Κατασκευές</a><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Εντολές<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/commands.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/commands.html">LEGO SPIKE Prime</a></div></details><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Challenges<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/challenges.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/challenges.html">LEGO SPIKE Prime</a></div></details><a class="edl-link nav-link" href="badges/index.html">Συλλεκτικό άλμπουμ</a></nav><button aria-controls="main-menu" aria-expanded="false" aria-label="Άνοιγμα μενού" class="edl-toggle menu-toggle" type="button"><span></span><span></span><span></span></button></div></header>
 <main id="main">
 
-<section id="spotlight" class="section" aria-labelledby="spotlight-title"><div class="wrap">
-<div class="dual-head"><div><span class="dual-kicker">EVAGELAK EDU LAB · ROBOTICS COLLECTION</span><h2 id="spotlight-title">Η κατασκευή και η συλλεκτική κάρτα</h2><p>Γνώρισε τα μοντέλα μας και κέρδισε τις κάρτες τους στα Challenges.</p></div></div>
-<div class="dual-stage" id="dual-stage" data-level="1"><div class="dual-pair" id="dual-pair">
-<figure class="dual-build"><span class="dual-label">ΡΟΜΠΟΤΙΚΗ ΚΑΤΑΣΚΕΥΗ</span><a id="dual-photo-link" href="workshops/2026-2027/17-boxer/index.html"><img class="dual-photo" id="dual-photo" src="workshops/2026-2027/17-boxer/cover.webp" alt="Boxer"></a></figure>
-<figure class="dual-card"><span class="dual-label" style="text-align:center">ΣΥΛΛΕΚΤΙΚΗ ΚΑΡΤΑ</span><a id="dual-card-link" class="dual-card-link" href="badges/index.html"><span class="dual-card-face" id="dual-face"><img id="dual-art" src="assets/images/cards/boxer-level1.webp" alt="Συλλεκτική κάρτα Boxer"></span></a><figcaption id="dual-level">LEVEL 1 · BRONZE</figcaption></figure>
-<div class="dual-info"><span class="dual-label" id="dual-equipment">LEGO WeDo 2.0</span><h3 id="dual-name">Boxer</h3><p id="dual-skills">Κινητήρας · Μηχανισμός · Επανάληψη</p><div class="dual-actions"><a id="dual-project" class="dual-action" href="workshops/2026-2027/17-boxer/index.html">Δες την κατασκευή →</a><a id="dual-challenge" class="dual-action challenge" href="games/coding-lab/wedo/boxer/index.html">Παίξε το Challenge →</a><a class="dual-action challenge" href="badges/index.html">Άλμπουμ →</a></div></div>
-</div><div class="dual-controls"><span id="dual-index" class="dual-index">01 / 17</span><div class="dual-buttons"><button type="button" class="dual-control" id="dual-prev" aria-label="Προηγούμενη κατασκευή"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8 1.8-1.8-6.2-6.2 6.2-6.2z"/></svg></button><button type="button" class="dual-control" id="dual-toggle" data-paused="false" aria-label="Παύση"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><button type="button" class="dual-control" id="dual-next" aria-label="Επόμενη κατασκευή"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 4 8 8-8 8-1.8-1.8 6.2-6.2-6.2-6.2z"/></svg></button></div></div></div></div></section>
+<section aria-labelledby="spotlight-title" class="section" id="spotlight">
+<div class="wrap spotlight-shell">
+<div class="spotlight-copy">
+<span class="spotlight-overline">EVAGELAK EDU LAB · ROBOTICS COLLECTION</span>
+<h2 id="spotlight-title">Η κατασκευή και η <em>συλλεκτική κάρτα</em> μαζί.</h2>
+<p>Ανακάλυψε κάθε ρομποτική κατασκευή, δες τη συλλεκτική κάρτα που τη συνοδεύει και μπες κατευθείαν στο άλμπουμ ή στο Challenge.</p>
+<div class="spotlight-actions">
+<a class="btn btn-primary" href="badges/index.html">Άνοιξε το άλμπουμ <span aria-hidden="true">→</span></a>
+<a class="btn btn-secondary" href="#workshops">Δες τις κατασκευές <span aria-hidden="true">↓</span></a>
+</div>
+<div aria-label="Επίπεδα συλλογής" class="spotlight-meta">
+<div class="spotlight-stat" data-tier="1"><strong>LEVEL 1 · BRONZE</strong><b id="spotlight-count-1">0 / 0</b><span>Κάρτες επιπέδου 1</span></div>
+<div class="spotlight-stat" data-tier="2"><strong>LEVEL 2 · SILVER</strong><b id="spotlight-count-2">0 / 0</b><span>Κάρτες επιπέδου 2</span></div>
+<div class="spotlight-stat" data-tier="3"><strong>LEVEL 3 · GOLD</strong><b id="spotlight-count-3">0 / 0</b><span>Κάρτες επιπέδου 3</span></div>
+</div>
+</div>
+<div class="spotlight-stage">
+<div class="spotlight-pair">
+<a class="spotlight-build" id="spotlight-build-link" href="workshops/2026-2027/17-boxer/index.html">
+<div class="spotlight-visual"><img alt="Boxer LEGO WeDo 2.0" id="spotlight-build-image" loading="eager" src="workshops/2026-2027/17-boxer/cover.webp"></div>
+<div class="spotlight-panel-meta">
+<div>
+<span class="spotlight-kicker" id="spotlight-build-kicker">LEGO WeDo 2.0 · Παιχνίδια &amp; Αθλητισμός</span>
+<h3 id="spotlight-build-title">Boxer</h3>
+<p id="spotlight-build-description">Ρομποτικός πυγμάχος με ρυθμό, κίνηση και challenge.</p>
+</div>
+<span class="spotlight-chip">Δες την κατασκευή</span>
+</div>
+</a>
+<a class="spotlight-card" id="spotlight-card-link" href="badges/index.html">
+<div class="spotlight-visual"><img alt="Συλλεκτική κάρτα Boxer LEVEL 1" id="spotlight-card-image" loading="eager" src="assets/images/cards/boxer-level1.webp"></div>
+<div class="spotlight-panel-meta">
+<div>
+<span class="spotlight-level" data-level="1" id="spotlight-level">LEVEL 1 · BRONZE</span>
+<h3 id="spotlight-card-title">Collectible Card</h3>
+<p id="spotlight-card-description">Ξεκλείδωσε την κάρτα ολοκληρώνοντας τις αποστολές.</p>
+</div>
+<span class="spotlight-chip" id="spotlight-progress-chip">01 / 17</span>
+</div>
+</a>
+</div>
+<div class="spotlight-controls">
+<div class="spotlight-index" id="spotlight-index">01 / 17</div>
+<div class="spotlight-control-row">
+<button aria-label="Προηγούμενη κατασκευή" class="spotlight-control" id="spotlight-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 4.3a1 1 0 0 1 0 1.4L9.41 12l6.3 6.3a1 1 0 1 1-1.42 1.4l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 0 1 1.42 0z"/></svg></button>
+<button aria-label="Παύση αυτόματης εναλλαγής" class="spotlight-control" data-paused="false" id="spotlight-toggle" type="button"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5zm6.5 0a1 1 0 0 1 1-1H17a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V5z"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.4c0-.8.87-1.28 1.54-.84l8.68 5.6a1 1 0 0 1 0 1.68l-8.68 5.6A1 1 0 0 1 8.5 16.6V5.4z"/></svg></button>
+<button aria-label="Επόμενη κατασκευή" class="spotlight-control" id="spotlight-next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 19.7a1 1 0 0 1 0-1.4L14.59 12 8.3 5.7a1 1 0 1 1 1.4-1.4l7 7a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0z"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+</section>
 
 <section aria-labelledby="workshops-title" class="workshops-section section" id="workshops">
 <div class="wrap" id="home">
@@ -857,27 +930,155 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 <dialog aria-labelledby="dialog-title" class="workshop-modal" id="workshop-dialog"><div class="modal-wrap"><button aria-label="Κλείσιμο παραθύρου" class="modal-close" type="button">×</button><span class="section-label">ΜΙΑ ΙΔΕΑ ΓΙΑ ΚΑΤΑΣΚΕΥΗ</span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="modal-facts"><div><strong>Τι ανακαλύπτουμε</strong><p id="dialog-learn"></p></div><div><strong>Μια πρόκληση</strong><p id="dialog-challenge"></p></div></div><p class="modal-footnote">Πρόκειται για συνοπτική παρουσίαση της ιδέας — όχι για πλήρη οδηγό κατασκευής.</p><button class="btn btn-primary modal-done" type="button">Επιστροφή στις κατασκευές</button></div></dialog>
 
 <script id="homepage-spotlight-controller">
-(()=>{'use strict';const $=id=>document.getElementById(id),stage=$('dual-stage'),pair=$('dual-pair'),face=$('dual-face'),toggle=$('dual-toggle');if(!stage)return;
-const KEY='evagelak-edulab-badges-v1',album=new URL('badges/index.html',document.baseURI),root=new URL('./',document.baseURI),tiers=['','BRONZE','SILVER','GOLD'];
-const fallback=[{"id": "boxer", "card": "assets/images/cards/boxer-level1.webp", "level": 1, "challenge": "games/coding-lab/wedo/boxer/index.html"}, {"id": "robotic-boxer", "card": "assets/images/cards/robotic-boxer-level3.webp", "level": 3, "challenge": "games/coding-lab/boxer/index.html"}, {"id": "robotic-helicopter", "card": "assets/images/cards/robotic-helicopter-level2.webp", "level": 2, "challenge": "games/coding-lab/helicopter/index.html"}, {"id": "frisbee", "card": "assets/images/cards/frisbee-level2.webp?v=20261118", "level": 2, "challenge": "games/coding-lab/wedo/frisbee/index.html"}, {"id": "crane", "card": "assets/images/cards/crane-level3.webp?v=20261130c", "level": 3, "challenge": "games/coding-lab/wedo/crane/index.html"}, {"id": "robotic-turtle", "card": "assets/images/cards/robotic-turtle-level2.webp", "level": 2, "challenge": "games/coding-lab/wedo/turtle/index.html"}, {"id": "robotic-launcher", "card": "assets/images/cards/robotic-launcher-level1.webp", "level": 1, "challenge": "games/coding-lab/wedo/launcher/index.html"}, {"id": "vintage-fighter", "card": "assets/images/cards/vintage-fighter-level2.webp", "level": 2, "challenge": "games/coding-lab/wedo/vintage/index.html"}, {"id": "forklift-2", "card": "assets/images/cards/forklift-2-level2.webp?v=tires-20261125", "level": 2, "challenge": "games/coding-lab/wedo/forklift-2/index.html"}, {"id": "forklift", "card": "assets/images/cards/forklift-level2.webp", "level": 2, "challenge": "games/coding-lab/wedo/forklift/index.html"}, {"id": "smart-bin", "card": "assets/images/cards/smart-bin-level2.webp", "level": 2, "challenge": "games/coding-lab/wedo/smart-bin/index.html"}, {"id": "trex", "card": "assets/images/cards/t-rex-level3.webp?v=20261118", "level": 3, "challenge": "games/coding-lab/wedo/trex/index.html"}, {"id": "octopus", "card": "assets/images/cards/octopus-level1.webp?v=20261118", "level": 1, "challenge": "games/coding-lab/wedo/octopus/index.html"}, {"id": "basket", "card": "assets/images/cards/basket-level2.webp?v=20261118", "level": 2, "challenge": "workshops/2026-2027/04-robotic-basket/quiz.html"}, {"id": "scorpion", "card": "assets/images/cards/scorpion-level2.webp?v=20261118b", "level": 2, "challenge": null}, {"id": "jetfighter", "card": "assets/images/cards/jet-fighter-level2.webp?v=20261118", "level": 2, "challenge": null}, {"id": "electric-scooter", "card": "assets/images/cards/electric-scooter-level2.webp?v=20261118b", "level": 2, "challenge": "games/coding-lab/wedo/scooter/index.html"}];
-function local(raw,base){try{const u=new URL(raw,base);return u.origin===root.origin&&u.pathname.startsWith(root.pathname)?u.href:null}catch{return null}}
-function projectMap(){return new Map([...document.querySelectorAll('#workshop-list .workshop-card[data-id]')].map(w=>[w.dataset.id,{name:w.querySelector('h3')?.textContent.trim(),photo:local(w.querySelector('.workshop-image img')?.getAttribute('src'),root),href:local(w.querySelector('a.workshop-action')?.getAttribute('href'),root),equipment:w.querySelector('.workshop-meta small')?.textContent.trim()||'',skills:w.querySelector('.workshop-skills')?.textContent.trim()||''}]))}
-function join(cards){const projects=projectMap(), byId=new Map(cards.map(c=>[c.id,c]));return [...projects].flatMap(([id,p])=>{const c=byId.get(id);return c&&p.photo&&p.href&&p.name?[{...p,...c}]:[]})}
-let catalogue=fallback,items=join(fallback),current=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=null;
-function counts(){let earned={};try{earned=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{};for(let level=1;level<=3;level++){const subset=catalogue.filter(c=>c.level===level),n=subset.filter(c=>earned[c.id=== 'trex'?'t-rex':c.id]===true).length;const el=$('home-level-'+level);if(el)el.textContent=n+' / '+subset.length;}}
-function paint(i,animate=true){if(!items.length)return;current=(i+items.length)%items.length;const c=items[current];stage.dataset.level=c.level;$('dual-photo').src=c.photo;$('dual-photo').alt=c.name;$('dual-art').src=c.card;$('dual-art').alt='Συλλεκτική κάρτα '+c.name;$('dual-photo-link').href=c.href;$('dual-project').href=c.href;$('dual-name').textContent=c.name;$('dual-equipment').textContent=c.equipment;$('dual-skills').textContent=c.skills;$('dual-level').textContent='LEVEL '+c.level+' · '+tiers[c.level];const b=$('dual-challenge');if(c.challenge){b.href=c.challenge;b.removeAttribute('aria-disabled');b.removeAttribute('tabindex');b.textContent='Παίξε το Challenge →'}else{b.removeAttribute('href');b.setAttribute('aria-disabled','true');b.setAttribute('tabindex','-1');b.textContent='Challenge σε προετοιμασία'}$('dual-index').textContent=String(current+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');if(animate){pair.classList.remove('swap');void pair.offsetWidth;pair.classList.add('swap')}}
-function start(){clearInterval(timer);timer=null;if(!paused&&items.length>1)timer=setInterval(()=>paint(current+1),5000)}
-function setPaused(v){paused=v;toggle.dataset.paused=String(v);toggle.setAttribute('aria-label',v?'Αναπαραγωγή':'Παύση');start()}
-function step(n){paint(current+n);start()}
-$('dual-prev').onclick=()=>step(-1);$('dual-next').onclick=()=>step(1);toggle.onclick=()=>setPaused(!paused);stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
-pair.addEventListener('touchstart',e=>{touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});pair.addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1)},{passive:true});
-$('dual-card-link').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;face.style.setProperty('--ry',((x-.5)*18)+'deg');face.style.setProperty('--rx',((.5-y)*14)+'deg');face.style.setProperty('--lx',x*100+'%');face.style.setProperty('--ly',y*100+'%')});$('dual-card-link').addEventListener('pointerleave',()=>{face.removeAttribute('style')});
-function loadAlbum(){return fetch(album,{cache:'no-store',credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('album');return r.text()}).then(html=>{const doc=new DOMParser().parseFromString(html,'text/html'),seen=new Set(),next=[];for(const slot of doc.querySelectorAll('#album-grid .slot[data-project-id]')){const im=slot.querySelector('.slot-art img'),id=slot.dataset.projectId,raw=im?.getAttribute('data-front')||im?.getAttribute('src'),level=Number(slot.dataset.level)||Number(raw?.match(/level([123])/i)?.[1]);if(!raw||!id||seen.has(id)||![1,2,3].includes(level))continue;const card=local(raw,album);if(!card||!new URL(card).pathname.includes('/assets/images/cards/'))continue;const a=slot.querySelector('.slot-actions a[id$="-quiz-link"],.slot-actions a[data-challenge]');const challenge=a&&!a.hidden?local(a.getAttribute('href'),album):null;seen.add(id);next.push({id,card,level,challenge})}if(!next.length)return;const joined=join(next);if(!joined.length)return;const selected=items[current]?.id;catalogue=next;items=joined;const index=items.findIndex(c=>c.id===selected);paint(index<0?0:index,false);counts();start()}).catch(()=>{});}
-window.addEventListener('storage',counts);window.addEventListener('pageshow',counts);paint(0,false);counts();setPaused(paused);loadAlbum();
+(() => {
+  'use strict';
+  const items = [
+    {id:'boxer',name:'Boxer',equipment:'LEGO WeDo 2.0',category:'Παιχνίδια & Αθλητισμός',level:1,levelText:'LEVEL 1 · BRONZE',buildSrc:'workshops/2026-2027/17-boxer/cover.webp',buildHref:'workshops/2026-2027/17-boxer/index.html',cardSrc:'assets/images/cards/boxer-level1.webp',description:'Ρομποτικός πυγμάχος με ρυθμό, κίνηση και challenge.'},
+    {id:'robotic-boxer',name:'Ρομποτικός Πυγμάχος',equipment:'LEGO SPIKE Prime',category:'Παιχνίδια & Αθλητισμός',level:3,levelText:'LEVEL 3 · GOLD',buildSrc:'workshops/2026-2027/17-robotic-boxer/cover.webp',buildHref:'workshops/2026-2027/17-robotic-boxer/index.html',cardSrc:'assets/images/cards/robotic-boxer-level3.webp',description:'Κινεί τα χέρια του, χτυπά στόχο και μετρά σκορ.'},
+    {id:'robotic-helicopter',name:'Ρομποτικό Ελικόπτερο',equipment:'LEGO SPIKE Prime',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/16-robotic-helicopter/cover.webp',buildHref:'workshops/2026-2027/16-robotic-helicopter/index.html',cardSrc:'assets/images/cards/robotic-helicopter-level2.webp',description:'Διπλοί έλικες, αισθητήρες και απογείωση με αυτοματισμούς.'},
+    {id:'frisbee',name:'Ρομποτικός Στόχος Frisbee',equipment:'LEGO WeDo 2.0',category:'Παιχνίδια & Αθλητισμός',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/05-frisbee-target-challenge/cover.webp',buildHref:'workshops/2026-2027/05-frisbee-target-challenge/index.html',cardSrc:'assets/images/cards/frisbee-level2.webp?v=20261118',description:'Στόχος, αισθητήρας και καταμέτρηση πόντων με frisbee.'},
+    {id:'crane',name:'Γερανός',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:3,levelText:'LEVEL 3 · GOLD',buildSrc:'workshops/2026-2027/15-crane/cover.webp',buildHref:'workshops/2026-2027/15-crane/index.html',cardSrc:'assets/images/cards/crane-level3.webp?v=20261130c',description:'Ανύψωση, κάθοδος και έλεγχος βραχίονα με challenge.'},
+    {id:'robotic-turtle',name:'Ρομποτική Χελώνα',equipment:'LEGO WeDo 2.0',category:'Ζώα & Φύση',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/14-robotic-turtle/cover.webp',buildHref:'workshops/2026-2027/14-robotic-turtle/index.html',cardSrc:'assets/images/cards/robotic-turtle-level2.webp',description:'Χελώνα που αντιδρά με αισθητήρα κίνησης και αλλάζει πορεία.'},
+    {id:'robotic-launcher',name:'Ρομποτικός Εκτοξευτής',equipment:'LEGO WeDo 2.0',category:'Τεχνολογία',level:1,levelText:'LEVEL 1 · BRONZE',buildSrc:'workshops/2026-2027/13-robotic-launcher/cover.webp',buildHref:'workshops/2026-2027/13-robotic-launcher/index.html',cardSrc:'assets/images/cards/robotic-launcher-level1.webp',description:'Απλός μηχανισμός εκτόξευσης και εύστοχο challenge.'},
+    {id:'vintage-fighter',name:'Vintage Fighter Plane',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/12-vintage-fighter-plane/cover.webp',buildHref:'workshops/2026-2027/12-vintage-fighter-plane/index.html',cardSrc:'assets/images/cards/vintage-fighter-level2.webp',description:'Ρετρό αεροσκάφος με κινούμενη έλικα και πτήση.'},
+    {id:'forklift-2',name:'Ανυψωτικό Μηχάνημα II (Κλαρκ)',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/11-forklift-2/cover.webp',buildHref:'workshops/2026-2027/11-forklift-2/index.html',cardSrc:'assets/images/cards/forklift-2-level2.webp?v=tires-20261125',description:'Ανυψώνει, κατεβάζει και μεταφέρει φορτίο.'},
+    {id:'forklift',name:'Ανυψωτικό Μηχάνημα (Κλαρκ)',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/10-forklift/cover.webp',buildHref:'workshops/2026-2027/10-forklift/index.html',cardSrc:'assets/images/cards/forklift-level2.webp',description:'Κίνηση, ανύψωση και μεταφορά με κλαρκ.'},
+    {id:'smart-bin',name:'Έξυπνος Κάδος',equipment:'LEGO WeDo 2.0',category:'Τεχνολογία',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/09-smart-bin/cover.webp',buildHref:'workshops/2026-2027/09-smart-bin/index.html',cardSrc:'assets/images/cards/smart-bin-level2.webp',description:'Αυτόματο άνοιγμα και έξυπνη λειτουργία κάδου.'},
+    {id:'electric-scooter',name:'Ηλεκτρικό Scooter',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/08-electric-scooter/cover.webp',buildHref:'workshops/2026-2027/08-electric-scooter/index.html',cardSrc:'assets/images/cards/electric-scooter-level2.webp?v=20261118b',description:'Ηλεκτρική μετακίνηση με κίνηση και emergency stop.'},
+    {id:'t-rex',name:'Ρομποτικός T-Rex',equipment:'LEGO WeDo 2.0',category:'Ζώα & Φύση',level:3,levelText:'LEVEL 3 · GOLD',buildSrc:'workshops/2026-2027/07-robotic-t-rex/cover.webp',buildHref:'workshops/2026-2027/07-robotic-t-rex/index.html',cardSrc:'assets/images/cards/t-rex-level3.webp?v=20261118',description:'Ο πιο εντυπωσιακός δεινόσαυρος της συλλογής.'},
+    {id:'octopus',name:'Ρομποτικό Χταπόδι',equipment:'LEGO WeDo 2.0',category:'Ζώα & Φύση',level:1,levelText:'LEVEL 1 · BRONZE',buildSrc:'workshops/2026-2027/06-robotic-octopus/cover.webp',buildHref:'workshops/2026-2027/06-robotic-octopus/index.html',cardSrc:'assets/images/cards/octopus-level1.webp?v=20261118',description:'Χταπόδι με κίνηση πλοκαμιών και διασκεδαστική συμπεριφορά.'},
+    {id:'basket',name:'Ρομποτική Μπασκέτα',equipment:'LEGO WeDo 2.0',category:'Παιχνίδια & Αθλητισμός',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/04-robotic-basket/cover.webp',buildHref:'workshops/2026-2027/04-robotic-basket/index.html',cardSrc:'assets/images/cards/basket-level2.webp?v=20261118',description:'Βάλε καλάθια και δούλεψε με αισθητήρες και σκορ.'},
+    {id:'scorpion',name:'Ρομποτικός Σκορπιός',equipment:'LEGO WeDo 2.0',category:'Ζώα & Φύση',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/03-robotic-scorpion/cover.webp',buildHref:'workshops/2026-2027/03-robotic-scorpion/index.html',cardSrc:'assets/images/cards/scorpion-level2.webp?v=20261118b',description:'Σκορπιός με μηχανισμό και δυναμική στάση.'},
+    {id:'jetfighter',name:'Jet Fighter',equipment:'LEGO WeDo 2.0',category:'Οχήματα',level:2,levelText:'LEVEL 2 · SILVER',buildSrc:'workshops/2026-2027/02-jet-fighter/cover.webp',buildHref:'workshops/2026-2027/02-jet-fighter/index.html',cardSrc:'assets/images/cards/jet-fighter-level2.webp?v=20261118',description:'Μαχητικό αεροσκάφος με κινητήρα και φαντασία πτήσης.'}
+  ];
+  const KEY = 'evagelak-edulab-badges-v1';
+  const ids = {
+    buildLink: document.getElementById('spotlight-build-link'),
+    buildImage: document.getElementById('spotlight-build-image'),
+    buildKicker: document.getElementById('spotlight-build-kicker'),
+    buildTitle: document.getElementById('spotlight-build-title'),
+    buildDescription: document.getElementById('spotlight-build-description'),
+    cardImage: document.getElementById('spotlight-card-image'),
+    level: document.getElementById('spotlight-level'),
+    cardTitle: document.getElementById('spotlight-card-title'),
+    cardDescription: document.getElementById('spotlight-card-description'),
+    index: document.getElementById('spotlight-index'),
+    progressChip: document.getElementById('spotlight-progress-chip'),
+    prev: document.getElementById('spotlight-prev'),
+    next: document.getElementById('spotlight-next'),
+    toggle: document.getElementById('spotlight-toggle')
+  };
+  if (!ids.buildLink || !ids.cardImage) return;
+  let current = 0, timer = null, paused = false;
+  function readUnlocked(){
+    try { const raw = localStorage.getItem(KEY); const data = raw ? JSON.parse(raw) : {}; return (data && typeof data === 'object') ? data : {}; }
+    catch(_) { return {}; }
+  }
+  function syncCounters(){
+    const unlocked = readUnlocked();
+    [1,2,3].forEach(level => {
+      const total = items.filter(item => item.level === level).length;
+      const earned = items.filter(item => item.level === level && unlocked[item.id] === true).length;
+      const targets = [document.getElementById(`spotlight-count-${level}`), document.getElementById(`home-level-${level}`)];
+      targets.forEach(node => { if (node) node.textContent = `${String(earned).padStart(2,'0')} / ${String(total).padStart(2,'0')}`; });
+    });
+  }
+  function render(index){
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    ids.buildLink.href = item.buildHref;
+    ids.buildImage.src = item.buildSrc;
+    ids.buildImage.alt = item.name;
+    ids.buildKicker.textContent = `${item.equipment} · ${item.category}`;
+    ids.buildTitle.textContent = item.name;
+    ids.buildDescription.textContent = item.description;
+    ids.cardImage.src = item.cardSrc;
+    ids.cardImage.alt = `Συλλεκτική κάρτα ${item.name}`;
+    ids.level.textContent = item.levelText;
+    ids.level.dataset.level = String(item.level);
+    ids.cardTitle.textContent = item.name;
+    ids.cardDescription.textContent = `Συλλεκτική κάρτα ${item.levelText.toLowerCase()} του EVAGELAK EDU LAB.`;
+    const label = `${String(current+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
+    ids.index.textContent = label;
+    ids.progressChip.textContent = label;
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function start(){ stop(); if (paused) return; timer = setInterval(() => render(current+1), 4200); }
+  function setPaused(value){ paused = Boolean(value); ids.toggle.dataset.paused = paused ? 'true' : 'false'; ids.toggle.setAttribute('aria-label', paused ? 'Συνέχιση αυτόματης εναλλαγής' : 'Παύση αυτόματης εναλλαγής'); if (paused) stop(); else start(); }
+  ids.prev.addEventListener('click', () => { render(current-1); start(); });
+  ids.next.addEventListener('click', () => { render(current+1); start(); });
+  ids.toggle.addEventListener('click', () => setPaused(!paused));
+  window.addEventListener('storage', syncCounters);
+  render(0); syncCounters(); start();
 })();
 </script>
 
-
+<script id="homepage-collectible-card-loader">
+(() => {
+  'use strict';
+  const track = document.querySelector('#homepage-card-track');
+  if (!track) return;
+  const albumUrl = new URL('badges/index.html', document.baseURI);
+  const marquee = track.closest('.album-card-marquee');
+  const setDuration = () => {
+    const group = track.querySelector('.album-card-group');
+    if (group) track.style.setProperty('--album-pass-duration', `${Math.max(12, group.getBoundingClientRect().width / 42)}s`);
+  };
+  const makeGroup = (cards, duplicate) => {
+    const group = document.createElement('div');
+    group.className = 'album-card-group';
+    if (duplicate) { group.setAttribute('aria-hidden', 'true'); group.inert = true; }
+    cards.forEach(card => {
+      const link = document.createElement('a');
+      link.className = 'homepage-collectible-card';
+      link.href = albumUrl.href;
+      link.setAttribute('aria-label', `Προβολή στο Συλλεκτικό Άλμπουμ: ${card.name}`);
+      if (duplicate) link.tabIndex = -1;
+      const image = document.createElement('img');
+      image.src = card.src; image.alt = duplicate ? '' : card.alt;
+      image.width = 1260; image.height = 1760;
+      image.loading = 'eager'; image.decoding = 'async';
+      link.append(image); group.append(link);
+    });
+    return group;
+  };
+  let signature = '';
+  async function refresh() {
+    try {
+      const response = await fetch(albumUrl, {credentials: 'same-origin', cache: 'no-store'});
+      if (!response.ok) throw new Error('Album unavailable');
+      const album = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const seen = new Set();
+      const cards = [...album.querySelectorAll('#album-grid .slot')].map((slot, index) => {
+        const image = slot.querySelector('.slot-art img[src]');
+        const name = slot.querySelector('.slot-name')?.textContent.trim();
+        if (!image || !name) return null;
+        const src = new URL(image.getAttribute('src'), albumUrl);
+        if (src.origin !== location.origin || !src.pathname.includes('/assets/images/cards/') || seen.has(src.pathname)) return null;
+        seen.add(src.pathname);
+        const number = Number.parseInt(slot.querySelector('.slot-num')?.textContent.trim(), 10);
+        return {name, src: src.href, alt: image.alt || `Συλλεκτική κάρτα ${name}`, order: Number.isFinite(number) ? number : Number.MAX_SAFE_INTEGER, index};
+      }).filter(Boolean).sort((a,b) => b.order - a.order || b.index - a.index);
+      if (!cards.length) return;
+      const next = JSON.stringify(cards.map(c => [c.src,c.name,c.alt]));
+      if (signature === next) return;
+      signature = next;
+      track.replaceChildren(makeGroup(cards,false), makeGroup(cards,true));
+      track.style.animation = 'none';
+      setDuration();
+      void track.offsetWidth;
+      track.style.animation = '';
+      if (marquee) marquee.scrollLeft = 0;
+    } catch (_) {
+      // Keep the complete last-known gallery when offline or fetch fails.
+    } finally { track.setAttribute('aria-busy','false'); }
+  }
+  setDuration();
+  window.addEventListener('resize', setDuration, {passive:true});
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  refresh();
+})();
+</script>
 <script id="homepage-navigation-behavior">
 (() => {
   const nav = document.getElementById('main-menu');
