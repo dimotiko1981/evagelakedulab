@@ -1,0 +1,53 @@
+/* Turtle uses the existing Vintage Fighter UI stylesheet, with turtle-only adaptations. */
+#vintage.turtle-game{--key:#ffda46;--mint:#52edc9;--ink:#12344a;--line:#d5e4eb;--gold:#ffda46;--icon:clamp(52px,5.3vw,68px)}
+.turtle-game [hidden]{display:none!important}
+#vintage.turtle-game #showcase{left:42%}
+.turtle-game .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+#vintage.turtle-game .intro-text{max-width:49%}
+.turtle-game .turtle-flow{display:flex;flex-direction:column;justify-content:center;min-height:calc(100% - 40px);gap:14px}
+.turtle-game .fixed-start{display:flex;align-items:center;gap:8px;color:#d4e4f6;font-weight:650;font-size:13px}
+.turtle-game .fixed-start img{width:55px;max-height:48px;object-fit:contain;background:white;border-radius:6px}
+#vintage.turtle-game #slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0;padding:12px;border:1px solid #ffda4680;border-radius:12px;background:#ffda4609}
+#vintage.turtle-game .slot-btn{width:100%;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:8px;font-size:12px;line-height:1.3;text-align:center;white-space:normal}
+#vintage.turtle-game .slot-btn.filled{color:#193e5b}
+#vintage.turtle-game .slot-btn .index{font-size:11px;color:#97b9d1}
+#vintage.turtle-game .slot-btn.filled .index{color:#607d8b}
+#vintage.turtle-game .block-choice img,#vintage.turtle-game .slot-btn img{width:auto;height:64px;max-width:100%;object-fit:contain;border-radius:4px}
+#vintage.turtle-game .block-choice{font-size:13px;line-height:1.25;min-width:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#vintage.turtle-game .block-choice:disabled{opacity:.42}
+#vintage.turtle-game #scene{aspect-ratio:auto;min-height:0;display:grid;grid-template-rows:auto auto;background:linear-gradient(135deg,#102d48,#091c34)}
+.scene-photo{min-width:0;overflow:hidden;background:#142332;display:grid;place-items:center}
+.scene-photo img{width:100%;height:auto;max-height:300px;object-fit:contain;display:block}
+.sensor-visual{padding:15px 20px 14px;background:radial-gradient(circle,#78e9fe19 1px,transparent 1.4px) 0 0/14px 14px,#0b243c}
+.scene-label{display:block;color:#a8c9dd;font-size:10px;font-weight:750;letter-spacing:.07em;margin-bottom:12px}
+.sensor-track{position:relative;height:70px;border:1px solid #31516a;border-radius:12px;background:#071c32;overflow:hidden;--position:65%}
+.sensor-node{position:absolute;left:8%;top:19px;width:42px;height:32px;background:#d7e2e8;border:3px solid #90a8ba;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:4px;z-index:2}
+.sensor-node span{width:8px;height:8px;background:#18384b;border-radius:50%}
+#beam{position:absolute;top:24px;left:calc(8% + 40px);width:calc(var(--position) - 8% - 40px);height:22px;background:linear-gradient(90deg,#50e6cf80,#50e6cf12);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);transition:width .25s ease}
+#obstacle{position:absolute;top:13px;left:var(--position);width:20px;height:44px;background:linear-gradient(90deg,#d4e5e9,#89aab8);border:1px solid #acc3cb;border-radius:5px;transition:left .25s ease}
+.track-labels{display:flex;justify-content:space-between;color:#b1ccdf;font-size:11px;margin-top:6px}
+.turtle-game #dashboard[data-phase=reverse] .lamp{background:#ffda46;box-shadow:0 0 13px #ffda46}
+.turtle-game #dashboard[data-phase=wait] .lamp{background:#65d7fa}
+.turtle-game #dashboard[data-phase=moving] .lamp{background:#52edc9;box-shadow:0 0 9px #52edc9}
+.turtle-readings{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:10px;padding:14px 16px;background:#091c34}
+.turtle-readings>div{background:#13324a;border:1px solid #35516b;border-radius:10px;padding:10px;min-width:0}
+.turtle-readings small{display:block;font-size:10px;color:#b5cfe1;font-weight:750;letter-spacing:.08em}
+.turtle-readings strong{display:block;color:#ffda46;font-size:18px;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}
+#vintage.turtle-game #timebar{width:100%;height:5px;display:block;accent-color:#52edc9;margin-top:8px}
+.turtle-game .reading #live-block{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:7px;border:1px solid #d5e4eb}
+.turtle-game .reading #live-label{display:block;font-size:14px;color:#193e5b}
+#vintage.turtle-game #objectives{display:grid;grid-template-columns:1fr;gap:5px}
+#vintage.turtle-game #objectives span{font-size:12px;border-radius:7px}
+#vintage.turtle-game .signals button:disabled{opacity:.45;cursor:default}
+.turtle-game .bug-preview{display:grid;place-items:center;gap:14px;min-height:195px;color:white;text-align:center}
+.turtle-game .bug-preview img{width:auto;height:96px;max-width:100%;object-fit:contain;border-radius:8px;background:white}
+#vintage.turtle-game .fix-btn img{width:64px;height:54px;object-fit:contain;flex-shrink:0}
+#vintage.turtle-game .fix-btn{white-space:normal;text-align:left}
+#vintage.turtle-game #scroll-code.large img{width:2048px;max-width:none}
+#vintage.turtle-game #scroll-code img{width:100%;height:auto}
+@media(max-width:860px){#vintage.turtle-game #console{grid-template-columns:1fr}#vintage.turtle-game .controller{gap:10px}#vintage.turtle-game .signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#vintage.turtle-game #showcase{left:0}#vintage.turtle-game .intro-text{max-width:100%}#vintage.turtle-game .workspace{grid-template-columns:1fr}#vintage.turtle-game #pool{grid-template-columns:repeat(3,minmax(0,1fr))}#vintage.turtle-game .block-choice,#vintage.turtle-game .slot-btn{min-height:94px;font-size:11px;padding:5px}#vintage.turtle-game .block-choice img,#vintage.turtle-game .slot-btn img{height:47px}#vintage.turtle-game #slots{gap:6px;padding:8px}.turtle-readings{padding:9px;gap:6px}.turtle-readings>div{padding:7px}.turtle-readings strong{font-size:14px}.scene-photo img{max-height:220px}.sensor-visual{padding:10px}.turtle-game .signals button{font-size:13px!important;gap:6px!important;padding:7px!important}.turtle-game .signals button b{width:29px;height:29px;font-size:17px}.turtle-game .brief{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.turtle-game #beam,.turtle-game #obstacle{transition:none!important}}
+/* The original Fighter scene has a fixed aspect ratio; Turtle has a taller sensor strip. */
+#vintage.turtle-game #scene{max-height:none;aspect-ratio:auto}
+@media(max-width:925px){#vintage.turtle-game .controller{display:flex;flex-direction:column;align-items:stretch}#vintage.turtle-game #console{grid-template-columns:minmax(0,1fr)}#vintage.turtle-game .signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
