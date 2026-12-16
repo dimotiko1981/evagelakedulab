@@ -8,3 +8,6 @@
 
 /* Carousel is a public showcase: artwork stays visible; ownership is a separate state. */
 .carousel-tile .carousel-lock{display:none;position:absolute;right:5px;bottom:5px;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid #fff9;border-radius:50%;background:#102c3ae8;color:white;box-shadow:0 2px 6px #102c3a45;pointer-events:none;z-index:2}.carousel-tile.not-earned .carousel-lock{display:flex}.carousel-tile.active.tracking{transition:transform .07s linear,opacity .3s}.carousel-tile:not(.active) .carousel-lock{opacity:.9}.carousel-tile.collection-tilt:after{border-radius:8px}
+
+/* Actual catalogue count, independent of earned / obtainable progress. */
+.dash-level-total{display:block;font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:5px}
