@@ -165,7 +165,7 @@
       card.classList.toggle('earned', earned);
       visual.classList.toggle('locked', !earned);
       const img = visual.querySelector('img[data-front]');
-      if(img){const level=card.dataset.level; const back='../assets/images/cards/mystery-'+({1:'bronze',2:'silver',3:'gold'}[level])+'.webp'; const src=earned?img.dataset.front:back; if(img.getAttribute('src')!==src)img.setAttribute('src',src); img.alt=earned?'Συλλεκτική κάρτα '+cfg.name:'Κλειδωμένη κάρτα '+cfg.name+' LEVEL '+level;}
+      if(img){const level=card.dataset.level; const src=img.dataset.front; if(img.getAttribute('src')!==src)img.setAttribute('src',src); img.alt=earned?'Συλλεκτική κάρτα '+cfg.name:'Κλειδωμένη κάρτα '+cfg.name+' LEVEL '+level;}
       if (status) status.textContent = earned ? cfg.earnedLabel : cfg.lockedLabel;
       const stateBadge = stateLabel || card.querySelector('.slot-state');
       if (stateBadge) {
