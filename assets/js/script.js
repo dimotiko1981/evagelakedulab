@@ -36,7 +36,7 @@
   const numbers = document.querySelector('#workshop-page-numbers');
   const previous = document.querySelector('#workshop-page-prev');
   const next = document.querySelector('#workshop-page-next');
-  const ITEMS_PER_PAGE = 8;
+  const ITEMS_PER_PAGE = 12;
   let topic = 'all';
   let currentPage = 1;
 
