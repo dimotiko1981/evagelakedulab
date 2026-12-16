@@ -2,6 +2,18 @@
 (function () {
   'use strict';
   const KEY = 'evagelak-edulab-badges-v1';
+  const META_KEY = 'evagelak-edulab-card-dates-v1';
+  const scriptURL = document.currentScript && document.currentScript.src;
+  const revealCatalog = {"t-rex": {"name": "Ρομποτικός T-Rex", "level": 3, "image": "assets/images/cards/t-rex-level3.webp", "anchor": "trex-card"}, "octopus": {"name": "Ρομποτικό Χταπόδι", "level": 1, "image": "assets/images/cards/octopus-level1.webp", "anchor": "octopus-card"}, "frisbee": {"name": "Ρομποτικός Στόχος Frisbee", "level": 2, "image": "assets/images/cards/frisbee-level2.webp", "anchor": "frisbee-card"}, "basket": {"name": "Ρομποτική Μπασκέτα", "level": 2, "image": "assets/images/cards/basket-level2.webp", "anchor": "basket-card"}, "electric-scooter": {"name": "Ηλεκτρικό Scooter", "level": 2, "image": "assets/images/cards/electric-scooter-level2.webp", "anchor": "electricscooter-card"}, "smart-bin": {"name": "Έξυπνος Κάδος", "level": 2, "image": "assets/images/cards/smart-bin-level2.webp", "anchor": "smartbin-card"}, "forklift": {"name": "Ανυψωτικό Μηχάνημα (Κλαρκ)", "level": 2, "image": "assets/images/cards/forklift-level2.webp", "anchor": "forklift-card"}, "forklift-2": {"name": "Ανυψωτικό Μηχάνημα II (Κλαρκ)", "level": 2, "image": "assets/images/cards/forklift-2-level2.webp", "anchor": "forklift2-card"}, "vintage-fighter": {"name": "Vintage Fighter Plane", "level": 2, "image": "assets/images/cards/vintage-fighter-level2.webp", "anchor": "vintagefighter-card"}, "robotic-launcher": {"name": "Ρομποτικός Εκτοξευτής", "level": 1, "image": "assets/images/cards/robotic-launcher-level1.webp", "anchor": "launcher-card"}, "robotic-turtle": {"name": "Ρομποτική Χελώνα", "level": 2, "image": "assets/images/cards/robotic-turtle-level2.webp", "anchor": "turtle-card"}, "crane": {"name": "Γερανός", "level": 3, "image": "assets/images/cards/crane-level3.webp", "anchor": "crane-card"}, "robotic-boxer": {"name": "Ρομποτικός Πυγμάχος", "level": 3, "image": "assets/images/cards/robotic-boxer-level3.webp", "anchor": "boxer-card"}, "robotic-helicopter": {"name": "Ρομποτικό Ελικόπτερο", "level": 2, "image": "assets/images/cards/robotic-helicopter-level2.webp", "anchor": "helicopter-card"}, "boxer": {"name": "Boxer", "level": 1, "image": "assets/images/cards/boxer-level1.webp", "anchor": "wedoboxer-card"}};
+  let revealLoading;
+  function celebrate(id){
+    const item=revealCatalog[id]; if(!item||!scriptURL)return;
+    try{
+      const root=new URL('../../',scriptURL);
+      if(!revealLoading){revealLoading=Promise.all([import(new URL('assets/js/collection-reveal.js?v=1',root).href),new Promise(resolve=>{const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('assets/css/collection-reveal.css?v=1',root).href;link.onload=resolve;link.onerror=resolve;document.head.append(link);})]).then(([module])=>module);}
+      revealLoading.then(module=>module.showReward({...item,root:root.href})).catch(()=>{revealLoading=null;});
+    }catch(_){}
+  }
   const targets = Object.freeze({
     't-rex': 10, octopus: 6, basket: 8, frisbee: 8, 'electric-scooter': 8, 'smart-bin': 8, forklift: 8, 'forklift-2': 8, 'vintage-fighter': 8, 'robotic-launcher': 6, 'robotic-turtle': 8, crane: 10, 'robotic-helicopter': 8, 'robotic-boxer': 10, 'boxer': 6
   });
@@ -88,9 +100,15 @@ body.edulab-quiz-standard :is(.next,.btn):disabled{opacity:.5;cursor:not-allowed
   function award(id, score, total) {
     if (!qualifies(id, score, total)) return false;
     const data = read();
+    const first = data[id] !== true;
     data[id] = true;
-    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
-    catch (_) { return false; } // Still show the earned badge in the quiz.
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch (_) { return false; }
+    if(first){
+      try{const parsed=JSON.parse(localStorage.getItem(META_KEY)||'{}');const meta=parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{};meta[id]=Date.now();localStorage.setItem(META_KEY,JSON.stringify(meta));}catch(_){}
+      celebrate(id);
+    }
+    return true; // Still show the earned badge in the quiz.
   }
   window.EduLabBadges = Object.freeze({ unlocked, award, qualifies, showRetry });
 

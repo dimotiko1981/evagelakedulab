@@ -164,6 +164,8 @@
       if (!card || !visual) return;
       card.classList.toggle('earned', earned);
       visual.classList.toggle('locked', !earned);
+      const img = visual.querySelector('img[data-front]');
+      if(img){const level=card.dataset.level; const back='../assets/images/cards/mystery-'+({1:'bronze',2:'silver',3:'gold'}[level])+'.webp'; const src=earned?img.dataset.front:back; if(img.getAttribute('src')!==src)img.setAttribute('src',src); img.alt=earned?'Συλλεκτική κάρτα '+cfg.name:'Κλειδωμένη κάρτα '+cfg.name+' LEVEL '+level;}
       if (status) status.textContent = earned ? cfg.earnedLabel : cfg.lockedLabel;
       const stateBadge = stateLabel || card.querySelector('.slot-state');
       if (stateBadge) {
@@ -178,15 +180,17 @@
 
     // Derive the collection target from the actual album slots, not the
     // fixed badge registry. New projects add slots automatically.
-    // A slot represents one card to collect, even while its artwork/quiz
-    // is being prepared. Earned badges retain their existing local storage.
-    const totalSlots = grid.querySelectorAll('.slot[data-project-id]').length;
-    const collected = grid.querySelectorAll('.slot.earned[data-project-id]').length;
+    // Count currently obtainable cards; future slots remain visible but are excluded.
+    // Earned badges retain their existing local storage.
+    const totalSlots = grid.querySelectorAll('.slot[data-project-id]:not(.slot-coming)').length;
+    const collected = grid.querySelectorAll('.slot.earned[data-project-id]:not(.slot-coming)').length;
     $('collection-count').textContent = collected + ' / ' + totalSlots + ' κάρτες προς συλλογή';
     $('album-earned').textContent = String(collected);
     progress.style.width = (totalSlots ? collected / totalSlots * 100 : 0) + '%';
     track.setAttribute('aria-valuenow', String(collected));
     track.setAttribute('aria-valuemax', String(totalSlots));
+    $('album-project-count').textContent=String(totalSlots);
+    document.dispatchEvent(new Event('edulab:album-updated'));
   }
 
   const shield = '<svg class="placeholder-shield" aria-hidden="true" viewBox="0 0 128 154"><path d="M64 5 115 26 111 96 64 148 17 96 13 26Z"></path><path d="M64 15 105 32 102 93 64 136 26 93 23 32Z"></path><path d="M37 64h54m-27-26v52"></path></svg>';
@@ -211,7 +215,6 @@
       const slotNum = el.querySelector('.slot-num');
       if (slotNum) slotNum.textContent = String(i+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
     });
-    $('album-project-count').textContent = String(total).padStart(2,'0');
     $('album-slot-count').textContent = String(total).padStart(2,'0');
   }
 
