@@ -1,16 +1,16 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Ηλεκτρικό Scooter — Drive Cycle | EVAGELAK CODING LAB</title><link id="poster" rel="preload" as="image" fetchpriority="high" href="art/preview.webp?v=sunset1"><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="challenge.css?v=sunset1"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Ηλεκτρικό Scooter — Drive Cycle | EVAGELAK CODING LAB</title><link id="poster" rel="preload" as="image" fetchpriority="high" href="art/preview.webp?v=wedoloop2"><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="challenge.css?v=wedoloop2"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
 <main id="scooter" class="wrap">
 
   <section id="intro" aria-labelledby="lab-title">
     <div id="showcase">
-      <canvas id="lab" width="1760" height="880" role="img" aria-label="Το ηλεκτρικό Scooter κινείται στην παραλία και σταματά σε τρία σημεία στο ηλιοβασίλεμα."></canvas><button type="button" id="demo-motion" aria-label="Παύση κίνησης" title="Παύση κίνησης">Ⅱ</button>
+      <canvas id="lab" width="1760" height="880" role="img" aria-label="Η κίνηση του ηλεκτρικού Scooter στην παραλία εξαρτάται από τις εντολές του κινητήρα."></canvas><span id="demo-phase" aria-hidden="true">Στάση · 2″</span><button type="button" id="demo-motion" aria-label="Παύση κίνησης" title="Παύση κίνησης">Ⅱ</button>
     </div>
     <div class="intro-text">
       <div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 2</div>
       <h1 id="lab-title">Ηλεκτρικό Scooter<em lang="en">Drive Cycle</em></h1>
-      <p>Το Scooter σταματά για 2 δευτερόλεπτα. Προλαβαίνεις να το φωτογραφίσεις;</p>
+      <p>Κάνε το Scooter να κινείται για 3 δευτερόλεπτα, να σταματά για 2 και να ξεκινά ξανά.</p>
       <div class="button-row">
-        <button class="gold" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Παίξε τώρα</button>
+        <button class="gold" id="begin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Παίξε τώρα</button>
         <button class="ghost" data-guide>Η κατασκευή</button>
       </div>
     </div>
@@ -33,8 +33,8 @@
 
   <section class="mission" id="build" aria-labelledby="title-build">
     <div class="mission-top">
-      <div><h2 id="title-build">Φτιάξε το πρόγραμμα του Scooter</h2>
-      <p>Διάλεξε τα μπλοκ με τη σωστή σειρά. Ρύθμισε την ισχύ στο <b>8</b> και κάνε το Scooter να κινείται για <b>3 δευτ.</b> και να σταματά για <b>2 δευτ.</b></p></div>
+      <div><h2 id="title-build">Βάλε τις εντολές στη σειρά</h2>
+      <p>Ξεκίνα τον κινητήρα, όρισε τη φορά του και βάλε μια αναμονή πριν και μία μετά τη στάση. Τις τιμές θα τις συμπληρώσεις στην επόμενη αποστολή.</p></div>
       <button class="soft" data-guide="code">Δες το πρόγραμμα ↗</button>
     </div>
     <div class="workspace">
@@ -54,74 +54,60 @@
     </div>
   </section>
   <section id="simulate" aria-labelledby="title-simulate" hidden>
-    <div class="brief"><div><h2 id="title-simulate">Βόλτα στο ηλιοβασίλεμα</h2>
-      <p>Φωτογράφισε το Scooter στον φάρο, στο ιστιοφόρο και στον ανεμόμυλο. Πάτησε <b>μόνο όταν σταματά.</b></p></div>
-      <button data-guide="code" class="soft">Δες το πρόγραμμα ↗</button></div>
+    <div class="brief">
+      <div><h2 id="title-simulate">Ρύθμισε τον κινητήρα</h2>
+      <p>Βάλε ισχύ <b>8</b>. Το Scooter πρέπει να κινείται για <b>3 δευτ.</b>, να μένει ακίνητο για <b>2 δευτ.</b> και να ξεκινά ξανά μόνο του.</p></div>
+      <button data-guide="code" class="soft">Δες το πρόγραμμα ↗</button>
+    </div>
+  </section>
+  <section id="debug" aria-labelledby="title-debug" hidden>
+    <div class="brief">
+      <div><h2 id="title-debug">Γιατί δεν σταματά το Scooter;</h2>
+      <p>Οι χρόνοι είναι σωστοί. Δοκίμασε τον κώδικα και μετακίνησε το μπλοκ <b>Στάση</b> ώστε οι ρόδες να μένουν ακίνητες για <b>2 δευτ.</b> σε κάθε κύκλο.</p></div>
+      <button data-guide="code" class="soft">Δες το πρόγραμμα ↗</button>
+    </div>
+  </section>
+  <div id="workbench" hidden>
     <div id="console">
       <div id="dashboard">
-        <div class="scores">
-           <div><small>ΣΤΟΧΟΣ</small><strong id="landmark">Φάρος</strong></div>
-           <div><small>ΦΩΤΟΓΡΑΦΙΕΣ</small><strong id="count">0 / 3</strong></div>
+        <div class="telemetry">
+          <div class="motor"><i></i><strong id="phase" role="status">Σε αναμονή</strong></div>
+          <div id="seconds" aria-hidden="true">0,0″</div>
+          <span id="lap">Κύκλος 1</span>
            <button type="button" id="sound" aria-label="Ήχος" aria-pressed="true" title="Απενεργοποίηση ήχου">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></g></svg>
           </button>
         </div>
-        <div id="scene">
-          <div id="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div id="flash" aria-hidden="true"></div>
-          <div id="paused" hidden>Παύση</div>
-        </div>
-        <div class="times">
-          <div id="moving"><span>Κίνηση <b>3 δευτ.</b></span><i></i></div>
-          <div id="stationary"><span>Στάση <b>2 δευτ.</b></span><i></i></div>
+        <div id="scene"><div id="paused" hidden>Παύση δοκιμής</div></div>
+        <div id="trace">
+          <div id="trace-a"><div><span>1η αναμονή</span><b>―</b></div><i></i></div>
+          <div id="trace-b"><div><span>2η αναμονή</span><b>―</b></div><i></i></div>
         </div>
       </div>
-      <aside class="controller">
-        <div class="live" role="status">
-          <div class="clock"><i></i><span id="phase">Ετοιμάσου</span><strong id="seconds" aria-hidden="true"></strong></div>
-          <p id="sim-note">Περίμενε να σταματήσουν οι ρόδες και πάτησε για φωτογραφία.</p>
+      <aside class="controller" aria-label="Δοκιμή προγράμματος">
+        <div class="code-head"><h3 id="listing">Το πρόγραμμά μου</h3><span>↻ Για πάντα</span></div>
+        <div class="strip-wrap">
+          <div id="ribbon" role="group" aria-labelledby="listing"></div>
+          <div class="param-labels"><span>Ισχύς</span><span>1η αναμονή</span><span>2η αναμονή</span></div>
         </div>
-        <button id="pad" aria-keyshortcuts="Space">
-          <svg class="camera" aria-hidden="true" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 7h5l2-4h8l2 4h5q3 0 3 3v12q0 3-3 3H5q-3 0-3-3V10q0-3 3-3Z"/><circle cx="16" cy="15.5" r="5.6"/><path d="M24 11h3"/></svg>
-          <span id="action">Ξεκίνα τη βόλτα</span>
-        </button>
-        <div class="controls"><button id="pause" disabled>Ⅱ Παύση</button><button id="restart">↺ Από την αρχή</button></div>
-        <div class="gallery">
-          <h3>Οι φωτογραφίες μου</h3>
-          <div id="snaps">
-            <button disabled><span></span>Φάρος</button><button disabled><span></span>Ιστιοφόρο</button><button disabled><span></span>Ανεμόμυλος</button>
-          </div>
+        <div class="adjust-stop" id="adjust" hidden>
+          <button id="left" aria-label="Μετακίνησε τη Στάση μία θέση αριστερά">←</button>
+          <strong>Μετακίνησε τη Στάση</strong>
+          <button id="right" aria-label="Μετακίνησε τη Στάση μία θέση δεξιά">→</button>
         </div>
+        <div class="advice" id="feedback" role="status">
+          <strong id="note-title">Συμπλήρωσε τα τρία πεδία</strong>
+          <p id="sim-note">Οι κλεψύδρες μετρούν δευτερόλεπτα.</p>
+        </div>
+        <div class="run-buttons">
+          <button id="pad" class="gold" aria-keyshortcuts="Space">▶ Εκτέλεση</button>
+          <button id="restart" class="ghost">↺ Επαναφορά</button>
+        </div>
+        <button id="proceed" hidden>Συνέχεια →</button>
       </aside>
     </div>
-    <div class="sim-foot"><span>Πάτησε το κουμπί, άγγιξε τη σκηνή ή πάτησε <kbd>Space</kbd>. Αν χάσεις μια στάση, θα την ξαναβρείς στον επόμενο γύρο.</span><button class="soft" data-guide>Η κατασκευή</button></div>
-  </section>
-  <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
-    <div class="mission-top"><div><h2 id="title-debug">Γιατί αργεί να ξαναξεκινήσει;</h2>
-      <p>Ο κύκλος πρέπει να κρατά <b>5 δευτερόλεπτα</b>. Το Scooter κινείται σωστά για 3 δευτερόλεπτα, αλλά μένει σταματημένο για πολύ. Πάτησε το λάθος μπλοκ.</p></div>
-      <button class="soft" data-guide="code">Δες το πρόγραμμα ↗</button></div>
-    <div class="debug-grid">
-      <div class="lab code">
-        <div class="bin-heading"><h3 id="debug-label">Το πρόγραμμα για έλεγχο</h3></div>
-        <div class="order" id="review"></div>
-        <div class="under-brace"><span>Μέσα στην επανάληψη</span></div>
-      </div>
-      <div class="fix">
-        <div id="intro-fix">
-          <h3 id="total">Ο κύκλος διαρκεί 7 δευτ.</h3>
-          <div id="cycle" aria-hidden="true"><span>3″ κίνηση</span><span>4″ στάση</span></div>
-          <p id="why">Ποια κλεψύδρα μετρά τον χρόνο <b>μετά</b> τη στάση του κινητήρα;</p>
-        </div>
-        <div id="fix-panel" hidden><h3 id="choose-title">Πόσο πρέπει να περιμένει πριν ξεκινήσει ξανά;</h3><div id="options"></div></div>
-      </div>
-    </div>
-    <div class="foot-actions"><p class="message" id="debug-msg" role="status">Βρες την εντολή που μεγαλώνει τη στάση.</p><div class="button-row"><button id="again" class="soft">↺ Από την αρχή</button><button id="finish" class="gold" hidden>Συνέχεια →</button></div></div>
-  </section>
-  <dialog id="picture" aria-labelledby="picture-title">
-    <div class="dialog-top"><h2 id="picture-title">Η φωτογραφία μου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
-    <img id="photo-large" alt="Το Scooter σε μια στάση της διαδρομής" width="1100" height="550">
-    <div class="picture-bottom"><strong lang="en">Sunset Ride</strong><a class="primary" id="save-photo" download>Λήψη φωτογραφίας ↓</a></div>
-  </dialog>
+    <div class="sim-foot"><span>Η κλεψύδρα κρατά τον κινητήρα στην ίδια κατάσταση μέχρι να περάσει ο χρόνος. Παρατήρησε τις ρόδες και το μπλοκ που φωτίζεται.</span><button class="soft" data-guide="code">Δες το πρόγραμμα ↗</button></div>
+  </div>
   <p id="save-note" hidden role="status">Η πρόοδος κρατιέται μόνο όσο αυτή η σελίδα είναι ανοιχτή. Μπορείς να κατεβάσεις την κάρτα μόλις την κερδίσεις.</p>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-top"><h2 id="guide-title">Ηλεκτρικό Scooter · LEGO WeDo 2.0</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
@@ -132,9 +118,9 @@
       <p>Ο κινητήρας γυρίζει τα γρανάζια και η κίνηση φτάνει στους τροχούς. Το Scooter σταματά με εντολή του προγράμματος. Δεν χρειάζεται αισθητήρα.</p>
       <a class="soft" id="workshop" href="../../../../workshops/2026-2027/08-electric-scooter/index.html">Δες την κατασκευή →</a>
       <div class="program-title"><h3>Πρόγραμμα WeDo 2.0</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
-      <div id="scroll-code" tabindex="0" role="region" aria-label="Πρόγραμμα του Scooter"><img loading="lazy" width="2048" height="682" src="../../../../workshops/2026-2027/08-electric-scooter/program.webp" alt="Έναρξη. Επανάλαβε για πάντα. Ισχύς 8, φορά περιστροφής, αναμονή 3 δευτερόλεπτα, στάση κινητήρα, αναμονή 2 δευτερόλεπτα."></div>
+      <div id="scroll-code" tabindex="0" role="region" aria-label="Πρόγραμμα του Scooter"><img width="2048" height="682" src="../../../../workshops/2026-2027/08-electric-scooter/program.webp" alt="Έναρξη. Επανάλαβε για πάντα. Ισχύς 8, φορά περιστροφής, αναμονή 3 δευτερόλεπτα, στάση κινητήρα, αναμονή 2 δευτερόλεπτα."></div>
       <p>Και οι δύο κλεψύδρες σημαίνουν <b>αναμονή</b>. Στην πρώτη ο κινητήρας δουλεύει για <b>3 δευτερόλεπτα</b>. Στη δεύτερη έχει ήδη σταματήσει και περιμένει για <b>2 δευτερόλεπτα</b>. Ο ίδιος κύκλος επαναλαμβάνεται κάθε 5 δευτερόλεπτα.</p>
-      <p>Η φωτογράφιση είναι μέρος του παιχνιδιού. Το κουμπί αποθηκεύει την εικόνα της σκηνής χωρίς να χρησιμοποιεί την κάμερα της συσκευής.</p>
+      <p>Η ισχύς αλλάζει την ταχύτητα της προσομοίωσης. Οι αναμονές ορίζουν τη διάρκεια. Η απόσταση που διανύει το μοντέλο στην οθόνη είναι ενδεικτική.</p>
     </div>
   </dialog>
   <dialog id="prize" aria-labelledby="prize-title">
@@ -153,13 +139,13 @@
   <dialog id="road" aria-labelledby="road-title"><div class="dialog-top"><h2 id="road-title">Ασημένια κάρτα · LEVEL 2</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
     <div class="road-body"><p>Κέρδισε την κάρτα του Scooter ολοκληρώνοντας και τις 3 αποστολές.</p>
       <button data-go="build"><b>01</b> Φτιάξε το πρόγραμμα <span></span></button>
-      <button data-go="simulate"><b>02</b> Φωτογράφισε τις στάσεις <span></span></button>
-      <button data-go="debug"><b>03</b> Διόρθωσε τον χρόνο <span></span></button>
+      <button data-go="simulate"><b>02</b> Ρύθμισε ισχύ και χρόνους <span></span></button>
+      <button data-go="debug"><b>03</b> Μετακίνησε τη Στάση <span></span></button>
     </div>
   </dialog>
 </main>
 <footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
-<script src="../../../../assets/js/badges.js?v=sunset1"></script>
-<script src="lab.js?v=sunset1"></script>
-<script src="challenge.js?v=sunset1"></script>
+<script src="../../../../assets/js/badges.js?v=wedoloop2"></script>
+<script src="lab.js?v=wedoloop2"></script>
+<script src="challenge.js?v=wedoloop2"></script>
 </body></html>

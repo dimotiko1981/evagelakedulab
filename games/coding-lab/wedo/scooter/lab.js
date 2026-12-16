@@ -1,5 +1,4 @@
-/* Sunset Ride. Each stop lasts two seconds. The turntable views and the
-   wheel poses are renders of the same three-dimensional scooter. */
+/* Drive Cycle · the same scooter is rendered for every program. */
 (function(){
 'use strict';
 const {sin,cos,PI,max,min,exp,floor,round}=Math;
@@ -92,15 +91,14 @@ window.ScooterScene=(canvas,url)=>{
   }
   return wheelCanvas;
  }
- function model(t,leg,d,still){
-  const stopped=t>=3;
+ function model(leg,d,still,stopped,orbit){
   const amplitude=[24,36,-22][mod(leg,3)];
-  const arc=still?0:clamp((t-3)/2);
+  const arc=still?0:orbit;
   let angle=42+2*round(amplitude*sin(PI*arc)**2/2);
   const sprite=floor((angle-20)/2),sheet=img['view'+floor(sprite/15)];
   if(!sheet)angle=42;
   const a=angle*PI/180,cs=cos(a),sn=sin(a);
-  const X=555+(still?0:18*cos(d*turn)-18),Y=31+(stopped||still?0:.72*sin(d*75)*sin(PI*t/3));
+  const X=555+(still?0:18*cos(d*turn)-18),Y=31+(stopped||still?0:.72*sin(d*turn*12)*sin(PI*d));
   c.save();c.translate(X,Y);
   const project=(x,y,p)=>[x*cs+p*sn,y+5+.13917*(p*cs-x*sn)];
   const front=project(-191,455,0),rear=project(185,455,44);
@@ -109,7 +107,7 @@ window.ScooterScene=(canvas,url)=>{
   for(let p of [front,rear,project(185,455,-44)]){
    glow(p[0],p[1]-1,44,8,'#0a0117ff','#10051b00','#0a041ac3');
   }
-  if(angle===42)c.drawImage(wheels(stopped||still?0:mod(round(d*5*96),12)),-260,0,520,496);
+  if(angle===42)c.drawImage(wheels(still?0:mod(round(d*5*96),12)),-260,0,520,496);
   else {
    const n=sprite%15;
    c.drawImage(sheet,(n%5)*650,floor(n/5)*620,650,620,-260,0,520,496);
@@ -121,14 +119,11 @@ window.ScooterScene=(canvas,url)=>{
   glow(143,155,192,185,'#ff8e311e','#ffbd2500');
   c.restore();
  }
- function draw(leg,t,clock,still=false){
+ function draw(distance,clock,moving,still=false,orbit=0){
   if(!ready)return;
-  // A short acceleration and coast keep tyre travel tied to the road.
-  const k=.09,phase=clamp(t/3);
-  let d=phase<k?phase*phase/(2*k):phase>1-k?1-k-(1-phase)**2/(2*k):phase-k/2;
-  d=still?(phase>=1?1:0):clamp(d/(1-k));
-  coast(d,still?0:clock,leg,still);
-  model(t,leg,d,still);
+  const leg=floor(distance),fraction=distance-leg;
+  coast(fraction,still?0:clock,leg,still);
+  model(leg,fraction,still,!moving,orbit);
  }
  return {loaded,additional,resize,draw};
 };

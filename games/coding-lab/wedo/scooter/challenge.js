@@ -74,7 +74,7 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const canvas=$('lab'),scene=window.ScooterScene(canvas,src);
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-  let ready=false,visible=true,activeFrame=0,lastTime=null,tab='build',demo=3.45,demoPaused=motion.matches;
+  let ready=false,visible=true,activeFrame=0,lastTime=null,tab='build',demo=0,demoPaused=motion.matches;
   let audio=null,sound=load(key+'-sound',true)!==false;
   function enableAudio(){
     if(!sound)return;
@@ -101,22 +101,21 @@
     if(sound){enableAudio();audio?.resume().catch(()=>{});tone(740,.19)}else audio?.suspend().catch(()=>{});
   };
 
-  // Inside the same forever loop as the workshop program.
-  const order=['power','this','wait3','off','wait2'];
-  const names={power:'Ισχύς 8',this:'Φορά',off:'Στάση'};
-  const description=id=>names[id]||('Αναμονή '+id.slice(4)+' δευτ.');
-  const hints=['Πρώτα ρύθμισε την ισχύ του κινητήρα στο 8.','Διάλεξε τη φορά περιστροφής μετά την ισχύ.','Οι ρόδες πρέπει να γυρίζουν για 3 δευτερόλεπτα.','Μετά την κίνηση πρέπει να σταματήσεις τον κινητήρα.','Με τον κινητήρα σβηστό περίμενε για 2 δευτερόλεπτα.'];
+  // Phase 1. The two empty wait blocks are interchangeable.
+  const sourceOrder=['power','this','waitA','off','waitB'];
+  const names={power:'Ισχύς',this:'Φορά',off:'Στάση',wait:'Αναμονή'};
+  const kind=id=>id.startsWith('wait')?'wait':id;
+  const hints=['Πρώτα ρύθμισε την ισχύ του κινητήρα.','Μετά την ισχύ βάλε τη φορά περιστροφής.','Άφησε τον κινητήρα να δουλέψει όσο περιμένει η πρώτη κλεψύδρα.','Πριν από τη δεύτερη αναμονή πρέπει να σταματήσεις τον κινητήρα.','Τώρα άφησε τον κινητήρα σβηστό για λίγο.'];
   function piece(id){
-    const type=id.startsWith('wait')?'wait':id;
-    const block=label('span','');block.className='piece '+type;
-    const icon=label('span','');icon.className='symbol';
+    const type=kind(id),block=label('span',''),icon=label('span','');
+    block.className='piece '+type;icon.className='symbol';
     const img=new Image();img.src=src('blocks/'+type+'.webp');img.alt='';img.draggable=false;icon.append(img);
-    if(type==='power'||type==='wait')icon.append(label('b',type==='power'?'8':id.slice(4)));
-    block.append(icon,label('span',names[id]||id.slice(4)+' δευτ.'));
+    if(type==='power'||type==='wait')icon.append(label('b','?'));
+    block.append(icon,label('span',names[type]));
     return block;
   }
   let sequence=[],fixed=false;
-  const slots=order.map((_,i)=>{
+  const slots=sourceOrder.map((_,i)=>{
     const node=button('slot-btn',()=>remove(i));node.dataset.slot=i;$('slots').append(node);return node;
   });
   const clickSound=()=>{enableAudio();tone(529,.092,0,.026,718)};
@@ -128,7 +127,7 @@
       const id=sequence[i];
       s.className='slot-btn '+(id?(fixed?'filled good':'filled'):i===sequence.length?'current':'');
       s.replaceChildren(id?piece(id):label('span',String(i+1)));
-      s.setAttribute('aria-label','Θέση '+(i+1)+(id?', '+description(id)+(fixed?'':', πάτησε για αφαίρεση'):', κενή'));
+      s.setAttribute('aria-label','Θέση '+(i+1)+(id?', '+names[kind(id)]+(fixed?'':', πάτησε για αφαίρεση'):', κενή'));
       s.disabled=!id||fixed;
     });
     $('amount').textContent=sequence.length+'/5';
@@ -144,219 +143,273 @@
   }
   function setupBuild(){
     sequence=[];fixed=false;$('pool').replaceChildren();
-    for(const id of shuffle(order)){
+    const pool=shuffle(sourceOrder);
+    if(pool.every((id,i)=>kind(id)===kind(sourceOrder[i])))pool.unshift(pool.pop());
+    for(const id of pool){
       const el=button('block-choice',()=>{
         if(sequence.includes(id)||fixed)return;
         clickSound();sequence.push(id);refreshBuild();
-        message('build',sequence.length===5?'Πάτησε «Έλεγχος» για να δοκιμάσεις τη σειρά.':'Πάτησε ένα τοποθετημένο μπλοκ για να το αφαιρέσεις.');
+        message('build',sequence.length===5?'Πάτησε «Έλεγχος» για να δεις αν η σειρά είναι σωστή.':'Πάτησε ένα τοποθετημένο μπλοκ για να το αφαιρέσεις.');
         if(sequence.length===5)$('check').focus({preventScroll:true});
       });
-      el.dataset.block=id;el.setAttribute('aria-label',description(id));el.append(piece(id));$('pool').append(el);
+      el.dataset.block=id;el.setAttribute('aria-label',names[kind(id)]);el.append(piece(id));$('pool').append(el);
     }
     message('build',hints[0]);refreshBuild();
   }
-  function nextText(){return done.size===3?'Δες την κάρτα':'Συνέχεια →'}
   $('check').onclick=()=>{
     if(sequence.length!==5)return;
-    const bad=order.findIndex((id,i)=>sequence[i]!==id);
+    const bad=sourceOrder.findIndex((id,i)=>kind(id)!==kind(sequence[i]));
     if(bad!==-1){
       nope();slots.forEach((s,i)=>s.classList.toggle('bad',i===bad));
       message('build',hints[bad]+' Αφαίρεσε το κόκκινο μπλοκ.','bad');
       slots[bad].focus({preventScroll:true});return;
     }
+    let n=0;
+    labOrder=sequence.map(id=>kind(id)==='wait'?(n++===0?'waitA':'waitB'):id);
     fixed=true;refreshBuild();cheer();
-    message('build','Σωστά! Το Scooter κινείται για 3 δευτ., σταματά για 2 και ξεκινά ξανά.','good');
-    finish('build');$('try').textContent=nextText();
+    message('build','Σωστά! Η πρώτη αναμονή μπαίνει πριν από τη στάση και η δεύτερη μετά.','good');
+    finish('build');$('try').textContent=done.size===3?'Δες την κάρτα':'Συνέχεια →';
     if(!$('prize').open)$('try').focus({preventScroll:true});
   };
   $('clear').onclick=setupBuild;$('try').onclick=next;
-  // Debug the wait that happens when the motor is off.
-  let found=false,corrected=false;
-  function setupDebug(){
-    found=corrected=false;
-    $('review').replaceChildren();$('options').replaceChildren();
-    $('intro-fix').hidden=false;$('fix-panel').hidden=true;$('finish').hidden=true;
-    $('total').textContent='Ο κύκλος διαρκεί 7 δευτ.';
-    $('cycle').lastElementChild.textContent='4″ στάση';$('cycle').classList.remove('correct');
-    $('why').textContent='Ποια κλεψύδρα μετρά τον χρόνο μετά τη στάση του κινητήρα;';
-    message('debug','Βρες την εντολή που μεγαλώνει τη στάση.');
-    for(const [i,id] of ['power','this','wait3','off','wait4'].entries()){
-      const el=button('bug-row',()=>{
-        if(found)return;
-        all('.bug-row').forEach(s=>s.classList.remove('bad'));
-        if(i!==4){
-          nope();el.classList.add('bad');
-          message('debug',['Η ισχύς είναι σωστή. Έλεγξε τον χρόνο που μένει ακίνητο το Scooter.','Η φορά είναι σωστή. Έλεγξε τις δύο αναμονές.','Αυτή η αναμονή κρατά τις ρόδες σε κίνηση. Τι γίνεται μετά τη στάση;','Η εντολή σταματά τον κινητήρα. Ποιο μπλοκ καθορίζει για πόσο;'][i],'bad');
-          return;
-        }
-        clickSound();found=true;el.classList.add('selected');
-        $('intro-fix').hidden=true;$('fix-panel').hidden=false;
-        message('debug','Σωστό μπλοκ! Πόσα δευτερόλεπτα λείπουν από τα 3 για να φτάσεις τα 5;','good');
-        $('options').firstElementChild.focus({preventScroll:true});
-      });
-      el.dataset.item=id;el.setAttribute('aria-label',description(id));el.append(piece(id));$('review').append(el);
+  // There is no sensor or timed input. Only wait consumes program time.
+  // Power starts the motor, "this" selects the direction and off stops it.
+  // Compile the actual sequence into intervals, recording motor state at
+  // each wait. Re-entering the loop executes its first instructions at once.
+  const reference={power:8,waitA:3,waitB:2};
+  let labOrder=sourceOrder.slice(),offIndex=4;
+  const fields={power:'',waitA:'',waitB:''};
+  function compile(order,values){
+    const intervals=[];
+    let speed=0,running=false,direction=1,time=0,distance=0;
+    for(const id of order){
+      if(id==='power'){speed=Number(values.power);running=speed>0}
+      else if(id==='this')direction=1;
+      else if(id==='off')running=false;
+      else {
+        const duration=Number(values[id]);
+        const rate=running?direction*speed/(reference.power*reference.waitA):0;
+        intervals.push({id,duration,start:time,until:time+duration,running,rate,distance});
+        time+=duration;distance+=duration*rate;
+      }
     }
-    for(const time of [1,2,5]){
-      const option=button('fix-btn',()=>{
-        if(!found||corrected)return;
-        all('#options button').forEach(v=>v.classList.remove('bad'));
-        if(time!==2){
-          nope();option.classList.add('bad');
-          message('debug','Με αυτόν τον χρόνο ο κύκλος διαρκεί '+(time+3)+' δευτ. Ο στόχος είναι 5.','bad');return;
+    return {intervals,time,distance,power:speed};
+  }
+  function sample(program,elapsed){
+    const loops=Math.floor(elapsed/program.time),t=elapsed-loops*program.time;
+    const section=program.intervals.find(s=>t<s.until)||program.intervals[0];
+    const local=t-section.start;
+    return {loops,t,section,local,left:section.duration-local,
+      distance:loops*program.distance+section.distance+local*section.rate};
+  }
+  function meetsGoal(p){
+    const [a,b]=p.intervals;
+    return p.power===reference.power&&a.running&&!b.running&&a.duration===reference.waitA&&b.duration===reference.waitB;
+  }
+  const demoProgram=compile(sourceOrder,reference);
+  let state='idle',clock=0,program=null,snapshot=null,completed=false,lastPaint=-1,fallback=false;
+  const playing=()=>state==='running';
+  const testing=()=>tab==='simulate'||tab==='debug';
+  const orderNow=()=>{
+    if(tab!=='debug')return labOrder;
+    const items=sourceOrder.filter(id=>id!=='off');
+    items.splice(offIndex,0,'off');return items;
+  };
+  const valuesNow=()=>tab==='debug'?reference:fields;
+  const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
+  function note(title,body,style=''){
+    $('feedback').dataset.tone=style;put('note-title',title);put('sim-note',body);
+  }
+  const inputs={power:'Ισχύς κινητήρα',waitA:'1η αναμονή σε δευτερόλεπτα',waitB:'2η αναμονή σε δευτερόλεπτα'};
+  // The program strip uses the very same blocks as the workshop image.
+  // Sprite coordinates are measured on the 730 × 243 reference view.
+  const crop={start:[21,128],power:[149,91],this:[240,90],wait:[330,91],off:[421,91],repeat:[603,106]};
+  const art=document.querySelector('#scroll-code img').src;
+  function paintStrip(){
+    const edit=tab==='simulate',ribbon=$('ribbon');
+    ribbon.replaceChildren();
+    for(const id of ['start',...orderNow(),'repeat']){
+      const type=kind(id),[x,w]=crop[type],node=label('div',''),view=label('span',''),img=new Image();
+      node.className='command';node.dataset.op=id;
+      view.className='artwork';img.src=art;img.draggable=false;
+      img.alt=type==='start'?'Έναρξη':type==='repeat'?'Επανάληψη':names[type];
+      img.style.width=(730/w*100)+'%';img.style.left=(-x/w*100)+'%';img.style.top=(-39/120*100)+'%';
+      view.append(img);node.append(view);
+      if(inputs[id]){
+        if(edit){
+          const field=document.createElement('select');field.id='value-'+id;
+          field.setAttribute('aria-label',inputs[id]);
+          field.add(new Option('?',''));
+          const max=id==='power'?10:5;
+          for(let n=1;n<=max;n++)field.add(new Option(String(n),String(n)));
+          field.value=fields[id];field.className='socket';
+          field.onchange=()=>{
+            fields[id]=field.value;field.classList.remove('invalid');clickSound();resetRun();
+          };
+          node.append(field);
+        }else{
+          const value=label('b',String(reference[id]));value.className='socket';
+          value.setAttribute('aria-label',inputs[id]+' '+reference[id]);node.append(value);
         }
-        corrected=true;cheer();
-        const el=$('review').lastElementChild;
-        el.replaceChildren(piece('wait2'));el.className='bug-row good';
-        el.setAttribute('aria-label',description('wait2'));el.dataset.item='wait2';
-        all('.bug-row').forEach(s=>s.disabled=true);
-        $('intro-fix').hidden=false;$('fix-panel').hidden=true;
-        $('total').textContent='Ο κύκλος διαρκεί 5 δευτ.';$('cycle').lastElementChild.textContent='2″ στάση';
-        $('cycle').classList.add('correct');$('why').textContent='Τώρα ο κύκλος επαναλαμβάνεται κάθε 5 δευτερόλεπτα.';
-        message('debug','Το διόρθωσες! 3 δευτ. κίνηση + 2 δευτ. στάση = 5 δευτ.','good');
-        $('finish').hidden=false;finish('debug');$('finish').textContent=nextText();
-        if(!$('prize').open)$('finish').focus({preventScroll:true});
-      });
-      option.dataset.time=time;option.append(piece('wait'+time));$('options').append(option);
+      }
+      ribbon.append(node);
+    }
+    $('adjust').hidden=edit;document.querySelector('.param-labels').hidden=!edit;
+    $('left').disabled=offIndex<=2;$('right').disabled=offIndex>=4;
+    $('console').classList.toggle('debugging',!edit);
+    put('listing',edit?'Το πρόγραμμά μου':'Βρες το λάθος');
+  }
+  function moveOff(delta){
+    const pos=clamp(offIndex+delta,2,4);
+    if(pos===offIndex)return;
+    offIndex=pos;clickSound();paintStrip();resetRun();
+    note('Δοκίμασε τη νέα σειρά','Πάτησε «Εκτέλεση» και δες πότε σταματούν οι ρόδες.');
+    const focus=$(delta<0?'left':'right');(focus.disabled?$('pad'):focus).focus({preventScroll:true});
+  }
+  $('left').onclick=()=>moveOff(-1);$('right').onclick=()=>moveOff(1);
+  function trace(){
+    const a=Number(valuesNow().waitA),b=Number(valuesNow().waitB);
+    $('trace').style.gridTemplateColumns=(a&&b?'minmax(75px,'+a+'fr) minmax(75px,'+b+'fr)':'1fr 1fr');
+    for(let i=0;i<2;i++){
+      const el=$(i?'trace-b':'trace-a'),step=program?.intervals[i];
+      const time=i?b:a;
+      el.dataset.running=step?String(step.running):'';
+      el.querySelector('span').textContent=step?(step.running?'Κίνηση':'Στάση'):(i+1)+'η αναμονή';
+      el.querySelector('b').textContent=time?time+'″':'?';
+      el.style.setProperty('--progress',0);
     }
   }
-  $('again').onclick=setupDebug;$('finish').onclick=next;
-  // Only game graphics go into a snapshot. No camera access or external requests.
-  const stops=['Φάρος','Ιστιοφόρο','Ανεμόμυλος'];
-  const places=['στον φάρο','στο ιστιοφόρο','στον ανεμόμυλο'];
-  const snapButtons=all('#snaps button');
-  let shots=[],state='idle',clock=0,leg=0,phaseTime=0,lastPaint=-1,notice='',until=0,fallback=false;
-  const playing=()=>state==='ride';
-  const collected=()=>shots.filter(Boolean).length;
-  function gallery(){
-    snapButtons.forEach((el,i)=>{
-      const photo=shots[i],frame=el.firstElementChild;
-      frame.replaceChildren();el.disabled=!photo;el.classList.toggle('taken',!!photo);
-      el.setAttribute('aria-label',(photo?'Άνοιγμα φωτογραφίας. ':'Επόμενος στόχος. ')+stops[i]);
-      if(photo){const shot=new Image();shot.src=photo;shot.alt='';frame.append(shot)}
-      else frame.append(label('b','0'+(i+1)));
-    })
+  function ui(){
+    if(!testing())return;
+    $('pad').disabled=!ready;
+    $('paused').hidden=state!=='paused';
+    const run=playing(),s=snapshot?.section;
+    put('pad',!ready?'Φόρτωση…':run?'Ⅱ Παύση':state==='paused'?'▶ Συνέχεια':'▶ Εκτέλεση');
+    put('phase',!s?'Έτοιμο':s.running?'Κίνηση':'Στάση');
+    $('dashboard').dataset.motor=!s?'idle':s.running?'on':'off';
+    put('lap','Κύκλος '+((snapshot?.loops||0)+1));
+    const reveal=completed&&$('proceed').hidden;
+    $('proceed').hidden=!completed;
+    put('proceed',done.size===3?'Δες την κάρτα →':tab==='simulate'&&!done.has('debug')?'Βρες το λάθος →':'Επόμενη αποστολή →');
+    for(const el of all('.command')){
+      const active=!!s&&el.dataset.op===s.id;
+      el.classList.toggle('active',active);
+      if(active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+    }
+    $('ribbon').dataset.motor=$('dashboard').dataset.motor;
+    if(reveal&&!document.querySelector('dialog[open]'))$('proceed').scrollIntoView({block:'nearest',behavior:'instant'});
+    if(!s){put('seconds','—');return}
+    if(completed){
+      note('Σωστά! Ο κύκλος κρατά 5 δευτ.','Μετά από 3″ κίνησης και 2″ στάσης ο κινητήρας ξεκίνησε ξανά.','good');
+      return;
+    }
+    const [first,second]=program.intervals;
+    if(snapshot.loops>0){
+      if(!first.running)note('Ο κινητήρας σβήνει αμέσως','Η Στάση προηγείται και των δύο αναμονών. Μετακίνησέ τη δεξιά.','bad');
+      else if(second.running)note('Οι ρόδες γυρίζουν και στις δύο αναμονές','Μετά τη Στάση ο κύκλος ξαναρχίζει αμέσως. Άφησε χρόνο για στάση.','bad');
+      else if(program.power!==reference.power)note('Έλεγξε την ισχύ','Έβαλες ισχύ '+program.power+'. Ο στόχος είναι 8. Η ισχύς αλλάζει την ταχύτητα.','bad');
+      else if(first.duration!==3)note('Έλεγξε την πρώτη αναμονή','Ο κινητήρας δουλεύει για '+first.duration+'″. Χρειάζεσαι 3″ κίνησης.','bad');
+      else note('Έλεγξε τη δεύτερη αναμονή','Το Scooter μένει ακίνητο για '+second.duration+'″. Χρειάζεσαι 2″ στάσης.','bad');
+      return;
+    }
+    const name=s.id==='waitA'?'1η αναμονή':'2η αναμονή';
+    note(name+' · '+s.duration+' δευτ.',s.running?
+      (s===first?'Ο κινητήρας δουλεύει με ισχύ '+program.power+'. Οι ρόδες γυρίζουν όσο περιμένει το πρόγραμμα.':'Η εντολή Στάση δεν έχει εκτελεστεί ακόμη. Οι ρόδες συνεχίζουν να γυρίζουν.'):
+      (s===first?'Εκτελέστηκε ήδη η Στάση. Ο κινητήρας είναι σβηστός από την αρχή.':'Ο κινητήρας έχει σταματήσει. Η αναμονή τον κρατά σβηστό μέχρι να αρχίσει ο επόμενος κύκλος.'));
   }
-  snapButtons.forEach((el,i)=>el.onclick=()=>{
-    if(!shots[i])return;
-    $('picture-title').textContent=stops[i]+' · Ηλεκτρικό Scooter';
-    $('photo-large').src=shots[i];$('save-photo').href=shots[i];
-    $('save-photo').download='Sunset-Ride-'+(i+1)+(shots[i].startsWith('data:image/jpeg')?'.jpg':'.webp');
-    openDialog('picture');
-  });
-  function reset(){
-    state='idle';phaseTime=clock=leg=until=0;lastTime=null;lastPaint=-1;
-    shots=[null,null,null];gallery();ui();paint();
-  }
-  function start(){
-    if(!ready)return;
-    enableAudio();tone(493,.19);tone(740,.19,.09);
-    state='ride';lastTime=performance.now();lastPaint=-1;ui();paint();kick();
+  function resetRun(){
+    state='idle';clock=0;program=null;snapshot=null;completed=false;lastTime=null;lastPaint=-1;
+    trace();ui();paint();
+    if(tab==='debug')note('Πότε εκτελείται η Στάση;','Τρέξε το πρόγραμμα και παρατήρησε τις ρόδες στη δεύτερη αναμονή.');
+    else if(Object.values(fields).every(Boolean))note('Ώρα για δοκιμή','Πάτησε «Εκτέλεση». Παρατήρησε έναν ολόκληρο κύκλο μέχρι να ξαναρχίσει.');
+    else note('Συμπλήρωσε τα τρία πεδία','Στο πράσινο μπλοκ βάλε την ισχύ και στις δύο κλεψύδρες τα δευτερόλεπτα.');
   }
   function pauseGame(){
-    if(!playing())return;state='paused';lastTime=null;ui();
-  }
-  $('restart').onclick=reset;
-  $('pause').onclick=()=>{if(playing())pauseGame();else if(state==='paused')start()};
-  function put(id,str){const el=$(id);if(el.textContent!==str)el.textContent=str}
-  function ui(){
-    const n=leg%3,over=state==='complete',stop=phaseTime>=3,ride=playing(),got=!!shots[n];
-    const canSnap=ride&&stop&&!got;
-    $('console').dataset.mode=canSnap?'capture':state;
-    $('paused').hidden=state!=='paused';
-    $('pause').disabled=!ride&&state!=='paused';
-    $('pad').disabled=!ready;
-    put('pause',state==='paused'?'▶ Συνέχεια':'Ⅱ Παύση');
-    put('count',collected()+' / 3');put('landmark',over?'Τέλος':stops[n]);
-    snapButtons.forEach((b,i)=>b.classList.toggle('target',i===n&&!over));
-    let title,action,note;
-    if(state==='idle'){
-      title='Ετοιμάσου';action=ready?'Ξεκίνα τη βόλτα':'Φόρτωση…';
-      note='Περίμενε να σταματήσουν οι ρόδες και πάτησε για φωτογραφία.';
-    }else if(over){
-      title='Τα κατάφερες!';action=nextText();
-      note='Τρεις στάσεις, τρεις φωτογραφίες! Πάτησε μια εικόνα για να τη δεις.';
-    }else if(state==='paused'){
-      title='Σε παύση';action='Συνέχισε τη βόλτα';note='Θα συνεχίσεις από το ίδιο σημείο.';
-    }else if(stop){
-      title=got?'Την έχεις!':'Στάση';action=got?'✓ Φωτογραφία':'Φωτογράφισε!';
-      note=got?'Η φωτογραφία σου είναι στη συλλογή.':'Τώρα! Το Scooter σταμάτησε '+places[n]+'.';
-    }else{
-      title='Κίνηση';action='Περίμενε…';
-      note=clock<until?notice:'Το Scooter πηγαίνει '+places[n]+'. Περίμενε να σταματήσει.';
-    }
-    put('phase',title);put('action',action);put('sim-note',note);
-    timer();
-  }
-  function timer(){
-    const t=phaseTime,stop=t>=3;
-    const rest=(Math.ceil(((stop?5:3)-t)*10)/10).toFixed(1).replace('.',',');
-    put('seconds',playing()?rest+'″':'');
-    $('moving').style.setProperty('--elapsed',String(Math.min(1,t/3)));
-    $('stationary').style.setProperty('--elapsed',String(Math.max(0,(t-3)/2)));
-  }
-  function advance(now){
-    if(lastTime===null)lastTime=now;
-    const elapsed=Math.max(0,(now-lastTime)/1000);lastTime=now;
-    if(!playing()){if(!demoPaused)demo+=Math.min(.12,elapsed);return}
-    if(elapsed>1){pauseGame();return}
-    const was=phaseTime,hadNotice=clock<until;
-    clock+=elapsed;phaseTime+=elapsed;
-    if(phaseTime>=5){
-      const missed=!shots[leg%3];phaseTime-=5;leg++;
-      if(missed){notice='Χάθηκε η στάση. Θα την ξαναβρείς στον επόμενο γύρο.';until=clock+1.6}
-      tone(325,.24,0,.032,562);ui();
-    }else if(was<3&&phaseTime>=3){
-      tone(880,.29);tone(1174,.29,.085);ui();
-    }else if(hadNotice&&clock>=until)ui();
-    else timer();
-  }
-  function tap(){
-    if(!ready||tab!=='simulate'||document.querySelector('dialog[open]'))return;
-    if(state==='complete'){next();return}
-    if(!playing()){start();return}
-    advance(performance.now());paint();
     if(!playing())return;
-    const i=leg%3;
-    if(phaseTime<3){
-      if(clock<until&&notice.startsWith('Λίγο'))return;
-      nope();notice='Λίγο νωρίς! Περίμενε να γράψει «Στάση».';until=clock+1.15;ui();return;
-    }
-    if(shots[i])return;
-    try{shots[i]=fallback?src('art/preview.webp'):canvas.toDataURL('image/jpeg',.94)}
-    catch(e){shots[i]=src('art/preview.webp')}
-    if(!motion.matches)$('flash').animate?.([{opacity:.76},{opacity:0}],{duration:225});
-    tone(1020,.061,0,.072,159,'triangle');tone(582,.068,.075,.05,129,'triangle');
-    tone(880,.23,.12);tone(1320,.31,.2,.04);
-    gallery();
-    if(collected()===3){state='complete';lastTime=null;finish('simulate')}
-    ui();
+    state='paused';lastTime=null;ui();
   }
-  $('pad').onclick=tap;
-  $('scene').onclick=()=>{if(playing()){$('pad').focus({preventScroll:true});tap()}};
+  function toggle(){
+    if(!ready||!testing())return;
+    if(playing()){pauseGame();return}
+    if(state==='idle'){
+      const missing=all('#ribbon select').filter(el=>el.value==='');
+      if(missing.length){
+        missing.forEach(el=>el.classList.add('invalid'));nope();
+        note('Λείπει τιμή','Διάλεξε έναν αριθμό σε κάθε πεδίο που έχει ερωτηματικό.','bad');
+        missing[0].focus({preventScroll:true});return;
+      }
+      program=compile(orderNow(),valuesNow());
+      clock=0;snapshot=sample(program,0);trace();
+    }
+    enableAudio();tone(622,.12,0,.034,788);
+    state='running';lastTime=performance.now();lastPaint=-1;ui();meter();paint();kick();
+  }
+  function meter(){
+    const {section,left,t}=snapshot;
+    put('seconds',(Math.ceil(left*10)/10).toFixed(1).replace('.',',')+'″');
+    for(const [i,s] of program.intervals.entries()){
+      const elapsed=clamp((t-s.start)/s.duration,0,1);
+      const track=$(i?'trace-b':'trace-a');
+      track.classList.toggle('current',s===section);
+      track.style.setProperty('--progress',elapsed.toFixed(3));
+    }
+  }
+  function runTo(elapsed){
+    const previous=snapshot;clock=elapsed;snapshot=sample(program,clock);
+    if(previous.section!==snapshot.section||previous.loops!==snapshot.loops){
+      if(!completed&&snapshot.loops>=1&&meetsGoal(program)){
+        completed=true;cheer();finish(tab);
+      }else if(!completed&&snapshot.loops===1&&!previous.loops)nope();
+      else if(!completed)tone(snapshot.section.running?704:408,.13,0,.025);
+      ui();
+    }
+    meter();
+  }
+  $('pad').onclick=toggle;
+  $('restart').onclick=()=>{
+    if(tab==='debug'){offIndex=4;paintStrip()}
+    else {for(const id of Object.keys(fields))fields[id]='';paintStrip()}
+    resetRun();
+  };
+  $('proceed').onclick=()=>tab==='simulate'&&!done.has('debug')?show('debug'):next();
+  $('begin').onclick=()=>show(firstMissing()||'simulate');
   document.addEventListener('keydown',e=>{
-    if(tab!=='simulate'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(!testing()||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.code==='Escape'){pauseGame();return}
-    if(e.code!=='Space'||(e.target.closest?.('button,a')&&e.target!==$('pad')&&!$('pad').contains(e.target)))return;
-    e.preventDefault();if(!e.repeat)tap();
+    if(e.code!=='Space'||e.target.closest?.('button,a,select,input'))return;
+    e.preventDefault();if(!e.repeat)toggle();
   });
   function paint(){
     if(!ready||fallback)return;
-    if(tab==='simulate')scene.draw(leg,phaseTime,clock,motion.matches);
-    else scene.draw(Math.floor(demo/5),demo%5,demo,motion.matches);
+    if(testing()){
+      // No compensating slide to a marker. A slower motor really covers less
+      // ground. Distance is frozen for the entire off interval.
+      const moving=snapshot?.section.running||false;
+      const distance=motion.matches&&moving?snapshot.distance-snapshot.local*snapshot.section.rate:snapshot?.distance||0;
+      scene.draw(distance,clock,moving,motion.matches);
+    }else{
+      const s=sample(demoProgram,demo);
+      scene.draw(s.distance,demo,s.section.running,motion.matches,s.section.running?0:s.local/s.section.duration);
+      put('demo-phase',s.section.running?'Κίνηση · 3″':'Στάση · 2″');
+    }
   }
   function frame(now){
     activeFrame=0;
-    if(document.hidden||document.querySelector('dialog[open]')||(tab==='simulate'?!playing():(!visible||demoPaused)))return;
+    if(document.hidden||document.querySelector('dialog[open]')||(testing()?!playing():(!visible||demoPaused)))return;
     if(now-lastPaint>=24||lastPaint<0){
-      lastPaint=now;
-      const before=phaseTime;advance(now);
-      if(!motion.matches||before<3&&phaseTime>=3||phaseTime<before)paint();
+      const dt=lastTime===null?0:Math.max(0,(now-lastTime)/1000);
+      lastPaint=now;lastTime=now;
+      if(testing()){
+        if(dt>1){pauseGame();return}
+        runTo(clock+dt);
+      }else demo+=Math.min(.15,dt);
+      if(!motion.matches||!testing()||snapshot.local<.05)paint();
     }
     kick();
   }
   function kick(){
     if(activeFrame||document.hidden||document.querySelector('dialog[open]'))return;
-    if(tab==='simulate'?playing():visible&&!demoPaused&&ready&&!fallback)
+    if(testing()?playing():visible&&!demoPaused&&ready&&!fallback)
       activeFrame=requestAnimationFrame(frame);
   }
   let scale=0;
@@ -368,23 +421,24 @@
   }
   function show(id){
     if(!missions.includes(id))return;
-    if(tab==='simulate'&&id!==tab)pauseGame();
+    const change=tab!==id;
+    if(change)pauseGame();
     tab=id;lastTime=null;
     for(const name of missions)$(name).hidden=name!==id;
     all('#missions button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.tab===id)));
-    $('scooter').classList.toggle('playing',id==='simulate');
-    $(id==='simulate'?'scene':'showcase').prepend(canvas);
+    $('scooter').classList.toggle('playing',testing());
+    $('workbench').hidden=!testing();
+    $(testing()?'scene':'showcase').prepend(canvas);
+    if(testing()&&change){paintStrip();resetRun()}
     fit();kick();
     let top='mission-head';
-    if(id==='simulate'){
+    if(testing()){
       const bottom=$('console').getBoundingClientRect().bottom;
-      if(bottom-$('mission-head').getBoundingClientRect().top+24>innerHeight)top='simulate';
-      if(bottom-$('simulate').getBoundingClientRect().top+14>innerHeight)top='console';
+      if(bottom-$('mission-head').getBoundingClientRect().top+24>innerHeight)top=id;
+      if(bottom-$(id).getBoundingClientRect().top+14>innerHeight)top='console';
     }
     $(top).scrollIntoView({block:'start',behavior:'instant'});
-    if(tab==='simulate')$('pad').focus({preventScroll:true});
   }
-
   function openDialog(id){
 
     if(playing())pauseGame();
@@ -450,6 +504,6 @@
     $('demo-motion').hidden=true;ready=true;fallback=true;ui();
     canvas.style.background='center / cover no-repeat url("'+src('art/preview.webp')+'")';
   });
-  motionLabel();soundUI();setupBuild();setupDebug();progress();reset();
+  motionLabel();soundUI();setupBuild();progress();
   if(done.size>0&&done.size<3)show(firstMissing());
 })();
