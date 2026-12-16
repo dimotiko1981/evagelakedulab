@@ -703,11 +703,33 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 #workshop-list .workshop-card:is([data-equipment~="wedo2"],[data-equipment~="spike"]):focus-within {border-color:var(--equipment-glow-border);box-shadow:0 0 0 2px var(--equipment-glow-ring),0 0 24px 7px var(--equipment-glow-halo),0 18px 34px rgba(14,63,87,.17);}
 @media (prefers-reduced-motion:reduce) {#workshop-list .workshop-card {transition:none!important;}}
 </style>
+<style id="edl-home-hero-css">
+#edl-home-hero{background:#102c3a;width:100%;margin:0;padding:0;position:relative;overflow:hidden}
+#edl-home-hero .edl-hero-frame{position:relative;max-width:1440px;margin:0 auto;width:100%;background:#102c3a;aspect-ratio:1920/822;max-height:380px;overflow:hidden}
+#edl-home-hero video{width:100%;height:100%;display:block;object-fit:contain;background:#102c3a}
+#edl-home-hero .edl-hero-toggle{position:absolute;bottom:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;background:#102c3adb;color:#fff;border:1px solid #ffffff80;border-radius:6px;cursor:pointer}
+#edl-home-hero .edl-hero-toggle svg{width:18px;height:18px;fill:currentColor}#edl-home-hero .edl-hero-toggle[hidden],#edl-home-hero .edl-hero-toggle svg[hidden]{display:none}
+#edl-home-hero .edl-hero-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:700px){#edl-home-hero .edl-hero-frame{max-height:none}#edl-home-hero .edl-hero-toggle{width:34px;height:34px;bottom:8px;right:8px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
 <header class="edl-global-header site-header" id="top"><div class="edl-header-inner"><a aria-label="EVAGELAK EDU LAB — Αρχική" class="edl-brand" href="index.html"><img alt="" height="40" src="assets/images/branding/evagelak-logo.png" width="40"/><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><nav aria-label="Κεντρική πλοήγηση" class="edl-menu main-nav" id="main-menu"><a aria-current="page" class="edl-link nav-link current" href="#workshops">Κατασκευές</a><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Εντολές<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/commands.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/commands.html">LEGO SPIKE Prime</a></div></details><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Challenges<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="games/coding-lab/wedo/challenges.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="games/coding-lab/spike/challenges.html">LEGO SPIKE Prime</a></div></details><a class="edl-link nav-link" href="badges/index.html">Συλλεκτικό άλμπουμ</a></nav><button aria-controls="main-menu" aria-expanded="false" aria-label="Άνοιγμα μενού" class="edl-toggle menu-toggle" type="button"><span></span><span></span><span></span></button></div></header>
 <main id="main">
+<section id="edl-home-hero" aria-label="Παρουσίαση EVAGELAK EDU LAB">
+<div class="edl-hero-frame">
+<video id="edl-hero-video" width="1920" height="822" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.webp" aria-label="EVAGELAK EDU LAB — Create, Code, Explore, Innovate">
+<source src="assets/video/hero.mp4" type="video/mp4">
+<img src="assets/video/hero-poster.webp" alt="EVAGELAK EDU LAB">
+</video>
+<button class="edl-hero-toggle" type="button" id="edl-hero-toggle" aria-label="Παύση βίντεο" hidden><svg class="edl-hero-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="edl-hero-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 4L21 12 8 20Z"/></svg></button>
+</div>
+</section>
+<script id="edl-hero-controller">
+(()=>{const v=document.getElementById('edl-hero-video'),b=document.getElementById('edl-hero-toggle'); const sync=()=>{b.setAttribute('aria-label',v.paused?'Αναπαραγωγή βίντεο':'Παύση βίντεο');b.querySelector('.edl-hero-play').toggleAttribute('hidden',!v.paused);b.querySelector('.edl-hero-pause').toggleAttribute('hidden',v.paused);};v.muted=true;b.hidden=false;v.addEventListener('play',sync);v.addEventListener('pause',sync);b.addEventListener('click',()=>{if(v.paused)v.play().catch(sync);else v.pause();});if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause();}else{v.play().catch(sync);}sync();})();
+</script>
+
 <section aria-labelledby="workshops-title" class="workshops-section section" id="workshops">
 <div class="wrap" id="home">
 <div class="section-row"><div class="section-heading"><span class="section-label">ΓΝΩΡΙΣΕ ΤΙΣ ΚΑΤΑΣΚΕΥΕΣ</span><h1 id="workshops-title">Η ρομποτική <em>στην πράξη</em></h1><p class="catalog-intro">Πραγματικές κατασκευές LEGO WeDo 2.0 και SPIKE Prime. Ανακάλυψε τα μοντέλα και τον προγραμματισμό τους.</p></div><div aria-label="Φίλτρο θεμάτων κατασκευών" class="filters" id="workshop-legacy-filters" role="group"><button aria-pressed="true" class="filter-chip active" data-filter="all" type="button">Όλα</button><button aria-pressed="false" class="filter-chip" data-filter="vehicles" type="button">Οχήματα</button><button aria-pressed="false" class="filter-chip" data-filter="nature" type="button">Ζώα &amp; Φύση</button><button aria-pressed="false" class="filter-chip" data-filter="technology" type="button">Τεχνολογία</button><button aria-pressed="false" class="filter-chip" data-filter="games" type="button">Παιχνίδια &amp; Αθλητισμός</button></div></div>
