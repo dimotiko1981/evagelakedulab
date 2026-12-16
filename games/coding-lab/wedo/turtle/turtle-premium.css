@@ -51,3 +51,24 @@
 /* The original Fighter scene has a fixed aspect ratio; Turtle has a taller sensor strip. */
 #vintage.turtle-game #scene{max-height:none;aspect-ratio:auto}
 @media(max-width:925px){#vintage.turtle-game .controller{display:flex;flex-direction:column;align-items:stretch}#vintage.turtle-game #console{grid-template-columns:minmax(0,1fr)}#vintage.turtle-game .signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Stage 02 only: movement of the genuine workshop photograph. */
+#vintage.turtle-game #scene .motion-stage{display:block;position:relative;isolation:isolate;height:clamp(210px,25vw,325px);overflow:hidden;background:radial-gradient(ellipse at 55% 0%,#33546a,#162b3c 59%,#0b1c2e);border-bottom:1px solid #3a5264;--idle-left:54%;--obstacle-left:18.55%}
+.motion-stage .motion-ground{position:absolute;inset:72% 0 0;background:linear-gradient(180deg,#52616a,#263848 9%,#223444 100%);border-top:2px solid #8c9ca280;z-index:0}
+.motion-ground::after{content:"";position:absolute;left:0;right:0;top:56%;height:4px;background:repeating-linear-gradient(90deg,transparent 0 22px,#9fb4c5a0 22px 65px,transparent 65px 96px);background-size:96px 100%}
+.motion-stage[data-motion=moving] .motion-ground::after{animation:turtle-road 1.4s linear infinite}
+.motion-stage[data-motion=reverse] .motion-ground::after{animation:turtle-road 1.4s linear infinite reverse}
+@keyframes turtle-road{to{background-position:96px 0}}
+.motion-stage .turtle-actor{position:absolute;z-index:2;left:var(--idle-left);bottom:12%;width:min(65%,500px);transform:translateX(-52%);transition:left .2s linear;pointer-events:none;filter:drop-shadow(0 10px 6px #0007)}
+.motion-stage .turtle-actor img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;clip-path:polygon(18.672% 60.417%,18.828% 55.972%,19.688% 52.222%,21.250% 47.917%,23.516% 44.722%,25.703% 42.917%,25.703% 36.667%,29.922% 31.944%,30.547% 28.889%,32.500% 25.694%,35.000% 24.444%,35.391% 22.361%,37.344% 22.500%,38.359% 23.333%,39.453% 21.111%,41.406% 21.111%,42.188% 21.944%,43.750% 19.444%,47.422% 17.500%,50.859% 15.000%,51.562% 14.444%,51.953% 13.472%,53.516% 13.472%,54.297% 14.444%,55.469% 14.306%,55.781% 13.056%,57.500% 12.778%,58.281% 13.889%,58.203% 15.556%,59.219% 16.250%,60.859% 15.694%,63.438% 15.000%,65.156% 16.667%,67.188% 13.889%,70.234% 9.583%,73.047% 6.250%,75.234% 4.444%,77.734% 4.167%,79.531% 5.694%,81.094% 7.917%,81.953% 11.250%,82.266% 15.000%,81.719% 18.889%,80.156% 22.500%,78.359% 25.278%,80.469% 28.056%,80.938% 30.139%,80.703% 33.472%,79.688% 35.417%,82.656% 36.667%,85.469% 38.889%,85.469% 59.028%,82.031% 60.556%,79.375% 62.917%,76.875% 67.083%,77.031% 70.972%,76.875% 77.083%,75.703% 82.222%,73.984% 85.833%,71.484% 88.472%,68.516% 89.722%,65.703% 89.167%,62.891% 87.222%,60.938% 84.028%,59.609% 80.278%,57.031% 79.861%,56.484% 84.028%,55.078% 87.500%,52.656% 90.417%,49.453% 92.361%,46.484% 91.806%,43.906% 89.861%,41.875% 86.944%,40.625% 83.889%,38.516% 82.639%,36.484% 81.944%,34.766% 80.556%,32.656% 78.472%,30.938% 76.667%,29.297% 75.833%,27.266% 77.222%,25.547% 77.500%,24.062% 76.250%,22.969% 74.583%,22.656% 72.778%,22.266% 71.389%,20.781% 69.306%,19.609% 66.250%,18.906% 63.611%)}
+.motion-stage[data-motion=moving] .turtle-actor{left:43%;transition:left 3s linear}
+.motion-stage[data-motion=reverse] .turtle-actor{left:72%;transition:left 4s linear}
+.motion-stage[data-motion=wait] .turtle-actor{left:72%;transition:none}
+.motion-stage.motion-reset .turtle-actor{transition:none!important}
+.motion-stage .motion-barrier{position:absolute;left:var(--obstacle-left);bottom:17%;width:clamp(16px,4%,25px);height:34%;z-index:1;border-radius:4px 4px 2px 2px;border:1px solid #b5c5ce;background:repeating-linear-gradient(-40deg,#c1d0d5 0 10px,#516775 10px 19px);box-shadow:4px 4px 0 #07172688;transition:left .25s ease}
+.motion-stage .motion-caption{position:absolute;top:12px;left:13px;font-size:10px;font-weight:800;letter-spacing:.065em;color:#d4e4ef;z-index:3;max-width:70%}
+.motion-stage .motion-indicator{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:750;color:#c5e1ee;background:#071b2be6;border:1px solid #4e6d80;border-radius:6px;padding:4px 10px;z-index:3}
+.motion-stage[data-motion=reverse] .motion-indicator{color:#ffda46;border-color:#c5a84b}
+.motion-stage[data-motion=moving] .motion-indicator{color:#52edc9;border-color:#3a9183}
+@media(max-width:680px){#vintage.turtle-game #scene .motion-stage{height:clamp(174px,57vw,260px)}.motion-stage .turtle-actor{width:72%;bottom:16%}.motion-stage .motion-caption{font-size:9px;top:9px;left:9px}.motion-stage .motion-indicator{font-size:11px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){.motion-stage .turtle-actor,.motion-stage .motion-barrier{transition:none!important}.motion-ground::after{animation:none!important}}
