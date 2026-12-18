@@ -723,10 +723,12 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 <section id="edl-home-hero" aria-label="Παρουσίαση EVAGELAK EDU LAB">
 <div class="edl-hero-frame">
 <video id="edl-hero-video" width="1920" height="822" muted loop playsinline preload="none" aria-label="EVAGELAK EDU LAB — Πάτα γκάζι με το αγωνιστικό, πιάσε ύψος με το ελικόπτερο, βρες στόχο με τον πυγμάχο και ξύπνα τον T-Rex. Εσύ τι θα φτιάξεις;"></video>
-<picture class="edl-hero-cover" id="edl-hero-cover">
+<div class="edl-hero-cover" id="edl-hero-cover">
+<noscript><picture>
 <source media="(max-width: 700px) and (max-aspect-ratio: 5/4)" srcset="assets/video/hero-mobile-poster.webp?v=build1">
 <img src="assets/video/hero-poster.webp?v=build1" alt="Αγωνιστικό LEGO Education WeDo 2.0 — Πάτα γκάζι" fetchpriority="high" width="1920" height="822">
-</picture>
+</picture></noscript>
+</div>
 <button class="edl-hero-toggle" type="button" id="edl-hero-toggle" aria-label="Παύση βίντεο" hidden><svg class="edl-hero-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="edl-hero-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 4L21 12 8 20Z"/></svg></button>
 </div>
 </section>
@@ -737,6 +739,34 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
   const toggle = document.getElementById('edl-hero-toggle');
   const phone = matchMedia('(max-width: 700px) and (max-aspect-ratio: 5/4)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const spots = [
+    ['hero', 'Αγωνιστικό — Πάτα γκάζι', 'Πάτα γκάζι με το αγωνιστικό, πιάσε ύψος με το ελικόπτερο, βρες στόχο με τον πυγμάχο και ξύπνα τον T-Rex.'],
+    ['hero-02', 'Ρομποτική μπασκέτα — Βάλε καλάθι', 'Βάλε καλάθι, πέτα τον δίσκο Frisbee, πέτυχε τον στόχο με τον εκτοξευτή και μπες στο ρινγκ με τον Boxer WeDo.'],
+    ['hero-03', 'Γερανός — Σήκωσε το φορτίο', 'Ο γερανός σηκώνει το φορτίο. Δύο Κλαρκ αναλαμβάνουν τη μεταφορά και ο έξυπνος κάδος μάς θυμίζει την ανακύκλωση.'],
+    ['hero-04', 'Ρομποτικό χταπόδι — Κάνε βουτιά', 'Κάνε βουτιά με το χταπόδι, βρες ρυθμό με τη χελώνα και πρόσεχε το κεντρί του σκορπιού.'],
+    ['hero-05', 'Jet Fighter — Πέτα ψηλά', 'Πέτα ψηλά με το Jet Fighter, γίνε πιλότος στο Vintage Fighter και πήγαινε βόλτα με το ηλεκτρικό σκούτερ.']
+  ];
+  // Keep the selected spot for this page, including rotation of a phone or tablet.
+  function chooseSpot() {
+    const key = 'evagelakedulab.home.nextSpot.v1';
+    for (const storageName of ['localStorage', 'sessionStorage']) {
+      try {
+        const storage = window[storageName];
+        const cursor = Number(storage.getItem(key));
+        const i = Number.isInteger(cursor) && cursor >= 0 && cursor < spots.length ? cursor : 0;
+        storage.setItem(key, String((i + 1) % spots.length));
+        return spots[i];
+      } catch (_) { /* A browser may disable storage. */ }
+    }
+    return spots[0];
+  }
+  const [name, stillText, description] = chooseSpot();
+  const version = name === 'hero' ? '?v=build1' : '?v=series1';
+  const image = new Image();
+  image.fetchPriority = 'high';
+  image.alt = 'LEGO Education WeDo 2.0 — ' + stillText;
+  cover.appendChild(image);
+  film.setAttribute('aria-label', 'EVAGELAK EDU LAB — ' + description + ' Εσύ τι θα φτιάξεις;');
   const sync = () => {
     toggle.setAttribute('aria-label', film.paused ? 'Αναπαραγωγή βίντεο' : 'Παύση βίντεο');
     toggle.querySelector('.edl-hero-play').toggleAttribute('hidden', !film.paused);
@@ -744,10 +774,12 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
   };
   const play = () => film.play().catch(sync);
   function select(playing) {
+    const prefix = 'assets/video/' + name + (phone.matches ? '-mobile' : '');
     cover.hidden = false;
+    image.src = prefix + '-poster.webp' + version;
     toggle.hidden = false;
     film.muted = true;
-    film.src = phone.matches ? 'assets/video/hero-mobile.mp4?v=build1' : 'assets/video/hero.mp4?v=build1';
+    film.src = prefix + '.mp4' + version;
     if (playing) play();
     sync();
   }
