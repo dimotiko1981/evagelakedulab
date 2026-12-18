@@ -711,6 +711,9 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 #edl-home-hero .edl-hero-toggle svg{width:18px;height:18px;fill:currentColor}#edl-home-hero .edl-hero-toggle[hidden],#edl-home-hero .edl-hero-toggle svg[hidden]{display:none}
 #edl-home-hero .edl-hero-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:700px){#edl-home-hero .edl-hero-frame{max-height:none}#edl-home-hero .edl-hero-toggle{width:34px;height:34px;bottom:8px;right:8px}}
+#edl-home-hero .edl-hero-cover,#edl-home-hero .edl-hero-cover img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#edl-home-hero .edl-hero-cover[hidden]{display:none}
+@media (max-width: 700px) and (max-aspect-ratio: 5/4){#edl-home-hero .edl-hero-frame{aspect-ratio:960/822}}
 </style>
 </head>
 <body>
@@ -719,15 +722,43 @@ body:has(#workshop-list) {background:var(--robot-paper);color:var(--robot-ink);}
 <main id="main">
 <section id="edl-home-hero" aria-label="Παρουσίαση EVAGELAK EDU LAB">
 <div class="edl-hero-frame">
-<video id="edl-hero-video" width="1920" height="822" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.webp" aria-label="EVAGELAK EDU LAB — Create, Code, Explore, Innovate">
-<source src="assets/video/hero.mp4" type="video/mp4">
-<img src="assets/video/hero-poster.webp" alt="EVAGELAK EDU LAB">
-</video>
+<video id="edl-hero-video" width="1920" height="822" muted loop playsinline preload="none" aria-label="EVAGELAK EDU LAB — Πάτα γκάζι με το αγωνιστικό, πιάσε ύψος με το ελικόπτερο, βρες στόχο με τον πυγμάχο και ξύπνα τον T-Rex. Εσύ τι θα φτιάξεις;"></video>
+<picture class="edl-hero-cover" id="edl-hero-cover">
+<source media="(max-width: 700px) and (max-aspect-ratio: 5/4)" srcset="assets/video/hero-mobile-poster.webp?v=build1">
+<img src="assets/video/hero-poster.webp?v=build1" alt="Αγωνιστικό LEGO Education WeDo 2.0 — Πάτα γκάζι" fetchpriority="high" width="1920" height="822">
+</picture>
 <button class="edl-hero-toggle" type="button" id="edl-hero-toggle" aria-label="Παύση βίντεο" hidden><svg class="edl-hero-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="edl-hero-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 4L21 12 8 20Z"/></svg></button>
 </div>
 </section>
 <script id="edl-hero-controller">
-(()=>{const v=document.getElementById('edl-hero-video'),b=document.getElementById('edl-hero-toggle'); const sync=()=>{b.setAttribute('aria-label',v.paused?'Αναπαραγωγή βίντεο':'Παύση βίντεο');b.querySelector('.edl-hero-play').toggleAttribute('hidden',!v.paused);b.querySelector('.edl-hero-pause').toggleAttribute('hidden',v.paused);};v.muted=true;b.hidden=false;v.addEventListener('play',sync);v.addEventListener('pause',sync);b.addEventListener('click',()=>{if(v.paused)v.play().catch(sync);else v.pause();});if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause();}else{v.play().catch(sync);}sync();})();
+(() => {
+  const film = document.getElementById('edl-hero-video');
+  const cover = document.getElementById('edl-hero-cover');
+  const toggle = document.getElementById('edl-hero-toggle');
+  const phone = matchMedia('(max-width: 700px) and (max-aspect-ratio: 5/4)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    toggle.setAttribute('aria-label', film.paused ? 'Αναπαραγωγή βίντεο' : 'Παύση βίντεο');
+    toggle.querySelector('.edl-hero-play').toggleAttribute('hidden', !film.paused);
+    toggle.querySelector('.edl-hero-pause').toggleAttribute('hidden', film.paused);
+  };
+  const play = () => film.play().catch(sync);
+  function select(playing) {
+    cover.hidden = false;
+    toggle.hidden = false;
+    film.muted = true;
+    film.src = phone.matches ? 'assets/video/hero-mobile.mp4?v=build1' : 'assets/video/hero.mp4?v=build1';
+    if (playing) play();
+    sync();
+  }
+  film.addEventListener('playing', () => { cover.hidden = true; sync(); });
+  film.addEventListener('pause', sync);
+  film.addEventListener('error', () => { cover.hidden = false; toggle.hidden = true; });
+  toggle.addEventListener('click', () => { if (film.paused) play(); else film.pause(); });
+  phone.addEventListener('change', () => select(!film.paused));
+  reduce.addEventListener('change', () => { if (reduce.matches) film.pause(); });
+  select(!reduce.matches);
+})();
 </script>
 
 <section aria-labelledby="workshops-title" class="workshops-section section" id="workshops">
