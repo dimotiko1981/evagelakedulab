@@ -121,3 +121,20 @@
     object-position: center;
   }
 }
+
+/* Homepage catalog: keep the search input in the DOM for existing filter JS,
+   but remove it from the visible layout and keyboard navigation. */
+body:has(#edl-home-hero) #workshops .workshop-search-field {
+  display: none !important;
+}
+body:has(#edl-home-hero) #workshops .workshop-catalog-toolbar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body:has(#edl-home-hero) #workshops .workshop-results-count {
+  grid-column: 1 / -1;
+}
+@media (max-width: 480px) {
+  body:has(#edl-home-hero) #workshops .workshop-catalog-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
