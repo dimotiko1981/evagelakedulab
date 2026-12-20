@@ -190,7 +190,7 @@
 @media(max-width:470px){#turtle-visual img{max-height:167px}#turtle-visual{min-height:158px}}
 </style>
 <script defer="" src="../assets/js/badges.js?v=collection-v5"></script>
-<script defer="" src="gallery.js?v=collection-v6"></script>
+<script defer="" src="gallery.js?v=collection-v7"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/css/edulab-ui.css?v=actions3" rel="stylesheet"/>
 <style id="album-back-button-unified">
@@ -249,8 +249,38 @@
 <link href="album-v4.css?v=2" rel="stylesheet"/>
 <script defer="" src="album-v4.js?v=1"></script>
 <link rel="stylesheet" href="album-v5.css?v=4"/>
-<script defer src="album-v5.js?v=3"></script>
+<script defer src="album-v5.js?v=4"></script>
 <link href="../assets/css/site-chrome.css?v=5" rel="stylesheet"/><script defer="" src="../assets/js/site-chrome.js?v=5"></script>
+
+<style id="album-action-layout">
+#album-grid .slot-actions .album-soon {
+  display:flex;align-items:center;justify-content:center;flex:1 1 100%;
+  min-width:0;min-height:44px;padding:8px 4px;box-sizing:border-box;
+  background:#edf2f4;border:1px solid #d6e0e4;color:#506572;
+  border-radius:var(--robot-radius,6px);font:650 14px/1.25 Inter,system-ui,sans-serif;
+  text-align:center;cursor:default;
+}
+/* Keep the text independent of the desktop decoration, including after a refresh. */
+@media (min-width:851px) {
+  #album-grid .slot-actions a.action:not([download])::after,
+  #carousel-info a.action::after,
+  .preview-dialog .album-replay::after {
+    content:"→";content:"→" / "";margin-inline-start:.35em;
+  }
+}
+@media (max-width:850px) {
+  #album-grid .slot-actions {
+    align-items:stretch; margin-top:auto;
+  }
+  #album-grid .slot-actions .action:not([hidden]), #album-grid .slot-actions .album-soon {
+    box-sizing:border-box;min-width:0;min-height:44px;
+    padding:8px 4px;justify-content:center;text-align:center;
+    font-size:clamp(.75rem,3.55vw,.875rem);
+    line-height:1.25;letter-spacing:-.012em;
+    text-wrap:balance;
+  }
+}
+</style>
 </head>
 <body>
 <header class="edl-global-header"><div class="edl-header-inner"><a aria-label="EVAGELAK EDU LAB — Αρχική" class="edl-brand" href="../index.html"><img alt="" height="40" src="../assets/images/branding/evagelak-logo.png" width="40"/><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><nav aria-label="Κεντρική πλοήγηση" class="edl-menu" id="edl-main-menu"><a class="edl-link nav-link" href="../index.html#workshops">Κατασκευές</a><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Εντολές<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="../games/coding-lab/wedo/commands.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="../games/coding-lab/spike/commands.html">LEGO SPIKE Prime</a></div></details><details class="edl-choice nav-choice"><summary class="edl-link nav-link">Challenges<span aria-hidden="true" class="edl-chevron nav-chevron"></span></summary><div class="edl-options nav-options"><a class="edl-option nav-option" href="../games/coding-lab/wedo/challenges.html">LEGO WeDo 2.0</a><a class="edl-option nav-option" href="../games/coding-lab/spike/challenges.html">LEGO SPIKE Prime</a></div></details><a aria-current="page" class="edl-link nav-link current" href="../badges/index.html">Συλλεκτικό άλμπουμ</a></nav><a class="edl-back" href="../index.html">← Αρχική</a><button aria-controls="edl-main-menu" aria-expanded="false" aria-label="Άνοιγμα μενού" class="edl-toggle" type="button"><span></span><span></span><span></span></button></div></header>
@@ -278,38 +308,38 @@
 </div>
 <div class="album-sheet"><div aria-hidden="true" class="binder-holes"><i></i><i></i><i></i></div><div class="album-grid" id="album-grid">
 <article aria-labelledby="goalkeeper-title" class="slot slot-coming" data-equipment="wedo2" data-level="1" data-project-id="robotic-goalkeeper" id="goalkeeper-card">
-<div class="slot-top"><span class="slot-num">19 / 19</span><span class="slot-state">ΣΥΝΤΟΜΑ</span></div>
+<div class="slot-top"><span class="slot-num">19 / 19</span><span class="slot-state">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="goalkeeper-visual"><img alt="Κλειδωμένη συλλεκτική κάρτα Τερματοφύλακας LEVEL 1" height="1760" loading="lazy" src="../assets/images/cards/robotic-goalkeeper-level1.webp" data-front="../assets/images/cards/robotic-goalkeeper-level1.webp" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="goalkeeper-title">Ρομποτικός Τερματοφύλακας</h3><p class="boxer-card-level" style="color:#95663f">LEVEL 1 · BRONZE</p>
 <p class="slot-help">Το Challenge ετοιμάζεται.</p><p class="status"><span aria-hidden="true" class="dot"></span>ΚΛΕΙΔΩΜΕΝΗ</p>
-<div class="slot-actions"><a class="action" href="../workshops/2026-2027/18-robotic-goalkeeper/index.html">Δες την κατασκευή →</a></div></article>
+<div class="slot-actions"><span class="album-soon">Σύντομα</span></div></article>
 <article aria-labelledby="trex-title" class="slot" data-equipment="wedo2" data-level="3" data-project-id="trex" id="trex-card">
 <div class="slot-top"><span class="slot-num">01 / 14</span><span class="slot-state" id="trex-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="trex-visual"><img alt="Επίσημη συλλεκτική κάρ T-Rex LEVEL 3 του EVAGELAK EDU LAB" height="1760" loading="eager" src="../assets/images/cards/t-rex-level3.webp?v=20261118" data-front="../assets/images/cards/t-rex-level3.webp?v=20261118" width="1260"/><span aria-label="Κλειδωμένη κονκάρδα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="trex-title">Ρομποτικός T-Rex</h3><p class="trex-card-level">LEVEL 3</p><p class="slot-help" id="trex-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="trex-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="trex-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-T-REX-LEVEL-3.webp" hidden="" href="../assets/images/cards/t-rex-level3.webp?v=20261118" id="trex-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/trex/index.html" id="trex-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="trex-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-T-REX-LEVEL-3.webp" hidden="" href="../assets/images/cards/t-rex-level3.webp?v=20261118" id="trex-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/trex/index.html" id="trex-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="octopus-title" class="slot" data-equipment="wedo2" data-level="1" data-project-id="octopus" id="octopus-card">
 <div class="slot-top"><span class="slot-num">02 / 14</span><span class="slot-state" id="octopus-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="octopus-visual"><img alt="Επίσημη συλλεκτική κάρτα Ρομποτικό Χταπόδι LEVEL 1 του EVAGELAK EDU LAB" height="1760" loading="lazy" src="../assets/images/cards/octopus-level1.webp?v=20261118" data-front="../assets/images/cards/octopus-level1.webp?v=20261118" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="octopus-title">Ρομποτικό Χταπόδι</h3><p class="octopus-card-level">LEVEL 1</p><p class="slot-help" id="octopus-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να την κερδίσεις.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="octopus-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="octopus-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-ROBOTIC-OCTOPUS-LEVEL-1.webp" hidden="" href="../assets/images/cards/octopus-level1.webp?v=20261118" id="octopus-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/octopus/index.html" id="octopus-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="octopus-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-ROBOTIC-OCTOPUS-LEVEL-1.webp" hidden="" href="../assets/images/cards/octopus-level1.webp?v=20261118" id="octopus-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/octopus/index.html" id="octopus-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="frisbee-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="frisbee" id="frisbee-card">
 <div class="slot-top"><span class="slot-num">03 / 14</span><span class="slot-state" id="frisbee-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="frisbee-visual"><img alt="Συλλεκτική κάρτα Frisbee LEVEL 2 του EVAGELAK EDU LAB" height="1760" loading="lazy" src="../assets/images/cards/frisbee-level2.webp?v=20261118" data-front="../assets/images/cards/frisbee-level2.webp?v=20261118" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="frisbee-title">Ρομποτικός Στόχος Frisbee</h3><p class="frisbee-card-level">LEVEL 2</p><p class="slot-help" id="frisbee-description">Ολοκλήρωσε τις 3 αποστολές του Challenge του Frisbee για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="frisbee-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="frisbee-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-FRISBEE-LEVEL-2.webp" hidden="" href="../assets/images/cards/frisbee-level2.webp?v=20261118" id="frisbee-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/frisbee/index.html" id="frisbee-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="frisbee-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-FRISBEE-LEVEL-2.webp" hidden="" href="../assets/images/cards/frisbee-level2.webp?v=20261118" id="frisbee-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/frisbee/index.html" id="frisbee-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="basket-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="basket" id="basket-card">
 <div class="slot-top"><span class="slot-num">04 / 14</span><span class="slot-state" id="basket-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="basket-visual"><img alt="Επίσημη συλλεκτική κάρτα Μπασκέτα LEVEL 2 του EVAGELAK EDU LAB" height="1482" loading="lazy" src="../assets/images/cards/basket-level2.webp?v=20261118" data-front="../assets/images/cards/basket-level2.webp?v=20261118" width="1061"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="basket-title">Ρομποτική Μπασκέτα</h3><p class="basket-card-level">LEVEL 2</p><p class="slot-help" id="basket-description">Ολοκλήρωσε το quiz της Μπασκέτας για να την κερδίσεις.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="basket-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="basket-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-BASKET-LEVEL-2.webp" hidden="" href="../assets/images/cards/basket-level2.webp?v=20261118" id="basket-download">Λήψη κάρτας ↓</a><a class="action" href="../workshops/2026-2027/04-robotic-basket/quiz.html" id="basket-quiz-link">Παίξε το κουίζ →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="basket-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-BASKET-LEVEL-2.webp" hidden="" href="../assets/images/cards/basket-level2.webp?v=20261118" id="basket-download">Λήψη κάρτας ↓</a><a class="action" href="../workshops/2026-2027/04-robotic-basket/quiz.html" id="basket-quiz-link">Παίξε το κουίζ</a></div>
 </article>
 <article aria-labelledby="scorpion-title" class="slot slot-coming" data-equipment="wedo2" data-level="2" data-project-id="scorpion" id="scorpion-card">
 <div class="slot-top"><span class="slot-num">05 / 14</span><span class="slot-state">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -330,7 +360,7 @@
 <div class="slot-art locked" id="electricscooter-visual"><img alt="Συλλεκτική κάρτα Ηλεκτρικό Scooter LEVEL 2 του EVAGELAK EDU LAB" height="1760" loading="lazy" src="../assets/images/cards/electric-scooter-level2.webp?v=20261118b" data-front="../assets/images/cards/electric-scooter-level2.webp?v=20261118b" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="electricscooter-title">Ηλεκτρικό Scooter</h3><p class="electricscooter-card-level">LEVEL 2</p><p class="slot-help" id="electricscooter-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="electricscooter-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="electricscooter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-ELECTRIC-SCOOTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/electric-scooter-level2.webp?v=20261118b" id="electricscooter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/scooter/index.html" id="electricscooter-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="electricscooter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-ELECTRIC-SCOOTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/electric-scooter-level2.webp?v=20261118b" id="electricscooter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/scooter/index.html" id="electricscooter-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="smartbin-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="smart-bin" id="smartbin-card">
 <div class="slot-top"><span class="slot-num">09 / 14</span><span class="slot-state" id="smartbin-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -338,14 +368,14 @@
 <h3 class="slot-name" id="smartbin-title">Έξυπνος Κάδος</h3><p class="smartbin-card-level">LEVEL 2</p>
 <p class="slot-help" id="smartbin-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="smartbin-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="smartbin-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-SMART-BIN-LEVEL-2.webp" hidden="" href="../assets/images/cards/smart-bin-level2.webp" id="smartbin-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/smart-bin/index.html" id="smartbin-quiz-link">Άνοιγμα Challenge →</a></div></article>
+<div class="slot-actions"><button class="action secondary" hidden="" id="smartbin-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-SMART-BIN-LEVEL-2.webp" hidden="" href="../assets/images/cards/smart-bin-level2.webp" id="smartbin-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/smart-bin/index.html" id="smartbin-quiz-link">Άνοιγμα Challenge</a></div></article>
 <article aria-labelledby="forklift-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="forklift" id="forklift-card">
 <div class="slot-top"><span class="slot-num">10 / 14</span><span class="slot-state" id="forklift-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
 <div class="slot-art locked" id="forklift-visual"><img alt="Συλλεκτική κάρτα Κλαρκ LEVEL 2" height="1760" loading="lazy" src="../assets/images/cards/forklift-level2.webp" data-front="../assets/images/cards/forklift-level2.webp" width="1260"/><span aria-label="Κλειδωμένη κάρτα" class="lock-symbol"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span></div>
 <h3 class="slot-name" id="forklift-title">Ανυψωτικό Μηχάνημα (Κλαρκ)</h3><p class="forklift-card-level">LEVEL 2</p>
 <p class="slot-help" id="forklift-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="forklift-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="forklift-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-KLARK-LEVEL-2.webp" hidden="" href="../assets/images/cards/forklift-level2.webp" id="forklift-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/forklift/index.html" id="forklift-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="forklift-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-KLARK-LEVEL-2.webp" hidden="" href="../assets/images/cards/forklift-level2.webp" id="forklift-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/forklift/index.html" id="forklift-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="forklift2-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="forklift-2" id="forklift2-card">
 <div class="slot-top"><span class="slot-num">11 / 14</span><span class="slot-state" id="forklift2-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -353,7 +383,7 @@
 <h3 class="slot-name" id="forklift2-title">Ανυψωτικό Μηχάνημα II (Κλαρκ)</h3><p class="forklift2-card-level">LEVEL 2</p>
 <p class="slot-help" id="forklift2-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="forklift2-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="forklift2-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-KLARK-II-LEVEL-2.webp" hidden="" href="../assets/images/cards/forklift-2-level2.webp?v=tires-20261125" id="forklift2-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/forklift-2/index.html" id="forklift2-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="forklift2-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-KLARK-II-LEVEL-2.webp" hidden="" href="../assets/images/cards/forklift-2-level2.webp?v=tires-20261125" id="forklift2-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/forklift-2/index.html" id="forklift2-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="vintagefighter-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="vintage-fighter" id="vintagefighter-card">
 <div class="slot-top"><span class="slot-num">12 / 14</span><span class="slot-state" id="vintagefighter-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -361,7 +391,7 @@
 <h3 class="slot-name" id="vintagefighter-title">Vintage Fighter Plane</h3><p class="vintagefighter-card-level">LEVEL 2</p>
 <p class="slot-help" id="vintagefighter-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="vintagefighter-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="vintagefighter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-VINTAGE-FIGHTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/vintage-fighter-level2.webp" id="vintagefighter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/vintage/index.html" id="vintagefighter-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="vintagefighter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-VINTAGE-FIGHTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/vintage-fighter-level2.webp" id="vintagefighter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/vintage/index.html" id="vintagefighter-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="launcher-title" class="slot" data-equipment="wedo2" data-level="1" data-project-id="robotic-launcher" id="launcher-card">
 <div class="slot-top"><span class="slot-num">13 / 14</span><span class="slot-state" id="launcher-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -369,7 +399,7 @@
 <h3 class="slot-name" id="launcher-title">Ρομποτικός Εκτοξευτής</h3><p class="launcher-card-level">LEVEL 1</p>
 <p class="slot-help" id="launcher-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 1.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="launcher-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="launcher-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-LAUNCHER-LEVEL-1.webp" hidden="" href="../assets/images/cards/robotic-launcher-level1.webp" id="launcher-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/launcher/index.html" id="launcher-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="launcher-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-LAUNCHER-LEVEL-1.webp" hidden="" href="../assets/images/cards/robotic-launcher-level1.webp" id="launcher-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/launcher/index.html" id="launcher-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="turtle-title" class="slot" data-equipment="wedo2" data-level="2" data-project-id="robotic-turtle" id="turtle-card">
 <div class="slot-top"><span class="slot-num">14 / 14</span><span class="slot-state" id="turtle-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -377,7 +407,7 @@
 <h3 class="slot-name" id="turtle-title">Ρομποτική Χελώνα</h3><p class="turtle-card-level">LEVEL 2</p>
 <p class="slot-help" id="turtle-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="turtle-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="turtle-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" hidden="" href="../assets/images/cards/robotic-turtle-level2.webp" id="turtle-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/turtle/index.html" id="turtle-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="turtle-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" hidden="" href="../assets/images/cards/robotic-turtle-level2.webp" id="turtle-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/turtle/index.html" id="turtle-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="crane-title" class="slot" data-equipment="wedo2" data-level="3" data-project-id="crane" id="crane-card">
 <div class="slot-top"><span class="slot-num">15 / 15</span><span class="slot-state" id="crane-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -385,7 +415,7 @@
 <h3 class="slot-name" id="crane-title">Γερανός</h3><p class="crane-card-level">LEVEL 3</p>
 <p class="slot-help" id="crane-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη χρυσή κάρτα LEVEL 3.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="crane-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="crane-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" hidden="" href="../assets/images/cards/crane-level3.webp?v=20261130c" id="crane-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/crane/index.html" id="crane-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="crane-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" hidden="" href="../assets/images/cards/crane-level3.webp?v=20261130c" id="crane-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/crane/index.html" id="crane-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="boxer-title" class="slot" data-equipment="spike" data-level="3" data-project-id="robotic-boxer" id="boxer-card">
 <div class="slot-top"><span class="slot-num">17 / 17</span><span class="slot-state" id="boxer-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -393,7 +423,7 @@
 <h3 class="slot-name" id="boxer-title">Ρομποτικός Πυγμάχος</h3><p class="boxer-card-level">LEVEL 3 · GOLD</p>
 <p class="slot-help" id="boxer-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη χρυσή κάρτα LEVEL 3.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="boxer-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="boxer-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp" hidden="" href="../assets/images/cards/robotic-boxer-level3.webp" id="boxer-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/boxer/index.html" id="boxer-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="boxer-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp" hidden="" href="../assets/images/cards/robotic-boxer-level3.webp" id="boxer-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/boxer/index.html" id="boxer-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="helicopter-title" class="slot" data-equipment="spike" data-level="2" data-project-id="robotic-helicopter" id="helicopter-card">
 <div class="slot-top"><span class="slot-num">16 / 16</span><span class="slot-state" id="helicopter-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -401,7 +431,7 @@
 <h3 class="slot-name" id="helicopter-title">Ρομποτικό Ελικόπτερο</h3><p class="helicopter-card-level">LEVEL 2</p>
 <p class="slot-help" id="helicopter-description">Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις την κάρτα LEVEL 2.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="helicopter-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="helicopter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-HELICOPTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/robotic-helicopter-level2.webp" id="helicopter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/helicopter/index.html" id="helicopter-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="helicopter-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-HELICOPTER-LEVEL-2.webp" hidden="" href="../assets/images/cards/robotic-helicopter-level2.webp" id="helicopter-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/helicopter/index.html" id="helicopter-quiz-link">Άνοιγμα Challenge</a></div>
 </article>
 <article aria-labelledby="wedoboxer-title" class="slot" data-equipment="wedo2" data-level="1" data-project-id="boxer" id="wedoboxer-card">
 <div class="slot-top"><span class="slot-num">18 / 18</span><span class="slot-state" id="wedoboxer-state-label">ΚΛΕΙΔΩΜΕΝΗ</span></div>
@@ -409,7 +439,7 @@
 <h3 class="slot-name" id="wedoboxer-title">Boxer</h3><p class="boxer-card-level" style="color:#95663f">LEVEL 1 · BRONZE</p>
 <p class="slot-help" id="wedoboxer-description">Ολοκλήρωσε τις 3 αποστολές του Punch Rhythm για να κερδίσεις την μπρονζέ κάρτα.</p>
 <p class="status"><span aria-hidden="true" class="dot"></span><span id="wedoboxer-status">ΚΛΕΙΔΩΜΕΝΗ</span></p>
-<div class="slot-actions"><button class="action secondary" hidden="" id="wedoboxer-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" hidden="" href="../assets/images/cards/boxer-level1.webp" id="wedoboxer-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/boxer/index.html" id="wedoboxer-quiz-link">Άνοιγμα Challenge →</a></div>
+<div class="slot-actions"><button class="action secondary" hidden="" id="wedoboxer-view" type="button">Δες την κάρτα</button><a class="action secondary" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" hidden="" href="../assets/images/cards/boxer-level1.webp" id="wedoboxer-download">Λήψη κάρτας ↓</a><a class="action" href="../games/coding-lab/wedo/boxer/index.html" id="wedoboxer-quiz-link">Άνοιγμα Challenge</a></div>
 </article></div><p hidden="" id="collection-empty">Δεν υπάρχουν κάρτες με αυτές τις επιλογές.</p></div>
 <div aria-label="Επεξήγηση καταστάσεων" class="legend"><span><i></i>Κερδισμένη κάρτα</span><span class="soon"><i></i>Σε προετοιμασία</span></div>
 </section>
@@ -423,72 +453,72 @@
 <div class="preview-head"><h2 id="preview-title">Η συλλεκτική κάρτα μου · T-Rex</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="trex-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρ T-Rex LEVEL 3" class="preview-image" height="1760" src="../assets/images/cards/t-rex-level3.webp?v=20261118" width="1260"/>
 <p class="preview-note">Αποθήκευσε την κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-T-REX-LEVEL-3.webp" href="../assets/images/cards/t-rex-level3.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/07-robotic-t-rex/quiz.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-T-REX-LEVEL-3.webp" href="../assets/images/cards/t-rex-level3.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/07-robotic-t-rex/quiz.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="octopus-preview-title" class="preview-dialog" id="octopus-preview">
 <div class="preview-head"><h2 id="octopus-preview-title">Η συλλεκτική κάρτα μου · Ρομποτικό Χταπόδι</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="octopus-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Ρομποτικό Χταπόδι LEVEL 1" class="preview-image" height="1760" src="../assets/images/cards/octopus-level1.webp?v=20261118" width="1260"/>
 <p class="preview-note">Αποθήκευσε την κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-ROBOTIC-OCTOPUS-LEVEL-1.webp" href="../assets/images/cards/octopus-level1.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/octopus/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-ROBOTIC-OCTOPUS-LEVEL-1.webp" href="../assets/images/cards/octopus-level1.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/octopus/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="basket-preview-title" class="preview-dialog" id="basket-preview">
 <div class="preview-head"><h2 id="basket-preview-title">Η συλλεκτική κάρτα μου · Μπασκέτα</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="basket-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Μπασκέτα LEVEL 2" class="preview-image" height="1482" src="../assets/images/cards/basket-level2.webp?v=20261118" width="1061"/>
 <p class="preview-note">Αποθήκευσε την κάρτα στην αρχική μορφή WebP, 1061 × 1482 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-BASKET-LEVEL-2.webp" href="../assets/images/cards/basket-level2.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/04-robotic-basket/quiz.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-BASKET-LEVEL-2.webp" href="../assets/images/cards/basket-level2.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/04-robotic-basket/quiz.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="frisbee-preview-title" class="preview-dialog" id="frisbee-preview">
 <div class="preview-head"><h2 id="frisbee-preview-title">Η συλλεκτική κάρτα μου · Frisbee</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="frisbee-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Frisbee LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/frisbee-level2.webp?v=20261118" width="1260"/>
 <p class="preview-note">Αποθήκευσε την κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-FRISBEE-LEVEL-2.webp" href="../assets/images/cards/frisbee-level2.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/frisbee/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-FRISBEE-LEVEL-2.webp" href="../assets/images/cards/frisbee-level2.webp?v=20261118">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/frisbee/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="smartbin-preview-title" class="preview-dialog" id="smartbin-preview">
 <div class="preview-head"><h2 id="smartbin-preview-title">Η συλλεκτική κάρτα μου · Έξυπνος Κάδος</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="smartbin-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Έξυπνος Κάδος LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/smart-bin-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-SMART-BIN-LEVEL-2.webp" href="../assets/images/cards/smart-bin-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/09-smart-bin/quiz.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-SMART-BIN-LEVEL-2.webp" href="../assets/images/cards/smart-bin-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/09-smart-bin/quiz.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="forklift-preview-title" class="preview-dialog" id="forklift-preview">
 <div class="preview-head"><h2 id="forklift-preview-title">Η συλλεκτική κάρτα μου · Κλαρκ</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="forklift-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Κλαρκ LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/forklift-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-KLARK-LEVEL-2.webp" href="../assets/images/cards/forklift-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/10-forklift/quiz.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-KLARK-LEVEL-2.webp" href="../assets/images/cards/forklift-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/10-forklift/quiz.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="forklift2-preview-title" class="preview-dialog" id="forklift2-preview">
 <div class="preview-head"><h2 id="forklift2-preview-title">Η συλλεκτική κάρτα μου · Κλαρκ II</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="forklift2-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Κλαρκ II LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/forklift-2-level2.webp?v=tires-20261125" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1061 × 1483 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-KLARK-II-LEVEL-2.webp" href="../assets/images/cards/forklift-2-level2.webp?v=tires-20261125">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/11-forklift-2/quiz.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-KLARK-II-LEVEL-2.webp" href="../assets/images/cards/forklift-2-level2.webp?v=tires-20261125">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../workshops/2026-2027/11-forklift-2/quiz.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="vintagefighter-preview-title" class="preview-dialog" id="vintagefighter-preview">
 <div class="preview-head"><h2 id="vintagefighter-preview-title">Η συλλεκτική κάρτα μου · Vintage Fighter</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="vintagefighter-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Vintage Fighter LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/vintage-fighter-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-VINTAGE-FIGHTER-LEVEL-2.webp" href="../assets/images/cards/vintage-fighter-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/vintage/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-VINTAGE-FIGHTER-LEVEL-2.webp" href="../assets/images/cards/vintage-fighter-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/vintage/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="launcher-preview-title" class="preview-dialog" id="launcher-preview">
 <div class="preview-head"><h2 id="launcher-preview-title">Η συλλεκτική κάρτα μου · Εκτοξευτής</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="launcher-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Εκτοξευτής LEVEL 1" class="preview-image" height="1760" src="../assets/images/cards/robotic-launcher-level1.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-LAUNCHER-LEVEL-1.webp" href="../assets/images/cards/robotic-launcher-level1.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/launcher/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-LAUNCHER-LEVEL-1.webp" href="../assets/images/cards/robotic-launcher-level1.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/launcher/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="turtle-preview-title" class="preview-dialog" id="turtle-preview">
 <div class="preview-head"><h2 id="turtle-preview-title">Η συλλεκτική κάρτα μου · Χελώνα</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="turtle-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Χελώνα LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/robotic-turtle-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" href="../assets/images/cards/robotic-turtle-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/turtle/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-TURTLE-LEVEL-2.webp" href="../assets/images/cards/robotic-turtle-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/turtle/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="crane-preview-title" class="preview-dialog" id="crane-preview">
 <div class="preview-head"><h2 id="crane-preview-title">Η συλλεκτική κάρτα μου · Γερανός</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="crane-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Γερανός LEVEL 3" class="preview-image" height="1760" src="../assets/images/cards/crane-level3.webp?v=20261130c" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" href="../assets/images/cards/crane-level3.webp?v=20261130c">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/crane/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-CRANE-LEVEL-3.webp" href="../assets/images/cards/crane-level3.webp?v=20261130c">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/crane/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="helicopter-preview-title" class="preview-dialog" id="helicopter-preview">
 <div class="preview-head"><h2 id="helicopter-preview-title">Η συλλεκτική κάρτα μου · Ελικόπτερο</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="helicopter-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Ελικόπτερο LEVEL 2" class="preview-image" height="1760" src="../assets/images/cards/robotic-helicopter-level2.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-HELICOPTER-LEVEL-2.webp" href="../assets/images/cards/robotic-helicopter-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/helicopter/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-HELICOPTER-LEVEL-2.webp" href="../assets/images/cards/robotic-helicopter-level2.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/helicopter/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="boxer-preview-title" class="preview-dialog" id="boxer-preview">
 <div class="preview-head"><h2 id="boxer-preview-title">Η συλλεκτική κάρτα μου · Πυγμάχος</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="boxer-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Πυγμάχος LEVEL 3" class="preview-image" height="1760" src="../assets/images/cards/robotic-boxer-level3.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp" href="../assets/images/cards/robotic-boxer-level3.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/boxer/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-BOXER-LEVEL-3.webp" href="../assets/images/cards/robotic-boxer-level3.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/boxer/index.html">Παίξε ξανά</a></div></dialog>
 <dialog aria-labelledby="wedoboxer-preview-title" class="preview-dialog" id="wedoboxer-preview">
 <div class="preview-head"><h2 id="wedoboxer-preview-title">Η συλλεκτική κάρτα μου · Boxer</h2><button aria-label="Κλείσιμο προεπισκόπησης" class="preview-close" id="wedoboxer-preview-close" type="button">×</button></div>
 <img alt="Ξεκλειδωμένη συλλεκτική κάρτα Boxer LEVEL 1" class="preview-image" height="1760" src="../assets/images/cards/boxer-level1.webp" width="1260"/>
 <p class="preview-note">Αποθήκευσε τη συλλεκτική κάρτα στην αρχική μορφή WebP, 1260 × 1760 px.</p>
-<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" href="../assets/images/cards/boxer-level1.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/boxer/index.html">Παίξε ξανά →</a></div></dialog>
+<div class="preview-actions"><a class="action" download="EVAGELAK-EDU-LAB-WEDO-BOXER-LEVEL-1.webp" href="../assets/images/cards/boxer-level1.webp">Κατέβασε την κάρτα ↓</a> <a class="album-replay" href="../games/coding-lab/wedo/boxer/index.html">Παίξε ξανά</a></div></dialog>
 </main>
 <footer class="edl-global-footer"><div class="edl-footer-inner"><div class="edl-footer-row"><a aria-label="EVAGELAK EDU LAB — Αρχική" class="edl-brand" href="../index.html"><img alt="" height="40" loading="lazy" src="../assets/images/branding/evagelak-logo.png" width="40"/><span><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><div class="edl-footer-links"><a href="../index.html#workshops">Κατασκευές</a><a href="../games/index.html">Εργαστήριο</a><a href="../badges/index.html">Άλμπουμ</a></div><nav aria-label="Κοινωνικά δίκτυα" class="edl-social"><a aria-label="YouTube (νέα καρτέλα)" href="https://www.youtube.com/@EVAGELAKEDULAB" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/youtube.svg" width="20"/></a><a aria-label="Instagram (νέα καρτέλα)" href="https://www.instagram.com/evagelakedulab/" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/instagram.svg" width="20"/></a><a aria-label="TikTok (νέα καρτέλα)" href="https://www.tiktok.com/@evagelakedulab" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="../assets/images/social/tiktok.svg" width="20"/></a></nav></div><div class="edl-footer-bottom"><span>© <span data-edl-year="">2026</span> EVAGELAK EDU LAB</span><span>Εκπαιδευτική ρομποτική</span></div></div></footer>
 </body></html>

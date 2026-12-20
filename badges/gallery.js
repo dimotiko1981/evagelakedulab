@@ -15,7 +15,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα T-Rex LEVEL 3 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/t-rex-level3.webp'
     },
     {
@@ -23,7 +23,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ρομποτικό Χταπόδι LEVEL 1 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Χταποδιού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 1.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/octopus-level1.webp'
     },
     {
@@ -31,7 +31,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Μπασκέτα LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε το quiz της Μπασκέτας για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Παίξε το κουίζ →',
+      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Παίξε το κουίζ',
       fallbackHref: '../assets/images/cards/basket-level2.webp?v=20261118'
     },
     {
@@ -39,7 +39,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Frisbee LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Frisbee για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/frisbee-level2.webp?v=20261118'
     },
     {
@@ -47,7 +47,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Jet Fighter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Το quiz του Jet Fighter θα προστεθεί σύντομα. Η κάρτα παραμένει κλειδωμένη μέχρι τότε.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Σύντομα διαθέσιμο ↗',
+      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Σύντομα διαθέσιμο',
       fallbackHref: '../assets/images/cards/jet-fighter-level2.webp?v=20261118'
     },
     {
@@ -55,7 +55,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ρομποτικός Σκορπιός LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Το quiz του Ρομποτικού Σκορπιού θα προστεθεί σύντομα. Η κάρτα παραμένει κλειδωμένη μέχρι τότε.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Σύντομα διαθέσιμο ↗',
+      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Σύντομα διαθέσιμο',
       fallbackHref: '../assets/images/cards/scorpion-level2.webp?v=20261118b'
     },
     {
@@ -63,7 +63,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ηλεκτρικό Scooter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/electric-scooter-level2.webp?v=20261118b'
     }
     ,{
@@ -71,7 +71,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Έξυπνος Κάδος LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Έξυπνου Κάδου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/smart-bin-level2.webp'
     },
     {
@@ -79,7 +79,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Κλαρκ LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Ανυψωτικού Μηχανήματος για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/forklift-level2.webp'
     },
     {
@@ -87,7 +87,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Κλαρκ II LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Ανυψωτικού Μηχανήματος II για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/forklift-2-level2.webp?v=tires-20261125'
     },
     {
@@ -95,7 +95,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Vintage Fighter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Vintage Fighter Plane για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Δοκίμασε ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/vintage-fighter-level2.webp'
     },
     {
@@ -103,7 +103,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Εκτοξευτής LEVEL 1 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge για να κερδίσεις τη συλλεκτική κάρτα LEVEL 1.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/robotic-launcher-level1.webp'
     },
     {
@@ -111,7 +111,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Χελώνα LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge της Χελώνας για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/robotic-turtle-level2.webp'
     },
     {
@@ -119,7 +119,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Γερανός LEVEL 3 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Γερανού για να κερδίσεις τη συλλεκτική κάρτα LEVEL 3.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
     },
     {
@@ -127,7 +127,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ελικόπτερο LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Challenge του Ελικοπτέρου για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/robotic-helicopter-level2.webp'
     },
     {
@@ -135,7 +135,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Πυγμάχος LEVEL 3 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές για να κερδίσεις τη χρυσή κάρτα του Πυγμάχου.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/robotic-boxer-level3.webp'
     },
     {
@@ -143,7 +143,7 @@
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η μπρονζέ κάρτα Boxer LEVEL 1 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Punch Rhythm για να κερδίσεις την μπρονζέ κάρτα.',
-      quizTextEarned: 'Challenge ξανά →', quizTextLocked: 'Άνοιγμα Challenge →',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/boxer-level1.webp'
     }
   ];
