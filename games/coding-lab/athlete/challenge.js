@@ -22,7 +22,7 @@
   const rises = [3.97,5.10,6.19,7.32,8.44,9.56,10.66,11.78,12.87,14.02];
   const frames = cues.map(x => {
     const img = new Image();
-    img.src = 'pose-' + x.t.toFixed(3) + '.webp';
+    img.src = 'pose-' + x.t.toFixed(3) + '.webp?v=studio2';
     return img;
   });
   const commands = [
