@@ -1,0 +1,112 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Challenge 03 — Αθλητής | EVAGELAK CODING LAB</title><link rel="icon" href="../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap"><link rel="stylesheet" href="challenge.css?v=athlete1"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../spike/challenges.html">← Πίσω</a></div></header>
+<main id="athlete" class="wrap">
+  <section id="home" aria-labelledby="title">
+    <div class="cover">
+      <img src="../../../workshops/2026-2027/19-robotic-athlete/cover.webp" width="1280" height="720" alt="Ο Αθλητής με τους γαλάζιους βραχίονες και το Hub πάνω στην κίτρινη βάση">
+    </div>
+    <div class="coverText">
+      <div class="ath-kicker"><span>CHALLENGE 03</span> SPIKE PRIME</div>
+      <h1 id="title" tabindex="-1">Αθλητής</h1>
+      <p>Πότε μετράει μια κάμψη; Δώσε κίνηση στα χέρια του ρομπότ και φέρε τον μετρητή στο 10.</p>
+      <div class="controls">
+        <button id="start" class="ath-button yellow">Ξεκίνα</button>
+        <button id="watch" class="ath-button outline"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8L1 15Z"/></svg>Δες το βίντεο</button>
+      </div>
+    </div>
+  </section>
+  <div class="overview">
+    <button id="toHome" class="link" hidden>Αθλητής</button>
+    <strong id="counterTitle" lang="en">Push-Up Counter</strong>
+    <div class="progress"><span id="score">0/3</span> αποστολές <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  </div>
+  <nav class="tabs" aria-label="Αποστολές Αθλητή">
+    <button data-go="0"><b>01</b><span>Συνθέτω<small>Οι εντολές της κάμψης</small></span></button>
+    <button data-go="1" disabled><b>02</b><span>Δοκιμάζω<small>Η κίνηση στο βίντεο</small></span></button>
+    <button data-go="2" disabled><b>03</b><span>Διορθώνω<small>Ο μετρητής του Hub</small></span></button>
+  </nav>
+  <div id="rewardStrip">
+    <div class="badgeName"><span>LEVEL 1</span><strong id="rewardLine">Κέρδισε την μπρονζέ κάρτα του Αθλητή</strong></div>
+    <a class="link" href="../../../workshops/2026-2027/19-robotic-athlete/index.html">Η κατασκευή</a>
+  </div>
+  <section id="lab" hidden aria-labelledby="mission">
+    <div id="instructions">
+      <h2 tabindex="-1" id="mission"></h2>
+      <p id="brief"></p>
+    </div>
+    <div class="columns">
+      <div id="monitor">
+        <div class="screen">
+          <video id="film" playsinline muted preload="metadata" disablepictureinpicture src="push-ups.mp4" aria-label="Ο Αθλητής εκτελεί κάμψεις και ο αριθμός αυξάνεται στη φωτεινή οθόνη του Hub."></video>
+          <img id="still" alt="Ο Αθλητής στην αρχική θέση" src="pose-4.067.webp">
+        </div>
+        <div class="stats">
+          <div class="position" id="poseInfo"><small>ΚΙΝΗΤΗΡΑΣ A</small><strong id="angle">290°</strong><span id="move">Αρχική θέση</span></div>
+          <div class="position" id="repInfo" hidden><small id="repLabel">ΚΑΜΨΕΙΣ</small><strong id="rep">0 / 10</strong><span id="filmState"></span></div>
+          <div class="ledBox"><div id="matrix" aria-hidden="true"></div><strong id="k">K = 0</strong></div>
+        </div>
+        <div id="transport" hidden>
+          <progress id="timeline" value="0" max="16.63" aria-label="Χρόνος βίντεο"></progress>
+          <button type="button" class="tool" id="pause">Παύση</button>
+          <button type="button" class="tool" id="review">Ξαναδές το</button>
+          <button type="button" class="tool" id="speed" aria-label="Αλλαγή ταχύτητας αναπαραγωγής">×1</button>
+        </div>
+      </div>
+      <div class="activity">
+        <div id="build">
+          <div class="sectionLine"><h3>Σειρά εντολών</h3><span id="order">0 / 5</span></div>
+          <div id="blocks" aria-label="Επίλεξε εντολές"></div>
+          <button class="link reset" id="reset">Από την αρχή</button>
+        </div>
+        <div id="simulate" hidden>
+          <div class="sectionLine"><h3>Έλεγχος κίνησης</h3><span id="check">0 / 6</span></div>
+          <div class="checkpoints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="question" id="signal">Πότε έχει ολοκληρωθεί η κάμψη;</p>
+          <div id="choices" hidden>
+            <button type="button" class="ath-button light" id="hold">Περίμενε</button>
+            <button type="button" class="ath-button main" id="send">Στείλε message1</button>
+          </div>
+          <button class="ath-button main wide" id="play">Ξεκίνα το βίντεο</button>
+        </div>
+        <div id="debug" hidden>
+          <div class="sectionLine"><h3>Πρόγραμμα μετρητή</h3><span>ΡΟΗ 2</span></div>
+          <div class="script">
+            <div class="code event">Όταν λάβω <em>message1</em></div>
+            <div class="code variable">Άλλαξε το <em>K</em> κατά
+              <div id="stepper" role="group" aria-label="Αύξηση του μετρητή">
+                <button id="minus" aria-label="Μείωσε το βήμα">−</button><output id="step">2</output><button id="plus" aria-label="Αύξησε το βήμα">+</button>
+              </div>
+            </div>
+            <div class="code display">Εμφάνισε το <em>K</em> στο Hub</div>
+          </div>
+          <button class="ath-button main wide" id="run">Δοκιμή 10 κάμψεων</button>
+        </div>
+        <p id="feedback" aria-live="polite" aria-atomic="true"></p>
+        <button class="ath-button yellow wide" hidden id="next"></button>
+      </div>
+    </div>
+  </section>
+  <section id="winner" hidden aria-labelledby="prize">
+    <img id="card" width="1260" height="1760" src="../../../assets/images/cards/robotic-athlete-level1.webp" alt="Συλλεκτική κάρτα Αθλητής LEVEL 1">
+    <div>
+      <div class="ath-kicker"><span>LEVEL 1</span> BRONZE</div>
+      <h2 id="prize" tabindex="-1">10 κάμψεις, 10 στο Hub!</h2>
+      <p>Κάθε φορά που ο Αθλητής γύριζε ψηλά, το μήνυμα αύξανε το K κατά 1. Ολοκλήρωσες και τις 3 αποστολές.</p>
+      <div class="controls">
+        <a class="ath-button yellow" id="album" href="../../../badges/index.html#athlete-card">Στο άλμπουμ μου</a>
+        <a class="ath-button outline" id="download" href="../../../assets/images/cards/robotic-athlete-level1.webp" download="EVAGELAK-EDU-LAB-ATHLETE-LEVEL-1.webp">Λήψη κάρτας</a>
+        <button id="restart" class="link">Παίξε ξανά</button>
+      </div>
+    </div>
+  </section>
+  <p id="notice" role="status" hidden></p>
+  <dialog id="cinema" aria-label="Ο Αθλητής σε δράση">
+    <header><strong>10 κάμψεις</strong><button id="close" aria-label="Κλείσιμο βίντεο">×</button></header>
+    <video id="reel" muted playsinline controls preload="none" poster="pose-4.067.webp" aria-label="Ολόκληρο το βίντεο του Αθλητή, από την αντίστροφη μέτρηση έως τη δέκατη κάμψη"></video>
+    <p>Δες πώς οι ροζ μοχλοί κινούν τους γαλάζιους βραχίονες. Στην επιστροφή ψηλά, το Hub μετρά μία κάμψη.</p>
+  </dialog>
+  <noscript>Χρειάζεται JavaScript για να παίξεις.</noscript>
+</main>
+<footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+<script src="../../../assets/js/badges.js?v=collection-v5-athlete1"></script>
+<script src="challenge.js?v=athlete1"></script>
+</body></html>

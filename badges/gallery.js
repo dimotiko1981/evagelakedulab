@@ -145,6 +145,14 @@
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Punch Rhythm για να κερδίσεις την μπρονζέ κάρτα.',
       quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/boxer-level1.webp'
+    },
+    {
+      id: 'robotic-athlete', prefix: 'athlete', name: 'Ρομποτικός Αθλητής',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Κέρδισες την μπρονζέ κάρτα του Αθλητή (LEVEL 1)!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Push-Up Counter για να κερδίσεις την μπρονζέ κάρτα.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
+      fallbackHref: '../assets/images/cards/robotic-athlete-level1.webp'
     }
   ];
 
