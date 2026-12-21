@@ -24,7 +24,7 @@
      if(eq&&slot.dataset.equipment!==eq)slot.dataset.equipment=eq;
      const lv=slot.dataset.level||'';
      const top=slot.querySelector('.slot-top');
-     if(top)put(top,'.collection-level','collection-level',lv?`LEVEL ${lv}`:'ΥΠΟ ΣΧΕΔΙΑΣΜΟ',top.firstChild);
+     if(top)put(top,'.collection-level','collection-level',lv?`LEVEL ${lv}`:'ΣΕ ΑΝΑΜΟΝΗ',top.firstChild);
      const title=slot.querySelector('.slot-name');
      if(title)put(slot,'.collection-equipment','collection-equipment',names[eq]||'Εξοπλισμός υπό ενημέρωση',title.nextSibling);
      const status=slot.classList.contains('earned')?'earned':slot.classList.contains('slot-coming')?'coming':'locked';

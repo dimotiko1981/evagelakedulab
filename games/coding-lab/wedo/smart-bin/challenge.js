@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function show(id){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.tab===id)));['build','simulate','debug'].forEach(k=>$(k).hidden=k!==id);}
+function show(id){window.WeDoStage.go(id);}
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.tab));document.querySelectorAll('[data-go]').forEach(t=>t.onclick=()=>show(t.dataset.go));
 const labels={power:'Ισχύς κινητήρα 10',this:'Motor This Way — αρχική φορά',wait:'Αναμονή οποιασδήποτε μεταβολής απόστασης',that:'Motor That Way — αντίθετη φορά',duration:'Λειτουργία κινητήρα 0,5 δευτ.',sound:'Ήχος 1'};
 const correct=['power','this','wait','that','duration','sound','wait','this'];let order=Array(8).fill(null);
@@ -27,7 +27,7 @@ function renderReward(){
  const count=missions.size, all=count===missionIds.length;
  if(all&&!albumOwns()&&window.EduLabBadges){window.EduLabBadges.award('smart-bin',count,missionIds.length);sessionAward=true;}
  const owned=albumOwns(), earned=owned||sessionAward||all;
- $('reward-count').textContent=count+'/3';$('reward-meter').value=count;
+ window.WeDoStage.update(missions,earned,progressSaved);$('reward-meter').value=count;
  document.querySelectorAll('[data-reward-step]').forEach(x=>{const done=missions.has(x.dataset.rewardStep);x.classList.toggle('done',done);x.textContent=(done?'✓ ':'○ ')+missionNames[x.dataset.rewardStep];});
  $('reward-status').textContent=earned?(owned?'Η συλλεκτική κάρτα βρίσκεται στο άλμπουμ σου!':'Η κάρτα ξεκλειδώθηκε για αυτή την επίσκεψη.'):'Η συλλεκτική κάρτα είναι κλειδωμένη.';
  if(!progressSaved)$('reward-status').textContent+=' Η πρόοδος δεν μπορεί να αποθηκευτεί σε αυτόν τον browser.';
@@ -36,3 +36,5 @@ function renderReward(){
 }
 function completeMission(id){if(!missionIds.includes(id))return;const wasAll=missions.size===3;missions.add(id);try{const old=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(old))old.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));localStorage.setItem(progressKey,JSON.stringify([...missions]));progressSaved=true;}catch(e){progressSaved=false;}renderReward();if(!wasAll&&missions.size===3){$('smartbin-reward').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
 renderReward();window.addEventListener('storage',e=>{if(e.key===progressKey){try{const raw=JSON.parse(e.newValue||'[]');if(Array.isArray(raw))raw.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));}catch(_){}renderReward();}else if(e.key==='evagelak-edulab-badges-v1')renderReward();});
+
+window.WeDoStage.initial();

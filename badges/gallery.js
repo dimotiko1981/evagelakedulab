@@ -30,8 +30,8 @@
       id: 'basket', prefix: 'basket', name: 'Ρομποτική Μπασκέτα',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Μπασκέτα LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Ολοκλήρωσε το quiz της Μπασκέτας για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
-      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Παίξε το κουίζ',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Hoop Counter για να κερδίσεις την ασημένια κάρτα.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/basket-level2.webp?v=20261118'
     },
     {
@@ -46,16 +46,16 @@
       id: 'jetfighter', prefix: 'jetfighter', name: 'Jet Fighter',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Jet Fighter LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Το quiz του Jet Fighter θα προστεθεί σύντομα. Η κάρτα παραμένει κλειδωμένη μέχρι τότε.',
-      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Σύντομα διαθέσιμο',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Flight Sequence για να κερδίσεις την ασημένια κάρτα.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/jet-fighter-level2.webp?v=20261118'
     },
     {
       id: 'scorpion', prefix: 'scorpion', name: 'Ρομποτικός Σκορπιός',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ρομποτικός Σκορπιός LEVEL 2 βρίσκεται στο άλμπουμ σου!',
-      lockedDesc: 'Το quiz του Ρομποτικού Σκορπιού θα προστεθεί σύντομα. Η κάρτα παραμένει κλειδωμένη μέχρι τότε.',
-      quizTextEarned: 'Παίξε ξανά', quizTextLocked: 'Σύντομα διαθέσιμο',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Tail Control για να κερδίσεις την ασημένια κάρτα.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/scorpion-level2.webp?v=20261118b'
     },
     {

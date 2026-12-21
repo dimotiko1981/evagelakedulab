@@ -1,0 +1,74 @@
+#lab-page .topline,#lab-page .footline,.board-head{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#lab-page .topline p{margin:6px 0 0;max-width:76ch}
+#lab-page .topline .soft{flex:none}
+#lab-page .workshop,.practice,.debugger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.56fr);gap:18px;margin:18px 0}
+#lab-page :is(.board,.parts,.debugger>div,.console){padding:17px;border-radius:15px;background:#f2f7fa;border:1px solid #dce8ee;min-width:0}
+#lab-page .workshop .board{background:#102e47;color:white;border:0}
+#lab-page .board p{font-size:14px;line-height:1.55;color:#d0e4f2;margin-top:12px}
+#lab-page .board .hint{color:#bed7e5;font-size:13px}
+#capacity{color:#ffdc54;font-size:15px}
+#parts,#line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#lab-page .tile{min-width:0;display:grid;position:relative;place-items:center;align-content:center;min-height:110px;text-align:center;gap:5px;padding:8px 4px;background:white;color:#112f46;border:1px solid #d4e4ee;box-shadow:0 2px 3px #102e470d;border-radius:10px;font-size:13px}
+#lab-page .tile .num{position:absolute;left:5px;top:5px;font-weight:800;font-size:11px;padding:3px 5px;background:#ecf4fa;border-radius:6px}
+#lab-page .tile .repeat-use{position:absolute;top:-3px;right:-3px;padding:4px 5px;border-radius:7px;background:#ffd53f;color:#163758;font-weight:900;font-size:11px}
+#lab-page #parts button:disabled{opacity:.36}
+#lab-page #line .tile:disabled{background:#183c57;border:1.5px dashed #7e9cad;color:#c4dfef;font-size:24px;box-shadow:none}
+#lab-page #line .tile.wrong{box-shadow:inset 0 0 0 3px #ee5845;background:#fff2ee}
+#lab-page #line .tile.correct{box-shadow:inset 0 0 0 3px #35ce9a}
+#lab-page .tile svg{width:auto;max-width:92%;height:66px;display:block;overflow:hidden}
+#lab-page .footline{min-height:46px}
+#lab-page .footline>div{display:flex;gap:8px;align-items:center}
+#lab-page .footline p,#lab-page .console p{font-size:15px;font-weight:600;line-height:1.46}
+#lab-page [role=status][data-result=bad]{color:#a73522}
+#lab-page [role=status][data-result=good]{color:#056747}
+.practice,.debugger{grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr)}
+.arena{background:#071831;border-radius:16px;overflow:hidden;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.telemetry,.instrument{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:14px 19px;font-size:14px;font-weight:650}
+.telemetry span{font-size:11px;letter-spacing:.13em;color:#a7c7da}
+.telemetry strong{font-variant-numeric:tabular-nums;font-size:17px;color:#ffdd6c}
+#picture{position:relative;overflow:hidden}
+#picture svg{display:block;width:100%;height:auto;margin:auto}
+#picture svg text{font-family:Inter,system-ui,sans-serif}
+#light{min-width:23px;border:2px solid #ffffff73;background:#45667e;border-radius:6px;height:15px}
+#lab-page .console{display:flex;flex-direction:column;gap:13px;justify-content:center}
+#lab-page #act{min-height:51px;font-size:17px;white-space:normal}
+#lab-page .utilities{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#lab-page .utilities button{font-size:13px;padding:7px 10px;flex:1}
+#controls,#bug-control,.patch{display:grid;gap:12px}
+.patch{align-content:center}
+#lab-page .input-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px;font-weight:700}
+#lab-page .input-row select,#lab-page .input-row input[type=number]{background:white;padding:9px 10px;min-height:44px;min-width:74px;border-radius:9px;border:1px solid #b8cfdd;color:#113750;font:inherit;font-size:16px;accent-color:#14766e}
+#lab-page .input-row input[type=checkbox]{width:21px;height:21px;accent-color:#0f776e}
+#lab-page .input-row input[type=range]{accent-color:#067577;width:100%;min-width:60px;height:31px;cursor:pointer}
+#lab-page .input-row:has([type=range]){display:grid;grid-template-columns:1fr auto;gap:4px}
+#lab-page .input-row input[type=range]{grid-column:1/-1}
+#lab-page .input-row output{font-weight:850;font-size:18px;min-width:28px;text-align:center}
+#lab-page select:focus-visible,#lab-page input:focus-visible{outline:3px solid #ca8100;outline-offset:3px}
+#lab-page #trace{display:grid;gap:8px;margin-top:14px}
+#lab-page #trace div{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:#103454;min-height:48px;line-height:1.36;border:1px solid #d5e5ee;border-radius:10px;padding:9px 13px;font-size:15px}
+#lab-page #trace b{color:#0c695c}
+#lab-page #trace .bad{background:#fff4ec;color:#913823;border-color:#ffc8a7}
+#lab-page #trace .bad b{color:inherit}
+#lab-page #storage-note{margin-top:12px;font-size:14px}
+@media(min-width:780px) and (max-width:1020px){#lab-page .workshop{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:779px){
+ #lab-page .workshop,.practice,.debugger{grid-template-columns:minmax(0,1fr);gap:11px;margin:12px 0}
+ #lab-page .topline,#lab-page .footline{flex-wrap:wrap;gap:9px}
+ #lab-page .topline .soft{font-size:13px;padding:7px 12px;min-height:38px}
+ #lab-page :is(.board,.parts,.debugger>div,.console){padding:12px}
+ #lab-page .tile{font-size:12px;line-height:1.2;min-height:97px}
+ #lab-page .tile svg{height:56px}
+ #lab-page .tile .num{font-size:10px;left:0;top:1px;padding:2px 3px}
+ #lab-page .footline>div{width:100%}
+ #lab-page .footline button{flex:auto;font-size:14px;padding:10px 12px}
+ #lab-page .topline p,#lab-page .footline p,#lab-page .console p,#lab-page .input-row,#lab-page #trace div{font-size:14px}
+ #lab-page .console{gap:9px}
+ .telemetry,.instrument{padding:10px 12px;font-size:12px}
+ .telemetry strong{font-size:14px}
+ .telemetry span{font-size:10px}
+ #lab-page #act{min-height:45px;font-size:16px}
+ #lab-page .utilities button{padding:7px 5px;font-size:12px}
+}
+@media(max-width:385px){#lab-page .tile{font-size:11px}#lab-page .tile svg{height:47px}#line,#parts{gap:5px}#lab-page .tile{padding:6px 2px}#lab-page .footline button{font-size:13px}}
+@media(max-width:350px){#lab-page #parts,#lab-page #line{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (hover:hover){#lab-page .tile:not(:disabled):hover{background:#e8fafa;border-color:#74b8b2;transform:translateY(-2px)}}

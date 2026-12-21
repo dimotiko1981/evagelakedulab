@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function show(id){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.tab===id)));['build','simulate','debug'].forEach(k=>$(k).hidden=k!==id);}
+function show(id){window.WeDoStage.go(id);}
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.tab));document.querySelectorAll('[data-go]').forEach(t=>t.onclick=()=>show(t.dataset.go));
 const labels={left:'Κίνηση αριστερόστροφα',random:'LED · τυχαία τιμή',sound:'Ήχος 1',right:'Κίνηση δεξιόστροφα',off:'Στάση κινητήρα',light:'LED · σταθερή τιμή',start:'Έναρξη',power:'Ισχύς 2',repeat:'Επανάληψη'};const correct=['left','random','sound'];let order=Array(3).fill(null);function blockArt(id){const v=document.createElement('span');v.className='bin-block-art';const im=document.createElement('img');im.src='blocks/'+id+'.webp';im.alt=labels[id];v.append(im);return v;}
 function renderBuild(){const pool=$('pool');pool.replaceChildren();for(const id of ['off','random','right','sound','left','light']){const b=document.createElement('button');b.type='button';b.className='block-choice';b.dataset.block=id;const l=document.createElement('span');l.className='block-label';l.textContent=labels[id];b.append(blockArt(id),l);b.disabled=!order.includes(null);b.onclick=()=>{const n=order.indexOf(null);if(n>=0){order[n]=id;renderBuild();}};pool.append(b);}const stack=$('stack');stack.replaceChildren();order.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.className='bin-slot';b.dataset.slot=i;b.disabled=!id;const n=document.createElement('span');n.className='bin-slot-num';n.textContent=String(i+1).padStart(2,'0');b.append(n);if(id)b.append(blockArt(id));const l=document.createElement('span');l.textContent=id?labels[id]:'Κενή θέση';b.append(l);b.onclick=()=>{order[i]=null;renderBuild();};stack.append(b);});const n=order.filter(Boolean).length;$('count').textContent=n+'/3';$('check').disabled=n!==3;$('build-feedback').textContent='';$('to-sim').hidden=true;}
@@ -19,7 +19,7 @@ function renderReward(){
  const count=missions.size, all=count===missionIds.length;
  if(all&&!albumOwns()&&window.EduLabBadges){window.EduLabBadges.award('octopus',count,missionIds.length);sessionAward=true;}
  const owned=albumOwns(), earned=owned||sessionAward||all;
- $('reward-count').textContent=count+'/3';$('reward-meter').value=count;
+ window.WeDoStage.update(missions,earned,progressSaved);$('reward-meter').value=count;
  document.querySelectorAll('[data-reward-step]').forEach(x=>{const done=missions.has(x.dataset.rewardStep);x.classList.toggle('done',done);x.textContent=(done?'✓ ':'○ ')+missionNames[x.dataset.rewardStep];});
  $('reward-status').textContent=earned?(owned?'Η συλλεκτική κάρτα βρίσκεται στο άλμπουμ σου!':'Η κάρτα ξεκλειδώθηκε για αυτή την επίσκεψη.'):'Η συλλεκτική κάρτα είναι κλειδωμένη.';
  if(!progressSaved)$('reward-status').textContent+=' Η πρόοδος δεν μπορεί να αποθηκευτεί σε αυτόν τον browser.';
@@ -28,3 +28,5 @@ function renderReward(){
 }
 function completeMission(id){if(!missionIds.includes(id))return;const wasAll=missions.size===3;missions.add(id);try{const old=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(old))old.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));localStorage.setItem(progressKey,JSON.stringify([...missions]));progressSaved=true;}catch(e){progressSaved=false;}renderReward();if(!wasAll&&missions.size===3){$('octopus-reward').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
 renderReward();window.addEventListener('storage',e=>{if(e.key===progressKey){try{const raw=JSON.parse(e.newValue||'[]');if(Array.isArray(raw))raw.filter(x=>missionIds.includes(x)).forEach(x=>missions.add(x));}catch(_){}renderReward();}else if(e.key==='evagelak-edulab-badges-v1')renderReward();});
+
+window.WeDoStage.initial();

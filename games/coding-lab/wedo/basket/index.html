@@ -1,0 +1,65 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Ρομποτική Μπασκέτα · Hoop Counter | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap"><link rel="stylesheet" href="../stage.css?v=4.2"><link rel="stylesheet" href="../missions.css?v=4.2"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<main id="lab-page" class="wrap new-missions" data-game="basket" data-level="2" data-badge="basket" data-key="evagelak-edulab-challenge-wedo-basket-v1" data-program="../../../../workshops/2026-2027/04-robotic-basket/program.webp"><section id="intro" aria-labelledby="lab-title">
+ <div id="showcase">
+  <img class="lab-model" src="../../../../workshops/2026-2027/04-robotic-basket/cover.webp" alt="Ρομποτική Μπασκέτα LEGO WeDo 2.0" fetchpriority="high">
+  <div class="demo-strip" aria-hidden="true"><div class="demo-pulses"><i></i><i></i><i></i></div><span id="demo-step"></span></div>
+  <button type="button" id="demo-motion" aria-label="Παύση κίνησης">Ⅱ</button>
+ </div>
+ <div class="intro-text"><div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 2</div>
+ <h1 id="lab-title">Ρομποτική Μπασκέτα<em lang="en">Hoop Counter</em></h1>
+ <p>Πέτυχε τρία καλάθια στον κινούμενο στόχο και διόρθωσε τον μετρητή πόντων.</p>
+ <div class="button-row">
+        <button class="gold" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg><span>Παίξε τώρα</span></button>
+        <button class="ghost" data-manual>Η κατασκευή</button>
+      </div></div>
+</section>
+<div id="mission-head">
+    <nav aria-label="Αποστολές Challenge" id="missions">
+      <button data-tab="build" aria-controls="build" aria-pressed="true"><b>01</b><span>Συνθέτω</span></button>
+      <button data-tab="simulate" aria-controls="simulate" aria-pressed="false"><b>02</b><span>Δοκιμάζω</span></button>
+      <button data-tab="debug" aria-controls="debug" aria-pressed="false"><b>03</b><span>Βρες το λάθος</span></button>
+    </nav>
+    <button id="reward" aria-label="Πρόοδος για την κάρτα LEVEL 2">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="medal" x2=".8" y2="1"><stop stop-color="#a2b3c3"/><stop offset=".46" stop-color="#ffffff"/><stop offset="1" stop-color="#9cabba"/></linearGradient></defs>
+        <path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#293d51" stroke="#96abba" stroke-width="2"/>
+        <path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#medal)"/>
+        <path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#344c5e"/>
+        <path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#medal)"/>
+      </svg><span><strong id="reward-label">Κάρτα LEVEL 2</strong><span id="meter" aria-hidden="true"><i></i><i></i><i></i></span></span><b id="reward-count" aria-live="polite">0/3</b>
+    </button>
+  </div><section class="mission" id="build" aria-labelledby="build-title">
+ <div class="topline"><div><h2 id="build-title">Φτιάξε το πρόγραμμα</h2><p id="build-task"></p></div><button class="soft" data-manual>Δες το πρόγραμμα</button></div>
+ <div class="workshop">
+  <div class="parts"><h3>Εντολές WeDo</h3><div id="parts"></div></div>
+  <div class="board"><div class="board-head"><h3>Το πρόγραμμά μου</h3><b id="capacity"></b></div><p id="fixed"></p><div id="line" aria-label="Σειρά εντολών"></div><p class="hint">Πάτησε μια εντολή για να την προσθέσεις. Πάτησέ τη ξανά στη σειρά για να την αφαιρέσεις.</p></div>
+ </div>
+ <div class="footline"><p id="build-note" role="status"></p><div><button class="soft" id="clear">Από την αρχή</button><button id="check" class="primary" disabled>Έλεγχος</button></div></div>
+</section>
+<section class="mission" id="simulate" aria-labelledby="sim-title" hidden>
+ <div class="topline"><div><h2 id="sim-title"></h2><p id="sim-task"></p></div><button class="soft" data-manual>Δες το πρόγραμμα</button></div>
+ <div class="practice">
+  <div class="arena">
+   <div class="telemetry"><span>ΠΡΟΣΟΜΟΙΩΣΗ</span><strong id="readout"></strong></div>
+   <div id="picture"></div>
+   <div class="instrument"><span id="event"></span><b id="light"></b></div>
+  </div>
+  <div class="console"><div id="controls"></div><button class="gold" id="act"></button>
+   <div class="utilities"><button id="again" class="soft">Επαναφορά</button><button id="mute" class="soft" aria-pressed="false">Ήχος κλειστός</button></div>
+   <p role="status" id="sim-note"></p><button id="forward" class="primary" hidden>Συνέχεια</button>
+  </div>
+ </div>
+</section>
+<section class="mission" id="debug" aria-labelledby="bug-title" hidden>
+ <div class="topline"><div><h2 id="bug-title">Βρες το λάθος</h2><p id="bug-task"></p></div><button class="soft" data-manual>Δες το πρόγραμμα</button></div>
+ <div class="debugger"><div><h3>Εκτέλεση βήμα βήμα</h3><div id="trace"></div></div>
+ <div class="patch"><div id="bug-control"></div><button class="primary" id="test">Δοκιμή διόρθωσης</button></div></div>
+ <div class="footline"><p role="status" id="debug-note"></p><button class="primary" id="next" hidden>Συνέχεια</button></div>
+</section>
+<p id="storage-note" role="status" hidden></p>
+
+<dialog class="lab-sheet" id="manual" aria-labelledby="manual-title"><header><h2 id="manual-title">Ρομποτική Μπασκέτα</h2><button class="sheet-close" aria-label="Κλείσιμο">×</button></header>
+ <figure><figcaption>Πρόγραμμα WeDo 2.0</figcaption><a target="_blank" rel="noopener" href="../../../../workshops/2026-2027/04-robotic-basket/program.webp"><img alt="Πρόγραμμα Ρομποτική Μπασκέτα, άνοιγμα σε πλήρες μέγεθος" loading="lazy" src="../../../../workshops/2026-2027/04-robotic-basket/program.webp"></a></figure>
+ <a class="sheet-link" href="../../../../workshops/2026-2027/04-robotic-basket/index.html">Δες την κατασκευή</a></dialog>
+ <dialog id="progress-sheet" class="lab-sheet" aria-labelledby="road-title"><header><h2 id="road-title">Κάρτα LEVEL 2</h2><button class="sheet-close" aria-label="Κλείσιμο">×</button></header>
+ <p id="road-note">Ολοκλήρωσε τις 3 αποστολές.</p><div id="steps"></div><a class="sheet-link" href="../../../../badges/index.html#basket-card">Συλλεκτικό άλμπουμ</a></dialog></main><footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+ <script src="../../../../assets/js/badges.js?v=4.2"></script><script src="../stage.js?v=4.2"></script><script src="../missions.js?v=4.2"></script></body></html>

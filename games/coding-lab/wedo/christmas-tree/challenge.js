@@ -78,6 +78,8 @@
   function visit(id, scroll) {
     if (id !== active) { resetDemo(); cancelTrace(); }
     active = id;
+    $('tree').classList.toggle('playing',id === 'simulate');
+    motion();
     missions.forEach(key => { $(key).hidden = id !== key; });
     all('#missions button').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.tab === id)));
     if (scroll) {
@@ -93,7 +95,7 @@
       $('idle').value = $('turn').value = '4';
       changeReading();
     }
-    visit(missing() || 'build', true);
+    visit(done.size && missing() ? missing() : 'simulate', true);
   });
   all('[data-tab]').forEach(el => el.addEventListener('click', () => visit(el.dataset.tab, true)));
 
@@ -430,6 +432,30 @@
   });
   window.addEventListener('pageshow', () => {restore(); progress();});
   window.addEventListener('storage', () => {restore(); progress();});
+  // Keep the hero separate from the full-size clip. Only one may play.
+  const reel=$('demo-video'),toggle=$('demo-motion'),stage=$('showcase');
+  let automatic=!reduced.matches,visible=true;
+  function motion(){
+    if(!automatic||!visible||document.hidden||$('tree').classList.contains('playing')||document.querySelector('#tree dialog[open]')){
+      reel.pause();return;
+    }
+    reel.muted=true;
+    reel.play().catch(()=>{if(reel.paused)updateIcon();});
+  }
+  function updateIcon(){
+    toggle.textContent=reel.paused?'▶':'Ⅱ';
+    toggle.setAttribute('aria-label',reel.paused?'Αναπαραγωγή κίνησης':'Παύση κίνησης');
+  }
+  reel.addEventListener('playing',()=>{stage.classList.add('started');updateIcon()});
+  reel.addEventListener('pause',updateIcon);
+  reel.addEventListener('error',()=>{stage.classList.remove('started');toggle.hidden=true});
+  toggle.addEventListener('click',()=>{automatic=reel.paused;motion()});
+  if('IntersectionObserver' in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;motion()}).observe(stage);
+  all('#tree dialog').forEach(d=>new MutationObserver(motion).observe(d,{attributes:true,attributeFilter:['open']}));
+  document.addEventListener('visibilitychange',motion);
+  window.addEventListener('pagehide',()=>reel.pause());
+  window.addEventListener('pageshow',motion);
+
   restore(); progress(); visit(missing() || 'build',false);
   if (!missing() && badges && !badges.unlocked(project)) badges.award(project,3,3);
   if (location.hash === '#video') $('movie').showModal();

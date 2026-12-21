@@ -272,3 +272,36 @@ body:has(#tree dialog[open]){overflow:hidden}
 @media(max-width:890px){.readout{padding-inline:12px}.stage{grid-template-columns:1.2fr 1fr}.sequence{gap:5px}}
 @media(max-width:745px){.stage{min-height:clamp(223px,61vw,310px)}.readout{padding-inline:clamp(11px,3vw,23px)}}
 @media(max-width:365px){.stage{grid-template-columns:1.32fr 1fr;min-height:196px}.readout{padding:9px 8px}#tree .readout .caption{font-size:11px}.sequence{gap:5px;margin-bottom:12px}.sequence b{width:26px}}
+
+#tree.playing #intro{display:none}
+#tree.playing #mission-head{margin-top:0}
+#tree #intro{background:#07162e;min-height:clamp(310px,29vw,358px);display:flex;align-items:center}
+#tree #intro .intro-text{position:relative;z-index:1}
+#tree #lab-title em{display:flex;align-items:center;gap:10px;color:#66f3d9;font-style:italic;letter-spacing:.065em;line-height:1.15;font-size:clamp(15px,1.42vw,20px);font-weight:900;text-transform:uppercase;margin:8px 0 0}
+#tree #lab-title em:after{content:'';display:block;width:1.25em;height:.67em;transform:skewX(-21deg);background:repeating-linear-gradient(90deg,#ffdb48 0 19%,transparent 19% 34%)}
+#tree #showcase{z-index:0;left:45%;background:#07162e}
+#tree #showcase:after{background:linear-gradient(90deg,#07162e,transparent 28%);pointer-events:none}
+#tree #showcase.started .still{filter:blur(24px);opacity:.42;transform:translate(-50%,-50%) scale(1.15)}
+#tree #demo-video{display:none;position:absolute;top:-25%;left:55%;transform:translateX(-50%);height:141%;width:auto;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#tree #showcase.started #demo-video{display:block}
+#tree #demo-motion{position:absolute;bottom:14px;right:14px;background:#061127ad;color:white;border:1px solid #ffffff59;border-radius:50%;width:40px;height:40px;z-index:3;font-size:15px;padding:0}
+#tree #guide .soft{margin-block:12px}
+@media(max-width:760px){
+ #tree{width:calc(100% - 22px);padding-top:12px}
+ #tree #intro{min-height:0;flex-direction:column;align-items:stretch;border-radius:18px}
+ #tree #showcase{position:relative;inset:auto;width:100%;aspect-ratio:1.79;max-height:340px}
+ #tree #showcase .still,#tree #demo-video{left:50%}
+ #tree #showcase:after{background:linear-gradient(transparent 87%,#07162e)}
+ #tree #intro .intro-text{padding:5px 18px 21px;max-width:none;width:100%}
+ #tree #intro .intro-text p{width:100%;max-width:none;font-size:14px}
+ #tree #intro h1{font-size:clamp(25px,7vw,34px);line-height:1.08;margin:9px 0}
+ #tree #intro h1 br{display:none}
+ #tree #intro h1 em{font-size:15px}
+ #tree #intro .button-row{display:flex;gap:8px;margin-top:14px}
+ #tree #intro :is(.gold,.ghost){flex:1;min-height:44px;padding:9px 5px;font-size:clamp(12px,3.4vw,14px)}
+ #tree #mission-head{flex-direction:column-reverse;align-items:stretch;gap:9px;margin:11px 0}
+ #tree #reward{width:100%;min-height:42px}
+ #tree #missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #tree #missions button{width:auto;flex-direction:column;font-size:clamp(11px,3.18vw,13px);padding:7px 1px;gap:4px;min-height:60px}
+ #tree #missions button b{width:25px;height:23px;font-size:12px}
+}

@@ -372,7 +372,7 @@
     resetRun();
   };
   $('proceed').onclick=()=>tab==='simulate'&&!done.has('debug')?show('debug'):next();
-  $('begin').onclick=()=>show(firstMissing()||'simulate');
+  $('begin').onclick=()=>show(done.size&&firstMissing()?firstMissing():'simulate');
   document.addEventListener('keydown',e=>{
     if(!testing()||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.code==='Escape'){pauseGame();return}

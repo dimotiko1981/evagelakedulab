@@ -1,16 +1,18 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Χριστουγεννιάτικο Δέντρο — Christmas Lights | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap"><link rel="stylesheet" href="challenge.css?v=tree1"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Χριστουγεννιάτικο Δέντρο — Christmas Lights | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap"><link rel="stylesheet" href="challenge.css?v=4.2"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
 <main id="tree" class="wrap">
   <section id="intro" aria-labelledby="lab-title">
-    <div id="showcase" aria-hidden="true">
+    <div id="showcase">
       <div class="still"><img src="../../../../workshops/2026-2027/20-christmas-tree/cover.webp" width="1280" height="720" alt="" fetchpriority="high"><i class="spark"></i></div>
+      <video id="demo-video" width="540" height="960" aria-label="Η πραγματική κατασκευή με τα κινούμενα στολίδια" playsinline muted loop preload="none" src="tree.mp4"></video>
+      <button id="demo-motion" type="button" aria-label="Αναπαραγωγή κίνησης">▶</button>
     </div>
     <div class="intro-text">
       <div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 2</div>
-      <h1 id="lab-title">Χριστουγεννιάτικο<br>Δέντρο <em lang="en">Christmas Lights</em></h1>
+      <h1 id="lab-title">Χριστουγεννιάτικο<br> Δέντρο <em lang="en">Christmas Lights</em></h1>
       <p>Μπορείς να σταματήσεις τα στολίδια ενώ το φως συνεχίζει να αλλάζει χρώμα;</p>
       <div class="button-row">
         <button class="gold" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg><span>Παίξε τώρα</span></button>
-        <button class="ghost" data-film>Δες το βίντεο</button>
+        <button class="ghost" data-guide>Η κατασκευή</button>
       </div>
     </div>
   </section>
@@ -110,13 +112,13 @@
   <div class="reference"><button class="link" data-guide>Πρόγραμμα WeDo 2.0</button><a id="lesson" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Η κατασκευή</a></div>
 
   <dialog id="guide" aria-labelledby="guide-title">
-    <div class="dialog-top"><h2 id="guide-title">Το πρόγραμμα του δέντρου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="dialog-top"><h2 id="guide-title">Χριστουγεννιάτικο Δέντρο</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
     <div class="dialog-body">
       <div id="paper" tabindex="0" role="region" aria-label="Πρόγραμμα WeDo">
         <img src="../../../../workshops/2026-2027/20-christmas-tree/program.webp" id="program" alt="Έναρξη, αποστολή a και επανάληψη αναμονής με απόσταση, ισχύος 5, αριστερόστροφης κίνησης, αναμονής με απόσταση και διακοπής. Λήψη a και επανάληψη των φώτων 9, 7 και 5." width="1672" height="941">
       </div>
       <button id="zoom" class="soft" aria-pressed="false">Μεγέθυνση</button>
-      <p>Το μήνυμα «a» στέλνεται μία φορά, πριν από τον πρώτο βρόχο. Ο δεύτερος βρόχος αλλάζει το χρώμα του LED όσο η πάνω σειρά διαβάζει τον αισθητήρα και ελέγχει τον κινητήρα.</p>
+      <p>Το μήνυμα «a» στέλνεται μία φορά, πριν από τον πρώτο βρόχο. Ο δεύτερος βρόχος αλλάζει το χρώμα του LED όσο η πάνω σειρά διαβάζει τον αισθητήρα και ελέγχει τον κινητήρα.</p><a class="soft" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Δες την κατασκευή</a>
     </div>
   </dialog>
   <dialog id="movie" aria-labelledby="movie-title">
@@ -138,7 +140,7 @@
 </main>
 
 <footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
-<script src="../../../../assets/js/badges.js?v=tree1"></script>
+<script src="../../../../assets/js/badges.js?v=4.2"></script>
 
-<script src="challenge.js?v=tree1"></script>
+<script src="challenge.js?v=4.2"></script>
 </body></html>
