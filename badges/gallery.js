@@ -139,6 +139,14 @@
       fallbackHref: '../assets/images/cards/robotic-boxer-level3.webp'
     },
     {
+      id: 'christmas-tree', prefix: 'christmastree', name: 'Χριστουγεννιάτικο Δέντρο',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Κέρδισες την ασημένια κάρτα του Χριστουγεννιάτικου Δέντρου (LEVEL 2)!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Christmas Lights για να κερδίσεις την ασημένια κάρτα.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
+      fallbackHref: '../assets/images/cards/christmas-tree-level2.webp'
+    },
+    {
       id: 'boxer', prefix: 'wedoboxer', name: 'Boxer',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η μπρονζέ κάρτα Boxer LEVEL 1 βρίσκεται στο άλμπουμ σου!',
