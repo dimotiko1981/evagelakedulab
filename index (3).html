@@ -1,0 +1,138 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Χριστουγεννιάτικο Δέντρο — Christmas Lights | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap"><link rel="stylesheet" href="challenge.css?v=5.0"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<main id="tree" class="wrap">
+  <section id="intro" aria-labelledby="lab-title">
+    <div id="showcase">
+      <canvas role="img" aria-label="Το Δέντρο με τα δύο γαλάζια στολίδια και το LED στη βάση" id="demo-tree" width="660" height="912"></canvas>
+      <button id="demo-motion" type="button" aria-label="Αναπαραγωγή κίνησης">▶</button>
+    </div>
+    <div class="intro-text">
+      <div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 2</div>
+      <h1 id="lab-title">Χριστουγεννιάτικο<br> Δέντρο <em lang="en">Christmas Lights</em></h1>
+      <p>Μπορείς να σταματήσεις τα στολίδια ενώ το φως συνεχίζει να αλλάζει χρώμα;</p>
+      <div class="button-row">
+        <button class="gold" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg><span>Παίξε τώρα</span></button>
+        <button class="ghost" data-guide>Το πρόγραμμα</button>
+      </div>
+    </div>
+  </section>
+    <div id="mission-head">
+    <nav aria-label="Αποστολές Challenge" id="missions">
+      <button data-tab="build" aria-controls="build" aria-pressed="true"><b>01</b><span>Συνθέτω</span></button>
+      <button data-tab="simulate" aria-controls="simulate" aria-pressed="false"><b>02</b><span>Δοκιμάζω</span></button>
+      <button data-tab="debug" aria-controls="debug" aria-pressed="false"><b>03</b><span>Βρες το λάθος</span></button>
+    </nav>
+    <button id="reward" aria-label="Πρόοδος για την ασημένια κάρτα">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="medal" x2=".8" y2="1"><stop stop-color="#a2b3c3"/><stop offset=".46" stop-color="#ffffff"/><stop offset="1" stop-color="#9cabba"/></linearGradient></defs>
+        <path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#293d51" stroke="#96abba" stroke-width="2"/>
+        <path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#medal)"/>
+        <path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#344c5e"/>
+        <path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#medal)"/>
+      </svg><span><strong id="reward-label">Κάρτα LEVEL 2</strong><span id="meter" aria-hidden="true"><i></i><i></i><i></i></span></span><b id="reward-count" aria-live="polite">0/3</b>
+    </button>
+  </div>
+  <section class="mission" id="build" aria-labelledby="title-build">
+    <div class="mission-top">
+      <div><h2 id="title-build" tabindex="-1">Φτιάξε τον βρόχο του κινητήρα</h2>
+      <p>Πάτησε τα μπλοκ με τη σωστή σειρά. Χρειάζεσαι την κλεψύδρα δύο φορές.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα</button>
+    </div>
+    <div class="workspace">
+      <div class="bin">
+        <div class="row"><h3>Εντολές WeDo</h3><span class="counter" id="count">0 / 5</span></div>
+        <div id="bank"></div>
+      </div>
+      <div class="board">
+        <div class="row"><h3>Μετά το μήνυμα «a»</h3><button class="clear" id="reset" disabled>Καθάρισμα</button></div>
+        <div id="slots" role="group" aria-label="Μπλοκ μέσα στη συνεχή επανάληψη"></div>
+      </div>
+    </div>
+    <div class="foot-actions"><p class="message" id="build-note" role="status">Ο κινητήρας πρώτα περιμένει, μετά γυρίζει για λίγο και σταματά.</p>
+    <button class="primary" id="check" disabled>Έλεγχος</button></div>
+  </section>
+  <section class="mission" id="simulate" aria-labelledby="title-simulate" hidden>
+    <div class="mission-top">
+      <div><h2 id="title-simulate" tabindex="-1">Δώσε ρυθμό στο δέντρο</h2>
+      <p>Κάνε την κίνηση να διαρκεί <strong>διπλάσιο χρόνο</strong> από την παύση. Η ισχύς μένει στο 5.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα</button>
+    </div>
+    <div class="workspace simulation">
+      <div class="bin controls">
+        <h3>Δύο μετρήσεις από τον ίδιο αισθητήρα</h3>
+        <label for="idle">1η αναμονή · Παύση <output id="pause-num" for="idle">4</output></label>
+        <input type="range" min="1" max="10" value="4" id="idle" step="1" aria-describedby="range-help">
+        <label for="turn">2η αναμονή · Κίνηση <output id="turn-num" for="turn">4</output></label>
+        <input type="range" min="1" max="10" value="4" id="turn" step="1" aria-describedby="range-help">
+        <p id="range-help">Μεγαλύτερη ένδειξη απόστασης σημαίνει μεγαλύτερη αναμονή. Η προσομοίωση τρέχει αργά για να βλέπεις τις αλλαγές.</p>
+      </div>
+      <div class="stage">
+        <div class="device"><canvas role="img" aria-label="Ο κινητήρας κινεί τα δύο στολίδια. Το LED λειτουργεί ανεξάρτητα." id="mechanism" width="660" height="912"></canvas></div>
+        <div class="readout">
+          <span class="sim-label">ΠΡΟΣΟΜΟΙΩΣΗ</span>
+          <strong id="phase">Έτοιμο</strong>
+          <div class="clock" aria-hidden="true"><i></i></div>
+          <span class="caption">LED του Smart Hub</span>
+          <div class="sequence" aria-label="Μοτίβο φωτός"><b>9</b><b>7</b><b>5</b></div>
+          <button type="button" class="gold" id="run">Δοκιμή</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-actions"><p class="message" id="simulate-note" role="status">Πάτησε «Δοκιμή» και παρατήρησε τι κάνει το LED στην παύση.</p>
+    <button class="primary" id="sim-next" hidden>Συνέχεια</button></div>
+  </section>
+  <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
+    <div class="mission-top">
+      <div><h2 id="title-debug" tabindex="-1">Γιατί δεν ανάβει το δέντρο;</h2>
+      <p>Η πάνω σειρά στέλνει «a». Διόρθωσε τον φάκελο και βάλε τα φώτα στη σειρά <strong>9, 7, 5</strong>.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα</button>
+    </div>
+    <div class="workspace puzzle">
+      <div class="bin">
+        <h3>Σύνδεσε τις δύο σειρές</h3>
+        <div class="mail">
+          <div id="send" class="tile"></div><i aria-hidden="true"></i>
+          <button id="receive" class="tile"></button>
+        </div>
+        <p class="helper">Πάτησε τον δεύτερο φάκελο για να αλλάξεις το γράμμα που περιμένει.</p>
+      </div>
+      <div class="board">
+        <h3>Μοτίβο φωτισμού</h3>
+        <div class="light-lab"><div id="bulbs" role="group" aria-label="Μπλοκ φωτισμού"></div><div class="test-view"><canvas role="img" aria-label="Φωτισμός του δέντρου με τη σειρά των δικών σου εντολών" id="test-tree" width="660" height="912"></canvas><span id="test-led">LED</span></div></div>
+        <p class="helper">Πάτησε δύο μπλοκ για να αλλάξουν θέση.</p>
+      </div>
+    </div>
+    <div class="foot-actions"><p class="message" id="debug-note" role="status">Τρέξε το πρόγραμμα για να δεις τι συμβαίνει.</p>
+      <div class="button-row"><button class="soft" id="retry">Από την αρχή</button><button class="primary" id="test">Εκτέλεση</button></div>
+    </div>
+  </section>
+  <p id="save-note" role="status" hidden>Η πρόοδος θα μείνει μόνο εδώ μέχρι να κλείσεις το παιχνίδι. Μπορείς να κατεβάσεις την κάρτα όταν ολοκληρώσεις τις αποστολές.</p>
+  <div class="reference"><button class="link" data-guide>Πρόγραμμα WeDo 2.0</button><a id="lesson" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Η κατασκευή</a></div>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Χριστουγεννιάτικο Δέντρο</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="dialog-body">
+      <div id="paper" tabindex="0" role="region" aria-label="Πρόγραμμα WeDo">
+        <img src="../../../../workshops/2026-2027/20-christmas-tree/program.webp" id="program" alt="Έναρξη, αποστολή a και επανάληψη αναμονής με απόσταση, ισχύος 5, αριστερόστροφης κίνησης, αναμονής με απόσταση και διακοπής. Λήψη a και επανάληψη των φώτων 9, 7 και 5." width="1672" height="941">
+      </div>
+      <button id="zoom" class="soft" aria-pressed="false">Μεγέθυνση</button>
+      <p>Το μήνυμα «a» στέλνεται μία φορά, πριν από τον πρώτο βρόχο. Ο δεύτερος βρόχος αλλάζει το χρώμα του LED όσο η πάνω σειρά διαβάζει τον αισθητήρα και ελέγχει τον κινητήρα.</p><a class="soft" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Δες την κατασκευή</a>
+    </div>
+  </dialog>
+  <dialog id="prize" aria-labelledby="prize-title">
+    <div class="dialog-top"><h2 id="prize-title">Η ασημένια κάρτα σου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="dialog-body"><img id="front" src="../../../../assets/images/cards/christmas-tree-level2.webp" alt="Χριστουγεννιάτικο Δέντρο · LEVEL 2" width="1260" height="1760">
+      <p id="prize-text"></p><div class="button-row">
+        <button id="resume" class="primary">Συνέχεια</button>
+        <a id="download" class="soft" download="EVAGELAK-CHRISTMAS-TREE-LEVEL-2.webp" hidden>Λήψη WebP</a>
+        <a id="album" class="primary" href="../../../../badges/index.html#christmastree-card" hidden>Το άλμπουμ μου</a>
+      </div>
+    </div>
+  </dialog>
+</main>
+
+<footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+<script src="../../../../assets/js/badges.js?v=4.2"></script>
+
+<script src="../../../../assets/js/edu-mechanics.js?v=1"></script>
+<script src="mechanism.js?v=1"></script>
+<script src="challenge.js?v=5.0"></script>
+</body></html>
