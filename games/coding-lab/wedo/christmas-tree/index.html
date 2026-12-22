@@ -1,17 +1,464 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Χριστουγεννιάτικο Δέντρο — Christmas Lights | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap"><link rel="stylesheet" href="challenge.css?v=4.2"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Χριστουγεννιάτικο Δέντρο — Christmas Lights | EVAGELAK CODING LAB</title><link rel="icon" href="../../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../../lesson.css"><style id="tree-style">
+/* WeDo 2.0 · Christmas Lights */
+html{scroll-padding-top:0;scroll-behavior:auto}
+#tree{--night:#071730;--ink:#12344a;--line:#d5e4eb;--gold:#ffda46;color:var(--ink);padding:24px 0 42px;max-width:1180px}
+#tree h1,#tree h2,#tree h3,#tree p{margin:0;color:inherit}
+#tree h2{font-size:clamp(21px,2.4vw,29px);line-height:1.22}
+#tree h3{font-size:17px;letter-spacing:-.02em}
+#tree p{font-size:16px;line-height:1.56;color:#466074}
+#tree button,#tree a{font:inherit;line-height:1.25;font-weight:750;transition:background .16s,box-shadow .16s,transform .15s;border:0;cursor:pointer;touch-action:manipulation}
+#tree button:disabled{cursor:default}
+#tree :is(button,a):focus-visible{outline:3px solid #e79218;outline-offset:3px}
+#tree :is(button,a):not(:disabled):active{transform:translateY(2px)}
+#tree .button-row{display:flex;align-items:center;gap:12px;flex-shrink:0;flex-wrap:wrap}
+#tree :is(.gold,.ghost,.primary,.soft){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:12px 19px;font-size:15px;border-radius:12px;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+#tree .gold{color:#142238;background:linear-gradient(180deg,#ffe678,#ffca28);box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721}
+#tree .gold svg{width:17px;height:17px}
+#tree .ghost{color:#fff;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff50}
+#tree .soft{color:#193e5b;background:#eaf3f8;min-height:40px;padding:10px 15px}
+#tree .primary{color:white;background:#163e5a}
+#tree :is(.primary,.gold):disabled{opacity:.52}
+#tree .primary span{background:#ffffff20;font-size:13px;border-radius:5px;padding:3px 5px}
+@media(hover:hover){
+ #tree :is(.gold,.ghost,.primary,.soft):not(:disabled):hover{filter:brightness(1.09);transform:translateY(-2px)}
+ #tree .ghost:hover{background:#ffffff24}
+ #tree .soft:hover{background:#d6e5ec}
+}
+.overline{display:flex;align-items:center;gap:13px;font-size:12px;line-height:1.3;font-weight:850;letter-spacing:.13em;color:#ffe46e}
+.overline span{display:inline-block;background:var(--gold);color:#152943;padding:6px 10px;border-radius:6px;letter-spacing:.08em;font-size:11px}
+.intro-text .button-row{margin-top:23px}
+#mission-head,#missions,#missions button,#reward{display:flex;align-items:center;gap:10px}
+#mission-head{margin:17px 0;justify-content:space-between;scroll-margin-top:12px}
+#missions{flex:1}
+#missions button{padding:10px 16px;min-height:54px;background:#fff;border-radius:13px;border:1px solid var(--line);color:#2e5066;justify-content:center;letter-spacing:-.018em}
+#missions button b,.road-body button b{width:29px;height:29px;display:grid;place-items:center;background:#e9f2f6;border-radius:9px;font-size:13px;font-weight:850}
+#missions button[aria-pressed=true]{color:white;background:#163a52;border-color:#163a52;box-shadow:0 3px 10px #12344a1a}
+#missions button[aria-pressed=true] b{background:#ffda46;color:#18344c}
+#missions button.done b,.road-body button.done b{background:#5ef0be;color:#0c4a3e}
+#tree #reward{background:#f0f7ff;color:#29405a;padding:7px 15px;border-radius:13px;border:1px solid #bfd3e3}
+#reward svg{width:33px;height:38px}
+#reward strong{display:block;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+#reward-count{font-size:18px;letter-spacing:-.05em}
+#meter{display:flex;gap:3px;margin-top:5px}
+#meter i{height:5px;flex:1;border-radius:2px;background:#cedce8}
+#meter .done{background:#3295bb}
+/* Code missions */
+.mission,.brief{padding:clamp(16px,2.05vw,26px);background:white;box-shadow:0 5px 25px #12344a08;border:1px solid var(--line);border-radius:20px}
+.mission-top,.foot-actions,.brief,.bin-heading,.program-title,.lab-result,.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#tree{--slate:#162d45;--border:#cedee5;--green:#00694f}
+#intro .intro-text{width:59%;padding:clamp(24px,3.1vw,39px) clamp(22px,3.4vw,47px)}
+.overline{color:#dae4ee}
+#tree h1{font-size:clamp(36px,3.65vw,49px);letter-spacing:-.043em;font-weight:840;line-height:1.06;margin:14px 0}
+#tree h1 em{display:inline-block;font-size:.57em;line-height:1.1;letter-spacing:-.035em;color:#ffdd76;vertical-align:.13em;margin-left:.23em;font-weight:740;white-space:nowrap}
+#tree .intro-text p{color:#d2dde9;max-width:44ch;line-height:1.5;font-size:clamp(15px,1.3vw,17px)}
+#tree .mission-top p{margin-top:5px}
+#tree :is(button,a){-webkit-tap-highlight-color:transparent}
+#tree button:focus-visible,#tree a:focus-visible,#tree input:focus-visible{outline-offset:3px;outline:3px solid #f39d18}
+#tree .mission-top h2[tabindex]:focus{outline:none}
+#mission-head{scroll-margin-top:14px}
+#tree #reward{text-align:left}
+#tree #reward:hover{background:#e2eef6}
+#tree .mission{scroll-margin-top:12px}
+.workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 17px}
+.bin,.board,.stage{border-radius:15px;min-width:0;padding:16px 18px}
+.bin{background:#eff5f7;border:1px solid #e6eff2}
+.board,.stage{color:#fff;background:#10293d}
+.board{background:radial-gradient(circle,#fff1 1px,transparent 1.15px) 0 0/14px 14px,linear-gradient(135deg,#102f47,#102335)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:31px}
+#tree .counter{font-size:13px;font-weight:700;color:#4b6a7a}
+#tree .clear,#tree .link{border:0;background:none;color:#dfebf7;padding:8px 0;font-size:13px}
+#tree .clear:disabled{opacity:.6}
+#bank,#slots,.mail,#bulbs{display:grid;align-items:stretch;gap:9px;margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#slots{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tree .tile{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:6px;border:1px solid #d5e4eb;border-radius:10px;padding:8px 1px;color:#143852;background:white;font-size:13px;text-align:center;line-height:1.25;font-weight:730;min-width:0;min-height:118px;box-shadow:0 2px 3px #15384908}
+#tree .tile.empty{background:#ffffff08;color:#b9d1e4;border:1.5px dashed #829bad;font-size:19px;box-shadow:none}
+#tree .tile.empty.next{border-color:var(--gold);color:var(--gold);background:#ffcf230e}
+#tree #bank .tile:disabled{box-shadow:none;opacity:.47}
+#tree .tile.chosen,#tree .tile.lit{outline:3px solid #ffdb57;outline-offset:0;background:#fffbea}
+#tree .tile.wrong{outline:3px solid #ff7b67}
+#tree .tile .qty{position:absolute;right:4px;top:4px;padding:2px 4px;color:#235970;background:#e8f4f9;font-size:11px;font-weight:800;border-radius:6px}
+#tree .piece{position:relative;display:block;width:min(78%,54px);aspect-ratio:185/281;flex:none}
+.piece i{position:absolute;background-repeat:no-repeat;display:block}
+.piece i{inset:0 0 auto;width:100%;border-radius:8% 8% 10% 10% / 6% 6% 7% 7%}
+.piece .letter{position:absolute;border-radius:8%;color:#0a1e2d;background:#fff;bottom:6%;left:20%;width:61%;height:23%;display:grid;place-items:center;line-height:1;font-style:normal;font-weight:650;font-size:clamp(15px,1.6vw,23px)}
+#tree .message{flex:1;font-size:15px;font-weight:550;line-height:1.5;overflow-wrap:anywhere}
+#tree .good{color:var(--green)}
+#tree .bad,#tree #save-note{color:#9e342b}
+#tree #save-note{font-size:14px;padding-top:14px}
+.foot-actions{min-height:48px}
+.foot-actions .button-row{gap:8px}
+.mail{grid-template-columns:1fr .4fr 1fr;align-items:center;gap:8px}
+.mail>i{border-top:2px dashed #829eaf;position:relative}
+.mail>i:after{content:'';position:absolute;inset:-5px 0 auto auto;width:8px;height:8px;transform:rotate(45deg);border:solid #829eaf;border-width:2px 2px 0 0}
+#tree #send{background:#ffffffa8}
+#tree #receive{border-color:#6a97ac}
+#bulbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tree #bulbs .piece,#tree .mail .piece{width:min(80%,60px)}
+#tree #bulbs .tile,#tree .mail .tile{min-height:130px}
+#tree #bulbs .tile{color:#31506a}
+#tree dialog{padding:0;border:none;border-radius:21px;box-shadow:0 20px 90px #00112c66;max-height:92dvh;max-width:94vw;background:#fff;color:var(--ink);width:850px;overscroll-behavior:contain}
+#tree dialog::backdrop{background:#03132ed9;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-top{position:sticky;top:0;background:#fff;padding:14px 22px;z-index:3;border-bottom:1px solid var(--line)}
+#tree .dialog-top h2{font-size:22px}
+#tree .close{background:#e8f0f5;color:#18344c;font-size:27px;font-weight:400;line-height:1;flex-shrink:0}
+.guide-body,.road-body{padding:20px}
+.model{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.model img,#scroll-code img,.foil img{height:auto;max-width:100%;display:block}
+.model img{border-radius:15px}
+.model dl{margin:0;display:grid;gap:10px}
+.model dl div{display:flex;align-items:center;gap:12px}
+.model dt{color:white;background:#143956;border-radius:9px;font-weight:850;font-size:16px;flex-shrink:0;width:34px;height:34px;display:grid;place-items:center}
+.model dd{margin:0;font-size:15px;line-height:1.3;font-weight:650}
+#tree .guide-body p{margin:16px 0}
+#scroll-code{overflow:auto;max-height:56vh;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+#scroll-code.large img{width:1290px;max-width:none}
+#tree #road{width:470px}
+#tree .road-body button{margin:12px 0 0;padding:13px;width:100%;background:#eef6fa;color:#143953;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px}
+.road-body button span{margin-left:auto;color:#00734d}
+#tree #prize{width:720px;color:white;background:radial-gradient(circle at 30% 52%,#6793b580,transparent 58%),linear-gradient(125deg,#142d49,#08142c)}
+#prize .close{position:absolute;right:14px;top:14px;z-index:2;background:#ffffff1a;color:white}
+.prize-body{display:flex;align-items:center;gap:32px;padding:40px}
+.foil{position:relative;width:45%;flex-shrink:0;overflow:hidden;border-radius:6%;box-shadow:0 10px 30px #0008;transform:rotate(-4deg)}
+.foil:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8,transparent 65%);transform:translateX(-140%)}
+#prize[open] .foil:after{animation:shine 1.9s .2s 1 both}
+@keyframes shine{0%{transform:translateX(-140%)}50%,100%{transform:translateX(140%)}}
+#tree #prize-title{margin:12px 0;font-size:clamp(24px,3.2vw,36px);line-height:1.15}
+#tree #prize p{color:#d4e4f5;margin-bottom:14px}
+.prize-info a{margin-top:10px;width:100%}
+/* Prize overlay stability: keep the card on a stable compositing layer.
+   The shine still plays once; the confetti and award melody are unchanged. */
+#tree #prize::backdrop{background:#03132ee0;backdrop-filter:none}
+#tree #prize .foil{backface-visibility:hidden;transform:rotate(-4deg) translateZ(0)}
+#tree #prize .foil::after{pointer-events:none;backface-visibility:hidden;will-change:transform}
+
+
+/* Silver award dialog / stable modal geometry (v3)
+   The confetti formerly lived directly in the scrollable <dialog>, so moving
+   absolute elements could enlarge its scroll overflow and jitter its painting.
+   Isolate flakes in a clipping, layout-neutral layer instead. */
+html:has(#tree){scrollbar-gutter:stable;}
+#tree #prize{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  isolation:isolate;
+  contain:paint;
+}
+#tree #prize::backdrop{
+  background:rgba(3,19,46,.88)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#tree #prize .prize-body{
+  position:relative;
+  z-index:1;
+}
+#tree #prize .close{z-index:5;}
+#tree #prize .prize-confetti-layer{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden;
+  z-index:4;
+  isolation:isolate;
+  pointer-events:none;
+  contain:layout paint style;
+}
+#tree #prize .prize-confetti-layer>i{
+  position:absolute;
+  top:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+/* Keep the card itself static: no transform compositing or infinite effects. */
+#tree #prize .foil{
+  transform:rotate(-4deg)!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  flex-shrink:0;
+}
+#tree #prize .foil img{
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  backface-visibility:visible;
+}
+/* The light sweep is only a single short pass, not a forever-loop. */
+#tree #prize[open] .foil::after{
+  animation:shine 1.3s .25s 1 both!important;
+  pointer-events:none;
+  will-change:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  #tree #prize[open] .foil::after{animation:none!important;opacity:0!important;}
+}
+/* Christmas Lights */
+#tree a{text-decoration:none}
+#intro{position:relative;overflow:hidden;border-radius:22px;background:#061b32;color:#fff;isolation:isolate;box-shadow:0 6px 24px #102f4418}
+#showcase,#scene{position:absolute;inset:0;overflow:hidden}
+#showcase{z-index:0}
+#village{display:block;width:100%;height:100%;object-fit:fill}
+#showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06162e 0%,#071d38f7 25%,#071d39e3 37%,#071b3896 45%,transparent 62%);pointer-events:none}
+#tree #intro .intro-text{width:53%;position:relative;z-index:1;padding:clamp(23px,3vw,39px) clamp(26px,3.8vw,48px)}
+#tree #lab-title{font-size:clamp(35px,3.93vw,51px);font-weight:860;line-height:1.04;letter-spacing:-.043em;margin:12px 0}
+#tree #lab-title em{display:flex;align-items:center;color:#ffdd85;font-size:.48em;margin:12px 0 0;letter-spacing:-.018em;gap:12px;font-style:normal}
+#tree #lab-title em::after{content:"";display:block;width:77px;height:2px;background:linear-gradient(90deg,#eac575,transparent)}
+#tree #intro p{max-width:39ch;color:#e0eaf8}
+#tree #demo-motion,#tree #sound,#tree .close{height:39px;width:39px;border:1px solid #ffffff50;display:grid;place-items:center;line-height:1;padding:0;border-radius:11px;color:white;background:#061833be}
+#tree #demo-motion{position:absolute;bottom:15px;right:15px;z-index:3;font-size:16px}
+#tree .close{background:#e8f0f5;color:#18344c;border:none}
+#tree #prize .close{background:#ffffff20;color:white}
+#tree.playing #intro{display:none}
+#tree.playing #mission-head{margin-top:0}
+#tree .mission-top p,#tree .brief p{margin-top:6px;max-width:84ch;line-height:1.4}
+#tree :is(.mission-top,.brief) button{flex-shrink:0}
+#tree h2:focus,#arena:focus{outline:none}
+#tree #bank .tile,#tree #slots .tile{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:grab}
+#tree #slots .tile:disabled,#tree #bank .tile:disabled{cursor:default}
+#tree #bank .tile:not(:disabled):hover,#tree .tile:not(:disabled):hover{border-color:#3399a8}
+#tree .tile.dragging{opacity:.55}
+#tree .tile.drop{outline:2px solid #55ffea}
+#tree .tile span:not(.piece){max-width:100%}
+#tree #slots .piece{width:min(68%,47px)}
+#tree #slots .tile{min-height:112px;font-size:12px}
+#tree .loop{position:relative;margin-top:12px;padding:12px 9px 7px;background:#ffda3d13;border:2px solid #dcb653;border-bottom:none;border-radius:15px 15px 0 0}
+.loop::before{content:"⟳";position:absolute;right:10px;top:-15px;background:#ffdb58;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font:900 20px/1 system-ui;color:#17233c}
+#slots{margin-top:0;gap:6px}
+#tree #bank .tile{min-height:131px}
+#tree .board .clear,#tree #restart{min-height:36px}
+#tree .tile .qty{right:3px;top:3px;background:#133950;color:white;border:1px solid white;padding:4px;line-height:1}
+#tree .button-row .primary{gap:12px}
+#tree #check{min-width:151px}
+#tree .foot-actions button{min-height:44px}
+#tree .hint{font-size:14px;line-height:1.45;margin-top:14px}
+#tree .repair{display:grid;grid-template-columns:1fr 1.15fr .77fr;gap:15px;margin:20px 0}
+#tree #send{cursor:default}
+#tree .mail{display:grid}
+#tree .mail,#tree #bulbs{margin-top:16px;gap:8px}
+#tree .tile.wrong{outline:3px solid #f77869}
+#tree #receive:not(:disabled){box-shadow:inset 0 0 0 1px #5da3ba}
+#tree #bulbs .lit{box-shadow:0 0 14px #dea63c77}
+#bench{border-radius:16px;background:radial-gradient(ellipse at 50% 33%,#226583,#081f3d 78%);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+#debug-model{display:block;width:100%;height:166px;object-fit:contain}
+#bench span{letter-spacing:.14em;color:#bbdbec;font-size:10px;font-weight:800}
+#lamp-state{display:block;font-size:16px;margin:2px 0 6px}
+#bench .light-meter{justify-content:center}
+#tree .brief{background:transparent;box-shadow:none;border:none;padding:0 2px 18px}
+#arena{background:#0b223d;color:white;display:grid;grid-template-columns:1.4fr 1fr;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px #0e273b19}
+.village{position:relative;display:grid;grid-template-rows:1fr 48px;min-width:0;background:#061731}
+#scene{bottom:48px}
+.hud,.instruments{display:flex;align-items:center;justify-content:space-between}
+.hud{position:absolute;top:0;left:0;right:0;padding:14px 16px;pointer-events:none}
+#tree #sound{pointer-events:auto}
+#sound svg{width:20px}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+.scoreline{display:flex;align-items:center;gap:10px;padding:8px 13px;background:#021429d9;border:1px solid #d3f0ff40;border-radius:13px;font-size:14px;letter-spacing:.03em}
+#stars{display:flex;gap:5px}
+#stars i{display:block;width:18px;height:18px;background:#65829d;clip-path:polygon(50% 0,65% 32%,100% 38%,74% 64%,81% 100%,50% 82%,19% 100%,26% 64%,0% 38%,35% 32%)}
+#stars .earned{background:linear-gradient(#fff8c5,#ffcf32)}
+.instruments{grid-row:2;padding:0 18px;background:#061a30;border-top:1px solid #97c5eb24;font-size:14px}
+.light-meter{display:flex;align-items:center;gap:8px;color:#c5d6e5;font-size:12px;font-weight:800;letter-spacing:.05em}
+.light-meter b{display:grid;place-items:center;width:26px;height:26px;line-height:1;border-radius:50%;font-size:13px;background:#15334a;border:1px solid #4f657c;color:#c5d5e5}
+.light-meter b:nth-child(1),#lamp-test b[data-value="9"]{--led:#ff4843}
+.light-meter b:nth-child(2),#lamp-test b[data-value="7"]{--led:#36ef9a}
+.light-meter b:nth-child(3),#lamp-test b[data-value="5"]{--led:#499dff}
+.light-meter b.on{background:#fff;color:#0f2239;border-color:var(--led);box-shadow:0 0 0 2px var(--led),0 0 14px var(--led)}
+#console{background:linear-gradient(145deg,#11324c,#091a32);padding:clamp(17px,2.1vw,30px);display:flex;flex-direction:column;min-width:0;border-left:1px solid #81b9de36}
+#tree #house-name{font-size:24px;line-height:1.25;color:#ffdc73}
+#tree #restart{color:#d8e6f4}
+#tree #riddle{font-size:17px;font-weight:600;line-height:1.42;min-height:3em;color:#f5fbff;margin:8px 0}
+.rhythm{--hit:#ffdc79;--shadow:#af6d15;margin:6px 0 10px;padding:0}
+#move-row{--hit:#74f1df;--shadow:#1e8e91}
+.rhythm label{font-size:15px;display:flex;align-items:center;gap:8px;font-weight:750;color:#fff}
+.rhythm label i{font-style:normal;font-size:15px;color:var(--hit)}
+#move-row label i{font-size:21px;line-height:1}
+.rhythm .row>span{font-size:12px;color:#bed3e5}
+.rail{position:relative;margin-top:5px}
+.beats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.beats b{display:grid;place-items:center;height:45px;border-radius:8px;background:#254662;border:1px solid #ffffff21;color:#c4d6e7;box-shadow:0 3px 0 #031628;font-weight:740;font-size:15px;line-height:1}
+.beats b.filled{background:var(--hit);color:#082439;box-shadow:0 3px 0 var(--shadow)}
+.beats b.last{outline:1.75px solid white;outline-offset:1px}
+.beats b.playhead{background:white;color:#0b2840;box-shadow:0 0 22px var(--hit);transform:translateY(-3px)}
+.rail input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0;padding:0;opacity:0;appearance:none;-webkit-appearance:none;touch-action:pan-y}
+.rail input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10%;height:45px}
+.rail input::-moz-range-thumb{width:10%;height:45px}
+.rail:focus-within{outline:2px solid #fff;outline-offset:5px;border-radius:6px}
+#tree #simulate-msg{font-size:14px;line-height:1.38;color:#d4e5f1;margin:8px 0;min-height:2.9em}
+#tree #simulate-msg.oops{color:#ffcca7}
+#tree #simulate-msg.ok{color:#83f6c4}
+#console .button-row{margin-top:auto;flex-wrap:nowrap}
+#tree #console .gold{flex:auto}
+#tree .note{font-size:14px;margin:16px 3px 0}
+#tree .close{font-size:27px}
+#tree #scroll-code img{width:100%;height:auto}
+#tree #scroll-code.large img{width:1400px;max-width:none}
+#tree #prize[open] .foil:after{animation:shine 1.8s .2s both}
+#tree :is(button,input){-webkit-tap-highlight-color:transparent}
+@media(min-width:861px) and (max-width:1060px){
+ #tree #intro .intro-text{padding:27px 30px}
+ #arena{grid-template-columns:1.16fr 1fr}
+ #tree .bin,#tree .board{padding-inline:13px}
+ #tree .tile{font-size:12px}
+}
+@media(max-width:860px){
+ #tree.wrap{width:calc(100% - 28px)}
+ #tree #intro .intro-text{padding:26px 23px;width:56%}
+ #tree #intro .button-row{gap:8px;margin-top:19px}
+ #tree #intro button:not(#demo-motion){padding:9px 12px;font-size:14px}
+ #tree #intro p{font-size:15px}
+ #missions,#mission-head{gap:7px}
+ #missions button{font-size:14px;padding:9px 11px;gap:7px}
+ #tree #reward{padding-inline:10px;gap:8px}
+ #reward>span{display:none}
+ .workspace{grid-template-columns:1fr}
+ #tree #bank .tile{min-height:112px}
+ #tree .repair{grid-template-columns:1fr 1fr;gap:10px}
+ #bench{grid-column:1/-1;flex-direction:row;gap:18px}
+ #debug-model{height:142px;width:112px}
+ #arena{grid-template-columns:1fr 1fr}
+ .village{grid-template-rows:1fr 42px}
+ #scene{bottom:42px}
+ #tree #riddle{font-size:15px}
+ .beats{gap:3px}
+ .beats b{height:39px;font-size:14px;border-radius:6px}
+ #tree #simulate-msg{font-size:13px}
+ .model{grid-template-columns:1fr}
+ #tree .mission-top,#tree .brief{gap:12px}
+ #tree .mission-top p,#tree .brief p{font-size:14px}
+ .hud{padding:10px}
+ .scoreline{padding:7px 10px;gap:7px}
+ #stars i{width:14px;height:14px}
+}
+@media(max-width:680px){
+ #tree.wrap{width:calc(100% - 22px);padding-top:12px}
+ #intro{display:flex;flex-direction:column;border-radius:18px}
+ #showcase{position:relative;width:100%;height:clamp(212px,65vw,322px)}
+ #showcase::after{background:linear-gradient(transparent 89%,#071a33)}
+ #tree #intro .intro-text{background:linear-gradient(#071a33,#071930);padding:5px 19px 21px;width:100%}
+ #tree #lab-title{font-size:clamp(26px,7vw,34px);line-height:1.07;letter-spacing:-.036em;margin:9px 0}
+ #tree #lab-title em{display:inline-flex;font-size:.55em;margin:0 0 0 6px;vertical-align:.14em}
+ #tree #lab-title em:after{display:none}
+ #tree #intro p{font-size:14px;line-height:1.42;max-width:44ch}
+ #tree #intro .button-row{margin-top:14px}
+ #tree #intro button:not(#demo-motion){font-size:13px;min-height:42px}
+ #tree #demo-motion{right:10px;bottom:9px;height:34px;width:34px}
+ .overline{gap:10px;font-size:10px}
+ .overline span{font-size:10px;padding:5px 8px}
+ #mission-head{flex-direction:column-reverse;align-items:stretch;gap:9px;margin:11px 0}
+ #tree #reward{width:100%;padding:5px 11px;gap:9px}
+ #reward>span{display:flex;align-items:center;gap:12px;flex:auto}
+ #meter{flex:auto;margin:0}
+ #reward svg{width:24px;height:27px}
+ #reward-count{font-size:15px}
+ #missions button{flex-direction:column;width:33.33%;font-size:13px;padding:6px 1px;gap:4px;line-height:1.2;white-space:nowrap;letter-spacing:-.03em}
+ #missions button b{width:25px;height:23px;border-radius:7px;font-size:12px}
+ .mission{padding:14px 11px}
+ #tree .mission-top{flex-direction:column-reverse;align-items:flex-start;gap:9px}
+ #tree .mission-top .soft,#tree #scale,#tree .brief .soft{font-size:12px;min-height:33px;padding:8px}
+ #tree .mission-top p,#tree .brief p,#tree .message,#tree .guide-body p{font-size:14px;line-height:1.42}
+ #tree .mission-top h2,#tree .brief h2{font-size:21px}
+ .workspace{margin:12px 0;gap:10px}
+ #tree .bin,#tree .board{padding:10px;border-radius:11px}
+ #tree h3{font-size:15px}
+ #tree #bank,#tree #slots{gap:4px}
+ #tree .tile,#tree #slots .tile{font-size:11.5px;line-height:1.12;min-height:95px}
+ #tree #bank .tile{min-height:102px}
+ #tree .piece{width:min(74%,44px)}
+ #tree #slots .piece{width:min(80%,42px)}
+ #tree .loop{padding:12px 3px 2px}
+ #tree .tile .qty{font-size:10px;padding:3px;right:1px;top:2px}
+ #tree #slots .tile{font-size:10.4px;letter-spacing:-.035em;min-height:82px}
+ #tree .foot-actions{flex-direction:column;align-items:stretch;gap:12px}
+ #tree .foot-actions button{flex:auto;padding:10px;font-size:14px}
+ #tree .brief{display:block;padding-bottom:10px}
+ #tree .brief p{font-size:13px}
+ #tree .brief{position:relative}
+ #tree .brief .soft{display:inline-flex;position:absolute;right:0;top:-3px;padding:7px;min-height:31px;font-size:12px}
+ #tree .brief h2{padding-right:99px}
+ #arena{grid-template-columns:1fr;border-radius:16px}
+ .village{grid-template-rows:min(67vw,34svh,333px) 38px}
+ #scene{bottom:38px}
+ .instruments{font-size:13px;padding:0 13px}
+ .light-meter{gap:7px}
+ .light-meter b{width:23px;height:23px;font-size:12px}
+ #tree #sound{width:34px;height:34px}
+ #tree #console{padding:12px 15px 17px;border:none}
+ #console .row{min-height:22px}
+ #tree #house-name{font-size:19px}
+ #tree #restart{min-height:29px;font-size:12px;padding:3px}
+ #tree #riddle{font-size:15px;min-height:2.65em;margin:2px 0 6px;line-height:1.35}
+ .rhythm{margin:3px 0 6px}
+ .rhythm .row>span{font-size:11px}
+ .rhythm label{font-size:14px}
+ .beats{gap:4px}
+ .beats b{height:38px}
+ #tree #simulate-msg{margin:7px 0 6px;min-height:2.7em;font-size:13px}
+ #tree #console .button-row button{min-height:42px;font-size:14px;padding:9px 10px}
+ #tree .note{font-size:13px;margin:12px 2px 0}
+ #tree .repair{grid-template-columns:1fr;gap:10px;margin:14px 0}
+ #tree #bulbs .piece,#tree .mail .piece{width:42px}
+ #tree #bulbs .tile,#tree .mail .tile{min-height:94px;font-size:13px}
+ #tree #bulbs,#tree .mail{margin-top:10px}
+ #tree .hint{margin-top:9px;font-size:13px}
+ #debug-model{height:125px;width:94px}
+ #tree #guide .dialog-top h2,#tree #road .dialog-top h2{font-size:18px}
+ #tree .model dd{font-size:14px}
+ .guide-body,.road-body{padding:15px}
+ .prize-body{flex-direction:column;gap:17px;padding:22px 18px;text-align:center}
+ .prize-info .overline{justify-content:center}
+ .foil{width:min(50%,28svh)}
+ #tree #prize-title{margin:6px 0}
+ #tree #prize p{font-size:14px;margin:0}
+}
+@media(max-width:365px){
+ #tree #intro .intro-text{padding:3px 13px 15px}
+ #tree #intro button:not(#demo-motion){font-size:12px;padding-inline:9px}
+ #tree #intro p{font-size:13px}
+ #tree #slots .tile{font-size:9.1px;min-height:75px}
+ #tree #slots .piece{width:min(82%,39px)}
+ #tree .board .clear{font-size:11px}
+ #tree .board h3{font-size:13px}
+ #tree #console{padding-inline:11px}
+ .beats{gap:3px}
+ .beats b{height:34px;font-size:13px}
+ #missions button{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape) and (min-width:610px){
+ #arena{grid-template-columns:1fr 1.14fr}
+ .village{grid-template-rows:1fr 37px}
+ #scene{bottom:37px}
+ #tree #console{padding:9px 14px 13px}
+ #tree .rhythm{margin:2px 0 4px}
+ #tree #console .row{min-height:20px}
+ #tree #riddle{font-size:14px;margin:4px 0;min-height:2.6em}
+ .beats b{height:31px}
+ #tree #simulate-msg{margin:7px 0 3px;min-height:2.7em}
+ #tree #console .button-row button{font-size:14px;min-height:36px;padding:6px 10px}
+ #tree #house-name{font-size:19px}
+ #tree #restart{min-height:25px;padding:2px 0}
+}
+@media(prefers-reduced-motion:reduce){#tree *{transition:none!important;animation:none!important}}
+
+
+#tree #debug .mission-top strong{white-space:nowrap}
+#tree .mission-top h2{letter-spacing:-.02em}
+#tree #receive:not(:disabled):hover{background:#fffbeb}
+@media(min-width:861px) and (max-width:970px){#tree #slots .tile{font-size:11px}}
+@media(max-width:365px){#tree .brief h2{font-size:19px}}
+
+</style></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../challenges.html">← Πίσω</a></div></header>
 <main id="tree" class="wrap">
   <section id="intro" aria-labelledby="lab-title">
     <div id="showcase">
-      <div class="still"><img src="../../../../workshops/2026-2027/20-christmas-tree/cover.webp" width="1280" height="720" alt="" fetchpriority="high"><i class="spark"></i></div>
-      <video id="demo-video" width="540" height="960" aria-label="Η πραγματική κατασκευή με τα κινούμενα στολίδια" playsinline muted loop preload="none" src="tree.mp4"></video>
-      <button id="demo-motion" type="button" aria-label="Αναπαραγωγή κίνησης">▶</button>
+      <canvas id="village" role="img" width="1600" height="720" aria-label="Χιονισμένο χωριό με το δέντρο WeDo. Οι τροχαλίες γυρίζουν, τα δύο στολίδια κινούνται και το LED στη βάση αλλάζει χρώμα."></canvas>
+      <button id="demo-motion" type="button" aria-label="Παύση κίνησης" title="Παύση κίνησης">Ⅱ</button>
     </div>
     <div class="intro-text">
       <div class="overline"><span>LEGO WeDo 2.0</span> LEVEL 2</div>
       <h1 id="lab-title">Χριστουγεννιάτικο<br> Δέντρο <em lang="en">Christmas Lights</em></h1>
-      <p>Μπορείς να σταματήσεις τα στολίδια ενώ το φως συνεχίζει να αλλάζει χρώμα;</p>
+      <p>Βρες τον ρυθμό των στολιδιών για να ανάψουν τα φώτα και στα τρία σπίτια.</p>
       <div class="button-row">
-        <button class="gold" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg><span>Παίξε τώρα</span></button>
+        <button class="gold" id="start" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg><span>Παίξε τώρα</span></button>
         <button class="ghost" data-guide>Η κατασκευή</button>
       </div>
     </div>
@@ -33,9 +480,9 @@
   </div>
   <section class="mission" id="build" aria-labelledby="title-build">
     <div class="mission-top">
-      <div><h2 id="title-build" tabindex="-1">Φτιάξε τον βρόχο του κινητήρα</h2>
-      <p>Πάτησε τα μπλοκ με τη σωστή σειρά. Χρειάζεσαι την κλεψύδρα δύο φορές.</p></div>
-      <button class="soft" data-guide>Δες το πρόγραμμα</button>
+      <div><h2 id="title-build" tabindex="-1">Φτιάξε τον ρυθμό του δέντρου</h2>
+      <p>Μετά το μήνυμα «a», βάλε τις 5 εντολές μέσα στην επανάληψη. Χρησιμοποίησε την κλεψύδρα δύο φορές.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα ↗</button>
     </div>
     <div class="workspace">
       <div class="bin">
@@ -43,104 +490,1208 @@
         <div id="bank"></div>
       </div>
       <div class="board">
-        <div class="row"><h3>Μετά το μήνυμα «a»</h3><button class="clear" id="reset" disabled>Καθάρισμα</button></div>
-        <div id="slots" role="group" aria-label="Μπλοκ μέσα στη συνεχή επανάληψη"></div>
+        <div class="row"><h3>Μέσα στην επανάληψη</h3><button class="clear" id="reset" disabled>↺ Από την αρχή</button></div>
+        <div class="loop"><div id="slots" role="group" aria-label="Σειρά εντολών κινητήρα"></div></div>
       </div>
     </div>
-    <div class="foot-actions"><p class="message" id="build-note" role="status">Ο κινητήρας πρώτα περιμένει, μετά γυρίζει για λίγο και σταματά.</p>
-    <button class="primary" id="check" disabled>Έλεγχος</button></div>
+    <div class="foot-actions"><p class="message" id="build-msg" role="status">Ο κινητήρας πρώτα περιμένει, μετά γυρίζει για λίγο και σταματά.</p>
+    <div class="button-row"><button class="primary" id="check" disabled>Έλεγχος <span id="placed">0/5</span></button><button class="gold" data-go="simulate" id="to-game" hidden>Στο χωριό →</button></div></div>
   </section>
-  <section class="mission" id="simulate" aria-labelledby="title-simulate" hidden>
-    <div class="mission-top">
-      <div><h2 id="title-simulate" tabindex="-1">Δώσε ρυθμό στο δέντρο</h2>
-      <p>Κάνε την κίνηση να διαρκεί <strong>διπλάσιο χρόνο</strong> από την παύση. Η ισχύς μένει στο 5.</p></div>
-      <button class="soft" data-film>Δες το βίντεο</button>
+  <section id="simulate" aria-labelledby="title-simulate" hidden>
+    <div class="brief">
+      <div><h2 id="title-simulate" tabindex="-1">Φώτισε το χωριό</h2>
+      <p>Βρες τον ρυθμό κάθε σπιτιού. Ρύθμισε πόσο διαρκεί η παύση και πόσο η κίνηση.</p></div>
+      <button class="soft" data-guide>Πρόγραμμα ↗</button>
     </div>
-    <div class="workspace simulation">
-      <div class="bin controls">
-        <h3>Δύο μετρήσεις από τον ίδιο αισθητήρα</h3>
-        <label for="idle">1η αναμονή · Παύση <output id="pause-num" for="idle">4</output></label>
-        <input type="range" min="1" max="10" value="4" id="idle" step="1" aria-describedby="range-help">
-        <label for="turn">2η αναμονή · Κίνηση <output id="turn-num" for="turn">4</output></label>
-        <input type="range" min="1" max="10" value="4" id="turn" step="1" aria-describedby="range-help">
-        <p id="range-help">Μεγαλύτερη ένδειξη απόστασης σημαίνει μεγαλύτερη αναμονή. Η προσομοίωση τρέχει αργά για να βλέπεις τις αλλαγές.</p>
-      </div>
-      <div class="stage">
-        <div class="device" aria-hidden="true">
-          <img hidden id="atlas" src="frames.webp" alt="" decoding="async" fetchpriority="low"><canvas id="mechanism" hidden width="456" height="498"></canvas>
-          <div class="model"><img alt="" width="1280" height="720" src="../../../../workshops/2026-2027/20-christmas-tree/cover.webp"><i class="rotor"></i><i class="spark"></i></div>
+    <div id="arena" tabindex="-1">
+      <div class="village">
+        <div id="scene"></div>
+        <div class="hud">
+          <div class="scoreline" aria-live="polite"><div id="stars" aria-hidden="true"><i></i><i></i><i></i></div><b id="score">0/3</b></div>
+          <button type="button" class="sound" id="sound" aria-label="Ήχος" aria-pressed="true" title="Ήχος"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></g></svg></button>
         </div>
-        <div class="readout">
-          <span class="sim-label">ΠΡΟΣΟΜΟΙΩΣΗ</span>
-          <strong id="phase">Έτοιμο</strong>
-          <div class="clock" aria-hidden="true"><i></i></div>
-          <span class="caption">LED του Smart Hub</span>
-          <div class="sequence" aria-label="Μοτίβο φωτός"><b>9</b><b>7</b><b>5</b></div>
-          <button type="button" class="gold" id="run">Δοκιμή</button>
+        <div class="instruments">
+          <div class="light-meter" aria-label="LED του Smart Hub">LED<b>9</b><b>7</b><b>5</b></div>
+          <strong id="phase">Ισχύς 5</strong>
         </div>
       </div>
+      <div id="console">
+        <div class="row"><h3 id="house-name">1ο σπίτι</h3><button id="restart" class="clear">↺ Από την αρχή</button></div>
+        <p id="riddle" aria-live="polite"></p>
+        <div class="rhythm" id="rest-row">
+          <div class="row"><label for="idle"><i aria-hidden="true">Ⅱ</i> Παύση</label><span>1η μέτρηση</span></div>
+          <div class="rail"><div class="beats" aria-hidden="true"></div><input id="idle" type="range" min="1" max="10" value="1" aria-label="Παύση, πρώτη μέτρηση αισθητήρα"></div>
+        </div>
+        <div class="rhythm" id="move-row">
+          <div class="row"><label for="turn"><i aria-hidden="true">↶</i> Κίνηση</label><span>2η μέτρηση</span></div>
+          <div class="rail"><div class="beats" aria-hidden="true"></div><input id="turn" type="range" min="1" max="10" value="1" aria-label="Κίνηση, δεύτερη μέτρηση αισθητήρα"></div>
+        </div>
+        <p id="simulate-msg" class="cue" role="status"></p>
+        <div class="button-row">
+          <button id="run" class="gold">Παίξε τον ρυθμό</button>
+          <button id="sim-next" class="gold" hidden>Επόμενο σπίτι</button>
+          <button id="replay" class="ghost" hidden>Ξανά</button>
+        </div>
+      </div>
     </div>
-    <div class="foot-actions"><p class="message" id="simulate-note" role="status">Πάτησε «Δοκιμή» και παρατήρησε τι κάνει το LED στην παύση.</p>
-    <button class="primary" id="sim-next" hidden>Συνέχεια</button></div>
+    <p class="note">Στο παιχνίδι κάθε μονάδα απόστασης κρατά έναν χτύπο. Στην κατασκευή οι δύο κλεψύδρες διαβάζουν τον ίδιο αισθητήρα σε διαφορετικές στιγμές. Η ισχύς μένει στο 5 και το LED συνεχίζει να αλλάζει χρώματα.</p>
   </section>
   <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
-    <div class="mission-top">
-      <div><h2 id="title-debug" tabindex="-1">Γιατί δεν ανάβει το δέντρο;</h2>
-      <p>Η πάνω σειρά στέλνει «a». Διόρθωσε τον φάκελο και βάλε τα φώτα στη σειρά <strong>9, 7, 5</strong>.</p></div>
-      <button class="soft" data-guide>Δες το πρόγραμμα</button>
+    <div class="mission-top"><div><h2 id="title-debug" tabindex="-1">Γιατί έσβησε το φωτάκι;</h2>
+      <p>Τα στολίδια κινούνται, αλλά το LED είναι σβηστό. Διόρθωσε το μήνυμα και βάλε τα φώτα στη σειρά <strong>9 → 7 → 5</strong>.</p></div>
+      <button class="soft" data-guide>Δες το πρόγραμμα ↗</button>
     </div>
-    <div class="workspace puzzle">
+    <div class="repair">
       <div class="bin">
-        <h3>Σύνδεσε τις δύο σειρές</h3>
-        <div class="mail">
-          <div id="send" class="tile"></div><i aria-hidden="true"></i>
-          <button id="receive" class="tile"></button>
-        </div>
-        <p class="helper">Πάτησε τον δεύτερο φάκελο για να αλλάξεις το γράμμα που περιμένει.</p>
+        <h3>1. Σύνδεσε τα μηνύματα</h3>
+        <div class="mail"><div id="send" class="tile"></div><i aria-hidden="true"></i><button id="receive" class="tile"></button></div>
+        <p class="hint">Πάτησε τον δεύτερο φάκελο για να αλλάξεις το γράμμα.</p>
       </div>
-      <div class="board">
-        <h3>Μοτίβο φωτισμού</h3>
-        <div id="bulbs" role="group" aria-label="Μπλοκ φωτισμού"></div>
-        <p class="helper">Πάτησε δύο μπλοκ για να αλλάξουν θέση.</p>
+      <div class="bin">
+        <h3>2. Βάλε τα φώτα στη σειρά</h3>
+        <div id="bulbs" role="group" aria-label="Μοτίβο φωτός"></div>
+        <p class="hint">Πάτησε δύο εντολές για να αλλάξουν θέση.</p>
       </div>
+      <div id="bench"><canvas id="debug-model" width="550" height="760" role="img" aria-label="Δοκιμή λειτουργίας του LED στο δέντρο"></canvas><div><span>SMART HUB</span><strong id="lamp-state">Σβηστό</strong><div id="lamp-test" class="light-meter"><b>9</b><b>7</b><b>5</b></div></div></div>
     </div>
-    <div class="foot-actions"><p class="message" id="debug-note" role="status">Τρέξε το πρόγραμμα για να δεις τι συμβαίνει.</p>
-      <div class="button-row"><button class="soft" id="retry">Από την αρχή</button><button class="primary" id="test">Εκτέλεση</button></div>
+    <div class="foot-actions"><p class="message" id="debug-msg" role="status">Δοκίμασε το πρόγραμμα και παρατήρησε το LED.</p>
+      <div class="button-row"><button class="soft" id="retry">↺ Από την αρχή</button><button class="primary" id="test">Εκτέλεση</button><button class="gold" id="next" hidden>Συνέχεια →</button></div>
     </div>
   </section>
-  <p id="save-note" role="status" hidden>Η πρόοδος θα μείνει μόνο εδώ μέχρι να κλείσεις το παιχνίδι. Μπορείς να κατεβάσεις την κάρτα όταν ολοκληρώσεις τις αποστολές.</p>
-  <div class="reference"><button class="link" data-guide>Πρόγραμμα WeDo 2.0</button><a id="lesson" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Η κατασκευή</a></div>
-
+  <p id="save-note" role="status" hidden>Η πρόοδος κρατιέται μόνο όσο η σελίδα είναι ανοιχτή. Μπορείς να κατεβάσεις την κάρτα όταν την κερδίσεις.</p>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-top"><h2 id="guide-title">Χριστουγεννιάτικο Δέντρο</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
-    <div class="dialog-body">
-      <div id="paper" tabindex="0" role="region" aria-label="Πρόγραμμα WeDo">
-        <img src="../../../../workshops/2026-2027/20-christmas-tree/program.webp" id="program" alt="Έναρξη, αποστολή a και επανάληψη αναμονής με απόσταση, ισχύος 5, αριστερόστροφης κίνησης, αναμονής με απόσταση και διακοπής. Λήψη a και επανάληψη των φώτων 9, 7 και 5." width="1672" height="941">
+    <div class="guide-body">
+      <div class="model"><img src="../../../../workshops/2026-2027/20-christmas-tree/cover.webp" width="1280" height="720" alt="Το δέντρο LEGO WeDo 2.0 με δύο γαλάζια στολίδια και τροχαλίες στη μέση">
+        <dl>
+          <div><dt>a</dt><dd>Το μήνυμα ξεκινά τον φωτισμό.</dd></div>
+          <div><dt>1</dt><dd>Η πρώτη μέτρηση ορίζει την παύση.</dd></div>
+          <div><dt>↶</dt><dd>Το μοτέρ γυρίζει αριστερόστροφα με ισχύ 5.</dd></div>
+          <div><dt>2</dt><dd>Η δεύτερη μέτρηση ορίζει πόσο θα διαρκέσει η κίνηση.</dd></div>
+          <div><dt>×</dt><dd>Το μοτέρ σταματά. Ο κύκλος αρχίζει ξανά.</dd></div>
+        </dl>
       </div>
-      <button id="zoom" class="soft" aria-pressed="false">Μεγέθυνση</button>
-      <p>Το μήνυμα «a» στέλνεται μία φορά, πριν από τον πρώτο βρόχο. Ο δεύτερος βρόχος αλλάζει το χρώμα του LED όσο η πάνω σειρά διαβάζει τον αισθητήρα και ελέγχει τον κινητήρα.</p><a class="soft" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Δες την κατασκευή</a>
+      <p>Οι τροχαλίες μεταφέρουν την κίνηση στα στολίδια. Άλλαξε τη θέση του χεριού σου μπροστά στον αισθητήρα ανάμεσα στις δύο μετρήσεις. Όσο μεγαλύτερη είναι η ένδειξη απόστασης, τόσο περισσότερο περιμένει η αντίστοιχη κλεψύδρα.</p>
+      <a class="soft" id="workshop" href="../../../../workshops/2026-2027/20-christmas-tree/index.html">Δες την κατασκευή →</a>
+      <div class="program-title"><h3>Πρόγραμμα WeDo 2.0</h3><button id="scale" class="soft" aria-pressed="false">Μεγέθυνση ＋</button></div>
+      <div id="scroll-code" tabindex="0"><img id="program" src="../../../../workshops/2026-2027/20-christmas-tree/program.webp" width="1672" height="941" alt="Έναρξη, αποστολή a και επανάληψη αναμονής με απόσταση, ισχύος 5, αριστερόστροφης κίνησης, αναμονής με απόσταση και διακοπής. Λήψη a και επανάληψη φωτός 9, 7, 5."></div>
+      <p>Η πάνω σειρά στέλνει το «a» μία φορά. Μόλις το λάβει η κάτω σειρά, το LED του Smart Hub αλλάζει διαρκώς χρώμα με τη σειρά 9, 7, 5. Τι παρατηρείς όταν σταματά το μοτέρ;</p>
     </div>
   </dialog>
-  <dialog id="movie" aria-labelledby="movie-title">
-    <div class="dialog-top"><h2 id="movie-title">Το δέντρο σε δράση</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
-    <video id="film" playsinline muted controls preload="none" width="540" height="960" src="tree.mp4" aria-label="Το μοντέλο μπροστά στο στολισμένο δέντρο. Τα γαλάζια στολίδια κινούνται δεξιά κι αριστερά. Το LED στη βάση αλλάζει χρώματα."></video>
-    <div class="film-copy"><p>Δες τα γαλάζια στολίδια να πηγαίνουν δεξιά κι αριστερά και το φως να αλλάζει στη βάση.</p>
-    <a class="link" href="https://www.youtube.com/shorts/qSzCPMG4XRw" target="_blank" rel="noopener noreferrer">Δες το Short στο YouTube</a></div>
-  </dialog>
   <dialog id="prize" aria-labelledby="prize-title">
-    <div class="dialog-top"><h2 id="prize-title">Η ασημένια κάρτα σου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
-    <div class="dialog-body"><img id="front" src="../../../../assets/images/cards/christmas-tree-level2.webp" alt="Χριστουγεννιάτικο Δέντρο · LEVEL 2" width="1260" height="1760">
-      <p id="prize-text"></p><div class="button-row">
-        <button id="resume" class="primary">Συνέχεια</button>
-        <a id="download" class="soft" download="EVAGELAK-CHRISTMAS-TREE-LEVEL-2.webp" hidden>Λήψη WebP</a>
-        <a id="album" class="primary" href="../../../../badges/index.html#christmastree-card" hidden>Το άλμπουμ μου</a>
+    <div id="prize-confetti-layer" class="prize-confetti-layer" aria-hidden="true"></div>
+    <button class="close" aria-label="Κλείσιμο">×</button>
+    <div class="prize-body">
+      <div class="foil"><img src="../../../../assets/images/cards/christmas-tree-level2.webp" alt="Συλλεκτική κάρτα Χριστουγεννιάτικο Δέντρο LEVEL 2 SILVER" width="1260" height="1760"></div>
+      <div class="prize-info">
+        <div class="overline">LEGO WeDo 2.0 · LEVEL 2</div>
+        <h2 id="prize-title">Η ασημένια κάρτα είναι δική σου!</h2>
+        <p>Ολοκλήρωσες και τις 3 αποστολές του Δέντρου.</p>
+        <a class="gold" href="../../../../assets/images/cards/christmas-tree-level2.webp" download="EVAGELAK-EDU-LAB-CHRISTMAS-TREE-LEVEL-2.webp">Λήψη κάρτας ↓</a>
+        <a class="ghost" id="album" href="../../../../badges/index.html#christmastree-card">Στο άλμπουμ μου →</a>
       </div>
+    </div>
+  </dialog>
+  <dialog id="road" aria-labelledby="road-title"><div class="dialog-top"><h2 id="road-title">Ασημένια κάρτα · LEVEL 2</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+    <div class="road-body"><p>Κέρδισε την κάρτα του Δέντρου ολοκληρώνοντας και τις 3 αποστολές.</p>
+      <button data-go="build"><b>01</b> Φτιάξε το πρόγραμμα <span></span></button>
+      <button data-go="simulate"><b>02</b> Φώτισε το χωριό <span></span></button>
+      <button data-go="debug"><b>03</b> Διόρθωσε τον φωτισμό <span></span></button>
     </div>
   </dialog>
 </main>
-
 <footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
-<script src="../../../../assets/js/badges.js?v=4.2"></script>
+<script src="../../../../assets/js/badges.js?v=collection-v5"></script>
+<script>
+/* EVAGELAK EDU LAB — locally drawn Technic parts. Units are chosen by each assembly. */
+(() => {
+ 'use strict';
+ const TAU=Math.PI*2;
+ // From the key light to the unlit edge of each moulded piece.
+ const coats={
+  gold:['#fff9b4','#ffe05b','#ffc509','#ee8a00','#a74800'],
+  sun:['#ffffbd','#fffc45','#ffdf00','#db8700','#945300'],
+  white:['#ffffff','#fffefe','#eeeef2','#afb6c4','#586374'],
+  steel:['#fafaff','#d6e0e8','#99aabe','#627082','#293546'],
+  black:['#a4b9ce','#45556c','#172236','#0d1220','#030611'],
+  pink:['#ffd4e9','#ff67aa','#eb0273','#ac0052','#530037'],
+  blue:['#beffff','#48f4fa','#00b9d6','#007ba9','#003459'],
+  sea:['#befeff','#42e9fb','#008dac','#034e79','#001e39'],
+  lime:['#faff97','#e5fd46','#b7d800','#82a207','#385218'],
+  green:['#a1f796','#3ed278','#00a455','#05703f','#00351e'],
+  red:['#ffddac','#ff624d','#fa1714','#b00012','#620315']
+ };
+ const blend=(c,colors)=>{colors.forEach((v,i)=>c.addColorStop(i/(colors.length-1),v));return c};
+ function create(canvas,w,h){
+  const c=canvas.getContext('2d');
+  const scale=canvas.width/w;
+  c.setTransform(scale,0,0,canvas.height/h,0,0);
+  c.lineCap=c.lineJoin='round';
+  function grad(x,y,u,v,...colors){return blend(c.createLinearGradient(x,y,u,v),colors)}
+  function halo(x,y,r,...colors){return blend(c.createRadialGradient(x,y,0,x,y,r),colors)}
+  function fill(color,edge,size){
+   if(color){c.fillStyle=color;c.fill()}
+   if(edge){c.lineWidth=size;c.strokeStyle=edge;c.stroke()}
+  }
+  function disk(x,y,r,color,edge,size=.8,b=r){
+   c.beginPath();c.ellipse(x,y,r,b,0,0,TAU);fill(color,edge,size);
+  }
+  function box(x,y,a,b,r,color,edge,size=.8){
+   c.beginPath();c.roundRect(x,y,a,b,r);fill(color,edge,size);
+  }
+  function shape(pts,color,edge,size=.8){
+   c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);
+   if(color)c.closePath();fill(color,edge,size);
+  }
+  function at(x,y,fn,angle=0,sx=1,sy=sx){
+   c.save();c.translate(x,y);c.rotate(angle);c.scale(sx,sy);fn();c.restore();
+  }
+  function gloss(x,y,r,p){
+   return grad(x-.6*r,y-r,x+.5*r,y+r,p[0],p[1],p[2],p[2],p[3]);
+  }
+  function stud(x,y,r,p){
+   disk(x+.04*r,y+.27*r,r*1.04,p[4]+'aa');
+   disk(x,y+.13*r,r,grad(x-r,y,x+r,y,p[3],p[2],p[4]));
+   disk(x,y,r,gloss(x,y,r,p),p[0]+'c0',r*.065);
+   disk(x-r*.32,y-r*.61,r*.29,'#ffffff8a',null,0,r*.095);
+  }
+  function hole(x,y,r,p){
+   disk(x,y,r,grad(x,y-r,x,y+r,p[4],p[0]));
+   disk(x,y,.84*r,grad(x,y-r,x,y+r,'#02091a',p[4],p[3]));
+   disk(x+.09*r,y-.12*r,.64*r,'#060e1fd6');
+  }
+  // Store only the fixed hardware of the current assembly, once per surface.
+  function layer(){
+   const base=document.createElement('canvas');
+   base.width=canvas.width;base.height=canvas.height;
+   base.getContext('2d').drawImage(canvas,0,0);
+   return ()=>{c.clearRect(0,0,w,h);c.drawImage(base,0,0,w,h)};
+  }
+  return {c,grad,halo,disk,box,shape,at,stud,hole,gloss,layer,coats};
+ }
+ window.EduMechanics={create};
+})();
 
-<script src="challenge.js?v=4.2"></script>
+/* WeDo 2.0 — Christmas Lights. The ornaments and the Hub have independent inputs. */
+(() => {
+ 'use strict';
+ const {PI,sin,cos,hypot}=Math;
+ const colors={9:'#ff3125',7:'#36f08b',5:'#277aff'};
+ function create(canvas){
+  const {c,grad,halo,disk,box,shape,at,stud,hole,gloss,layer,coats}=EduMechanics.create(canvas,550,760);
+  const {lime:L,sun:Y,gold:A,red:R,blue:B,green:G,black:K,white:W,steel:S,sea:T}=coats;
+  const g=(x,y,w,h,p)=>grad(x,y,x+w,y+h,p[0],p[1],p[2],p[2],p[3]);
+  function brick(x,y,w,h,p,bevel=2){
+   box(x,y+3,w,h,bevel,p[4]);
+   box(x,y,w,h,bevel,g(x,y,w*.55,h,p),p[3],.65);
+   box(x+1.4,y+1,w-2.8,1.9,1,p[0]);
+   shape([[x+w-1,y+1],[x+w-1,y+h-1],[x+2,y+h-1]],null,p[4]+'7a',1.8);
+  }
+  function column(y,rows,p){
+   brick(-21,y,42,rows*20,p);
+   for(let i=0;i<rows;i++){
+    for(const s of [-1,1])stud(s*10,y+9+i*20,6.25,p);
+    if(i===2||i===5||i===8)hole(0,y+i*20+17,4.7,p);
+   }
+  }
+  function strut(x,y,a,b,count,width,p){
+   const d=hypot(a-x,b-y);
+   at(x,y,()=>{
+    const r=width/2;
+    box(-r+1,-r+4,width,d+width,r*.68,p[4]);
+    box(-r,-r,width,d+width,r*.68,grad(-r,0,r,0,p[0],p[1],p[2],p[2],p[3]),p[0],1);
+    for(let i=0;i<count;i++)hole(0,d*i/(count-1),width*.315,p);
+   },Math.atan2(y-b,a-x)*-1-PI/2);
+  }
+  function bulb(x,y){
+   at(x,y,()=>{
+    brick(-9,-12,18,14,K);brick(-10,-34,20,23,W,4);
+    brick(-11,-15,22,4,A);
+    disk(0,-38,14,grad(-9,-48,5,-25,'#fffdb5','#ffdf13','#ffb400','#e88800'),'#fff97e',.9,12);
+    disk(-5,-44,4,'#ffffe9',null,0,2.4);
+   });
+  }
+  function cap(x,y){
+   brick(x-10,y-15,20,17,R,4);disk(x,y-15,10.5,g(x-7,y-18,12,8,R),R[0],.7,4.2);
+   disk(x,y-18,6.3,R[2],R[0],.7,3.8);
+   box(x-8,y-13,2.1,10,1,'#ffb9ab');
+  }
+  function tree(){
+   // Base, cable, sensor, Smart Hub and the two little shoots.
+   at(0,683,()=>disk(0,0,232,halo(0,0,232,'#020817','#00051090','#00081700')),0,1,.136);
+   at(0,698,()=>disk(0,0,171,halo(0,0,171,'#a9dc3144','#a5d91d00')),0,1,.25);
+   shape([[-117,687],[-104,634],[-63,574],[63,574],[104,634],[117,687]],grad(-109,682,109,682,K[3],W[2],K[1],W[2],K[3]),K[1]);
+   shape([[-115,683],[-96,630],[96,630],[115,683],[86,696],[-86,696]],grad(-121,664,119,656,L[3],L[0],L[2],L[0],L[2]),L[4],2);
+   for(let s of [-1,1])for(let i=0;i<4;i++)at(s*(92+i*3),644+i*10,()=>stud(0,0,6.8,L),0,1,.44);
+   brick(-66,609,132,52,A);
+   brick(-43,575,86,108,W);
+   brick(-44,653,88,31,W);
+   for(let i=-6;i<=6;i++)brick(i*6.28-2,649,4,27,W,1);
+   brick(-11,581,22,32,S);
+   for(const s of [-1,1]){
+    at(s*65,664,()=>{
+     disk(0,5,21,W[3],W[3],1,10);disk(0,0,21,W[1],W[0],1,9);
+     disk(0,-2,9,G[3],G[2],1,5);
+     for(const [w,color,dx] of [[11,G[4],0],[8,G[2],0],[1.7,G[0],-2]]){
+      c.beginPath();c.moveTo(dx,-4);c.quadraticCurveTo(dx,-62,dx-16,-51);c.quadraticCurveTo(dx-20,-41,dx-13,-45);
+      c.moveTo(dx,-11);c.quadraticCurveTo(dx+5,-36,dx+13,-28);
+      c.lineWidth=w;c.strokeStyle=color;c.stroke();
+     }
+    },0,s,1);
+   }
+   c.beginPath();c.moveTo(6,556);c.quadraticCurveTo(173,465,151,572);c.strokeStyle=K[3];c.lineWidth=7;c.stroke();
+   brick(109,565,45,24,W,5);
+   for(let i=0;i<2;i++)disk(122+i*19,577,7,K[4],S[4],2);
+   disk(122,577,3.1,'#c89cf9');disk(141,575,1.8,S[0]);
+   // Rear A-frame. The left and right rails are mirror assemblies.
+   for(let s of [-1,1]){
+    c.save();c.scale(s,1);
+    strut(23,107,99,357,14,25,W);
+    strut(87,252,123,355,7,24,L);
+    strut(63,254,99,357,7,26,L);
+    strut(59,365,128,543,10,29,W);
+    strut(73,362,141,541,11,25,L);
+    strut(77,359,110,349,3,22,L);
+    strut(31,99,84,252,9,24,L);
+    for(let i=0;i<8;i++)at(47+6.32*i,100+19*i,()=>stud(0,0,5.1,L),-.32,.52,1);
+    strut(83,254,99,270,2,23,L);
+    brick(26,546,63,34,L);
+    c.restore();
+   }
+   // Motor behind the spine and studded centre column.
+   brick(-35,366,70,115,W);brick(-44,393,88,45,W);
+   column(109,10,A);column(302,6,G);column(429,7,G);
+   brick(-76,244,152,19,L);
+   for(let s of [-1,1]){
+    stud(s*84,253,9,K);
+    stud(s*84,253,4.3,K);
+    brick(s*10.8-10.8,81,21.6,41,B);
+   }
+   brick(-23,52,46,31,T,5);
+   for(let i=-2;i<=2;i++)brick(8*i-3,58,6,21,B);
+   brick(-10,36,20,22,R,4);
+   disk(0,28,10,gloss(0,28,10,Y),'#fffdf4',1.5);
+   brick(-22,30,44,16,R,5);
+   brick(-12,33,24,16,R,3);
+   for(const s of [-1,1]){
+    bulb(s*101,407);
+    brick(s*101-13,425,26,18,K);
+    at(0,0,()=>{
+     const section=[[19,539],[71,537],[92,538],[116,543],[139,554],[156,554],[156,584],[134,584],[105,570],[90,566],[20,566]];
+     shape(section,grad(60,536,70,584,L[0],L[1],L[2],L[3]),L[3]);
+     shape(section.slice(0,6),null,'#f8ff79',3);
+     cap(146,559);
+    },0,s,1);
+   }
+   brick(-117,409,234,23,L,4);
+   brick(-41,413,82,24,B,3);
+   for(let i=-1;i<=1;i++)brick(i*20-10,437,20,12,W);
+   brick(-31,565,17,28,L);
+   brick(14,565,17,28,L);
+   brick(-17,568,34,32,W);
+   brick(-13,571,26,25,S);
+  }
+  at(275,19,tree);
+  const redraw=layer();
+  function pulley(y,r,angle){
+   at(0,y,()=>{
+    disk(0,3,r,T[4],'#032334',1);
+    disk(0,0,r,gloss(0,0,r,T),B[0],1.3);
+    disk(0,0,r*.82,T[3],B[1],1);
+    at(0,0,()=>{
+     for(let j=0;j<6;j++){
+      const a=j*PI/3;
+      hole(r*.64*cos(a),r*.64*sin(a),r*.182,T);
+     }
+     disk(0,0,8,T[2],T[1],1);
+     box(-5,-1.7,10,3.4,.4,W[2]);
+     box(-1.7,-5,3.4,10,.4,W[2]);
+    },angle);
+    disk(-9,-16,10,'#b5edff60',null,0,3.1);
+   });
+  }
+  function ornament(x,a,s){
+   // Pivot at the fixed axle. The two round plates swing as a linked pair.
+   const tilt=.39*sin(a),yaw=.26*s-.46*sin(a);
+   at(x,431,()=>{
+    brick(-8,0,16,45,K);
+    disk(0,50,42,'#01061659');
+    const depth=10*sin(yaw);
+    at(0,47,()=>{
+     for(let i=3;i>0;i--)disk(depth*i/3,3,40,T[3],T[2],.8);
+     disk(0,0,40,gloss(0,0,40,B),B[0],1.4);
+     for(let i=0;i<8;i++){
+      const t=PI/8+i*PI/4;
+      stud(30*cos(t),30*sin(t),6.3,B);
+     }
+     disk(0,1.5,20.6,G[4]);disk(0,0,20,gloss(0,0,20,G),G[1],.8);
+     for(const i of [-9,9])for(const j of [-9,9])stud(i,j,6,G);
+     hole(0,0,3.4,G);
+    },0,cos(yaw),.95);
+   },-tilt);
+  }
+  let last='';
+  function draw(angle=0,light=0){
+   const key=angle.toFixed(5)+'@'+light;
+   if(last===key)return;
+   last=key;
+   canvas.dataset.swing=Number(sin(angle).toFixed(4));
+   canvas.dataset.led=light;
+   redraw();
+   at(275,19,()=>{
+    // The open belt keeps both centre pulleys turning together.
+    c.save();
+    for(const s of [-1,1]){
+     c.beginPath();c.moveTo(s*28,464);c.lineTo(s*29,548);
+     c.strokeStyle='#073743';c.lineWidth=5;c.stroke();
+     c.strokeStyle='#7edce0';c.lineWidth=1.6;c.setLineDash([6,8]);c.lineDashOffset=s*angle*28;c.stroke();c.setLineDash([]);
+    }
+    c.restore();
+    pulley(464,29,-angle);pulley(548,30,-angle);
+    ornament(-100,angle,-1);ornament(100,angle,1);
+    const color=colors[light];
+    box(-14,596,28,16,3,'#596776','#fff',1.8);
+    if(!color)return;
+    c.save();c.globalCompositeOperation='screen';
+    disk(0,590,115,halo(0,590,115,color+'ed',color+'58',color+'00'));
+    disk(0,552,39,halo(0,552,39,color+'aa',color+'00'));
+    at(0,703,()=>disk(0,0,87,halo(0,0,87,color+'8e',color+'00')),0,1,.45);
+    c.restore();
+    c.shadowBlur=23;c.shadowColor=color;
+    box(-14,595,28,17,3,color,color,2);
+    box(-10,598,20,9,2,'#fffeef');
+    c.shadowBlur=0;
+   });
+  }
+  draw();
+  return draw;
+ }
+ window.ChristmasLab={create};
+})();
+
+/* Christmas Lights · winter miniature. All scenery is generated locally. */
+(() => {
+ 'use strict';
+ const {PI,sin,cos,min,max}=Math;
+ const colors={9:'#ff5349',7:'#36f098',5:'#499dff'};
+ function star(c,x,y,r,col,n=5,rot=0){
+  c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;
+  c.beginPath();
+  for(let i=0;i<2*n;i++){
+   const k=i%2?r*.42:r,a=i*PI/n-PI/2;
+   c.lineTo(k*cos(a),k*sin(a));
+  }
+  c.closePath();c.fill();c.restore();
+ }
+ function glow(c,x,y,r,center,s=1){
+  const g=c.createRadialGradient(0,0,0,0,0,r);
+  g.addColorStop(0,center);g.addColorStop(1,center.slice(0,7)+'00');
+  c.save();c.translate(x,y);c.scale(1,s);c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore();
+ }
+ function village(w,wide,won){
+  const bg=document.createElement('canvas'),h=720;
+  bg.width=Math.round(w*1.45);bg.height=1044;
+  const c=bg.getContext('2d',{alpha:false});
+  c.scale(bg.width/w,bg.height/h);
+  c.lineCap=c.lineJoin='round';
+  const M=wide?w*.731:w*.50, D=min(725,w*(wide?.262:.50));
+  let seed=341201;
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  const ramp=(x,y,u,v,...cols)=>{let g=c.createLinearGradient(x,y,u,v);cols.forEach((s,i)=>g.addColorStop(i/(cols.length-1),s));return g};
+  const vert=(a,b,...s)=>ramp(0,a,0,b,...s);
+  const box=(x,y,b,d,f,r=0)=>{c.beginPath();c.roundRect(x,y,b,d,r);c.fillStyle=f;c.fill()};
+  const dot=(x,y,r,f,ry=r)=>{c.beginPath();c.ellipse(x,y,r,ry,0,0,PI*2);c.fillStyle=f;c.fill()};
+  const line=(p,col,d)=>{c.beginPath();p.forEach(a=>c.lineTo(...a));c.strokeStyle=col;c.lineWidth=d;c.stroke()};
+  const poly=(p,col)=>{c.beginPath();p.forEach(a=>c.lineTo(...a));c.closePath();c.fillStyle=col;c.fill()};
+  box(0,0,w,h,vert(0,580,'#030e27','#092850','#145677','#82cad4'));
+  glow(c,M,295,575,'#129bac87');
+  glow(c,M-D*.65,301,282,'#544bef66',1.25);
+  glow(c,M+D*.52,282,360,'#1267d570');
+  const moonX=M+.545*D;
+  glow(c,moonX,160,119,'#ffe9a553');
+  dot(moonX,160,47,vert(110,206,'#fffae5','#ffdda0'));
+  c.save();c.beginPath();c.arc(moonX,160,47,0,Math.PI*2);c.clip();
+  for(let i=0;i<17;i++)dot(moonX-47+94*rnd(),118+88*rnd(),3+rnd()*8,'#e5a06016');
+  c.restore();
+  for(let i=0;i<320;i++){
+   const x=rnd()*w,y=rnd()*372,r=rnd()**4*1.55+.45;
+   dot(x,y,r,'#e3f7ff99');
+   if(r>1.91)star(c,x,y,r*3.4,'#c7fcff',4);
+  }
+  // Layered snowy ridgelines.
+  for(let j=0;j<3;j++){
+   const y=248+j*73, points=[[-80,650]], step=95+j*13;
+   for(let x=-90;x<w+step;x+=step)points.push([x,y+rnd()*63-30+35*sin(x*.013+j)]);
+   points.push([w+130,660]);
+   poly(points,vert(y-65,y+155,...[['#5284a8','#23648b'],['#205480','#104470'],['#0b3458','#22718a']][j]));
+   line(points,'#86ddf431',3);
+  }
+  function pine(x,y,s,layer,mir=1){
+   c.save();c.translate(x,y);c.scale(s*mir,s);
+   const p=[['#134568','#317698','#448ba6','#67aec9'],['#072e50','#0f526c','#3781a0','#86bfd0'],['#061c35','#103f53','#4891ad','#b4e1f3']][layer];
+   box(-4,-68,8,66,p[0]);
+   for(let i=4;i>=0;i--){
+    const k=16+9*i,a=-183+i*29;
+    const edge=[[-k,a+48],[-k*.64,a+45],[-k*.44,a+51],[0,a+47],[k*.42,a+51],[k*.65,a+44],[k,a+48]];
+    poly([[0,a-9],...edge],ramp(-k,a,k,a,p[1],p[0],p[0]));
+    poly([[0,a-9],[-k,a+48],[-k*.64,a+45],[-k*.22,a+39]],p[1]);
+    poly([[0,a-9],[-k,a+48],[-k*.55,a+36],[-k*.40,a+38],[0,a+26],[k*.47,a+38],[k*.55,a+34],[k,a+48]],vert(a-2,a+46,p[3],p[2]));
+    line([[-k,a+47],[-.44*k,a+24],[0,a-8]],p[3],2.2);
+   }
+   c.restore();
+  }
+  for(let i=0;i<2;i++)for(let x=-15;x<w+63;x+=26+39*rnd())pine(x,459+i*54+30*sin(x*.006),.26+rnd()*(.56+.21*i),i);
+  // Distant wash of tiny winter windows.
+  for(let j=0;j<w/8;j++){
+   const x=rnd()*w,y=402+83*rnd();
+   glow(c,x,y,9+12*rnd(),'#ff983e96');dot(x,y,1+rnd()*2.2,'#ffebb0');
+  }
+  c.fillStyle=vert(421,693,'#83c2dc','#2c668e','#0f355e','#061e40');
+  c.beginPath();c.moveTo(0,427);c.quadraticCurveTo(w*.37,495,w*.72,458);c.quadraticCurveTo(w*.91,442,w,428);c.lineTo(w,720);c.lineTo(0,720);c.fill();
+  for(const s of [-1,1]){
+   pine(M+s*.89*D,493,1.37,1,s);
+   pine(M+s*1.02*D,532,2.13,2,s);
+   pine(M+s*.44*D,507,1.08,1,-s);
+  }
+  // Cottages share a common horizon. Their windows are the three game rewards.
+  const houses=[];
+  function cottage(x,y,s,index,paint,roof,flip){
+   const on=won>index;
+   houses[index]=[x,y-s*209];
+   c.save();c.translate(x,y);c.scale(s*flip,s);
+   dot(0,-2,119,'#03172c66',15);
+   const wall=on?paint:'#164263', shade=on?roof:'#0b2949';
+   box(-69,-103,133,103,vert(-105,0,shade,wall,wall),2);
+   poly([[61,-100],[95,-117],[95,-9],[61,0]],shade);
+   poly([[-69,-101],[0,-174],[63,-101]],wall);
+   const pane=(a,b,v,u)=>{
+    if(on)glow(c,a+v/2,b+u/2,54,'#ff8b3596');
+    box(a-3,b-4,v+6,u+8,'#071a35',2);
+    box(a,b,v,u,on?vert(b,b+u,'#ffd44a','#fff2ab','#ffb74c'):vert(b,b+u,'#1d5585','#102e4c'),1.8);
+    box(a+v*.45,b,2.4,u,shade);box(a,b+u*.44,v,2,shade);
+    box(a-4,b+u+1,v+8,4,'#a4def2',2);
+   };
+   for(const a of [-53,26])pane(a,-79,24,35);
+   box(-16,-65,30,65,shade,4);pane(-10,-56,18,22);
+   dot(9,-20,2,'#f8c56d');
+   if(on)glow(c,0,-115,40,'#ffb32fce');
+   dot(0,-118,15,shade);dot(0,-118,12,on?'#ffe193':'#0a2647');
+   line([[-11,-118],[11,-118]],wall,2);line([[0,-130],[0,-106]],wall,2);
+   box(51,-183,22,59,shade);box(48,-187,27,9,'#bbdbec',4);
+   poly([[0,-171],[35,-182],[111,-111],[77,-97]],roof);
+   poly([[0,-176],[35,-186],[111,-115],[78,-104]],ramp(36,-190,30,-100,'#e9faff','#8eb1d1','#456993'));
+   line([[-79,-96],[0,-170],[79,-96]],shade,15);
+   line([[-81,-100],[0,-175],[78,-101],[108,-113]],'#ceeeff',11);
+   line([[-81,-103],[0,-178],[78,-104]],'#ffffff',4);
+   for(let j=-5;j<=5;j++){
+    const a=13*j,b=-157+12*Math.abs(j);
+    if(on){glow(c,a,b,12,'#ff9925c9');dot(a,b,3,'#fff6b8')}
+    else dot(a,b,2.2,'#70a4ca');
+   }
+   if(on){
+    glow(c,0,-212,43,'#ffab3ccc');
+    star(c,0,-212,18,'#ffdb6c');star(c,0,-214,12,'#fff6cc');
+    glow(c,0,1,122,'#ffc165ad',.28);
+   }
+   dot(-47,1,47,'#aacfea',6);dot(51,-2,56,'#aacfea',8);
+   c.restore();
+  }
+  const ratio=min(1.09,D/549);
+  cottage(M-D*.55,454,ratio*.84,2,'#af4337','#6a2325',-1);
+  cottage(M-.764*D,536,ratio*1.19,0,'#a3462e','#5c1720',1);
+  cottage(M+.677*D,512,ratio*1.27,1,'#117476','#0a344e',-1);
+  for(const s of [-1,1]){
+   pine(M+s*.957*D,572,1.02,2,s);
+   pine(M+s*.50*D,572,.51,2,-s);
+   dot(M+s*.847*D,628,.468*D,'#468db1',85);
+   dot(M+s*.935*D,618,.57*D,vert(539,679,'#a3d8e9','#477798','#123158'),76);
+   pine(M+s*1.04*D,675,1.42,2,s);
+  }
+  // Brass-edged circular plinth with a snowy top and an illuminated rim.
+  const r=min(340,D*.71);
+  glow(c,M,663,r*1.44,'#001632ea',.23);
+  dot(M,662,r,'#06182c',49);
+  box(M-r,635,2*r,30,ramp(M-r,0,M+r,0,'#71351d','#da9757','#874629','#ae613a','#4d2922'));
+  dot(M,655,r,ramp(M-r,617,M+r,670,'#642f20','#a45526','#e69039','#643421'),47);
+  dot(M,646,r,'#ffd481',49);
+  dot(M,641,r,ramp(M-r,611,M+r,676,'#286186','#183256','#0a2847','#1b4773'),50);
+  dot(M,632,r,vert(576,680,'#d7f0ff','#659ec6','#b8efff'),50);
+  dot(M,633,r-7,vert(579,688,'#acd5ec','#618cb1','#c4f4ff'),43);
+  for(let i=-9;i<10;i++){
+   const f=i*.158,a=M+r*.989*sin(f),b=640+49*cos(f);
+   glow(c,a,b,12,'#eab445aa');dot(a,b,2.8,'#fff3b6');
+  }
+  // Drooping strands of warm glass fairy lights leave the model unobscured.
+  for(const dir of [-1,1]){
+   const x0=M+dir*94,dx=dir*(D+55-94);
+   const path=t=>[x0+dx*t,-21+sin(t*PI)*99+t*(dir===1?10:29)];
+   line(Array.from({length:60},(_,i)=>path(i/59)),'#101d35',4);
+   for(let i=1;i<15;i++){
+    const [x,y]=path(i/15);
+    const dy=(i%3)*4+5;
+    line([[x,y],[x,y+dy]],'#1b2233',3);
+    const a=y+dy+7;
+    const shade=i%5===1?'#ff8e52':i%4===0?'#99f3ff':'#ffce65';
+    glow(c,x,a,33,shade+'94');glow(c,x,a,14,shade+'ed');
+    dot(x,a,5.5,shade,7);dot(x-1,a-1,3.8,'#fff9d6',5);
+   }
+  }
+  // Natural vignette falls off at the very edges.
+  box(0,0,w,h,vert(0,720,'#06142c22','#03173400','#04183100','#03152c04','#00163344'));
+  return {bg,M,houses};
+ }
+ function create(canvas){
+  const model=document.createElement('canvas');model.width=825;model.height=1140;
+  const paint=ChristmasLab.create(model),c=canvas.getContext('2d',{alpha:false});
+  let env=null,w=0,stamp='',lastWon=-1,wide=false;
+  const flakes=Array.from({length:102},(_,i)=>({x:(i*.6180339887)%1,y:(i*.324717957)%1,r:.8+2.7*((i*.41421356)%1),v:18+42*((i*.2019)%1)}));
+  function draw(ms,angle,light,won,flash,still=false){
+   const el=canvas.parentElement;
+   if(!el.clientWidth||!el.clientHeight)return;
+   const width=Math.round(el.clientWidth/el.clientHeight*720),banner=el.id==='showcase'&&innerWidth>680;
+   if(w!==width||!env||banner!==wide||lastWon!==won){
+    w=width;wide=banner;lastWon=won;stamp='';
+    const res=min(1.7,max(.8,devicePixelRatio*el.clientHeight/720*1.25),3200/w);
+    canvas.width=Math.round(w*res);canvas.height=Math.round(720*res);
+    c.setTransform(canvas.width/w,0,0,canvas.height/720,0,0);c.imageSmoothingQuality='high';
+    env=village(w,wide,won);
+   }
+   const t=still?0:ms*.001;
+   const hash=[angle.toFixed(5),light,Math.floor(t*28),flash].join('|');
+   if(hash===stamp)return;
+   stamp=hash;
+   const {bg,M,houses}=env;
+   c.drawImage(bg,0,0,w,720);
+   for(let i=0;i<flakes.length;i++){
+    const f=flakes[i], y=(f.y*720+t*f.v)%720, x=(f.x*w+sin(i+t*.53)*14+w)%w;
+    c.fillStyle=i%3?'#d8f6ff99':'#fffdf0cc';c.beginPath();c.arc(x,y,f.r,0,2*PI);c.fill();
+   }
+   const scale=min(.884,(wide?w*.411:w*.85)/365);
+   const dx=M-275*scale,dy=636-710*scale;
+   glow(c,M,322,315,'#093257a0',1.19);
+   glow(c,M,632,180,'#02091cb5',.19);
+   if(light)glow(c,M,642,126,colors[light]+'da',.3);
+   paint(angle,light);
+   c.drawImage(model,dx,dy,550*scale,760*scale);
+   canvas.dataset.swing=model.dataset.swing;
+   canvas.dataset.led=light;
+   canvas.dataset.lit=won;
+   const top=dy+scale*46;
+   glow(c,M,top,29,'#ffa632dd');
+   star(c,M,top,9+2*sin(t*3),'#fff7b2',4,.1);
+   if(flash>0&&won>0&&!still){
+    const [x,y]=houses[won-1],age=1-flash;
+    for(let i=0;i<23;i++){
+     const a=2.4*i,r=(48+(i%6)*18)*Math.sqrt(age);
+     c.globalAlpha=flash;star(c,x+r*cos(a),y+r*sin(a)+56*age*age,4+i%4,'#ffe992',4,age*3);
+    }
+    c.globalAlpha=1;
+   }
+  }
+  return draw;
+ }
+ window.WintryVillage={create};
+})();
+
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = sel => Array.from(document.querySelectorAll(sel));
+  const preview=document.body.hasAttribute('data-preview');
+  const badge = 'christmas-tree', key = preview?'edulab-tree-christmas-lights-v2':'evagelak-edulab-challenge-wedo-christmas-tree-v1';
+  const missions = ['build','simulate','debug'];
+  const shuffle = values => {
+    const list=values.slice();
+    for(let i=list.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [list[i],list[j]]=[list[j],list[i]];
+    }
+    if(list.every((v,i)=>v===values[i])) list.push(list.shift());
+    return list;
+  };
+  function load(k,def){
+    try {const val=JSON.parse(localStorage.getItem(k));return val??def}
+    catch(e){return def}
+  }
+  function save(k,val){
+    try {localStorage.setItem(k,JSON.stringify(val));return true}
+    catch(e){$('save-note').hidden=false;return false}
+  }
+  function saved(){
+    if(window.EduLabBadges?.unlocked(badge))return missions;
+    const steps=load(key,[]);
+    return missions.filter(id=>Array.isArray(steps)&&steps.includes(id));
+  }
+  const done=new Set(saved());
+  function progress(){
+    const earned=done.size===3;
+    all('#missions button').forEach((btn,i)=>{
+      const ok=done.has(btn.dataset.tab);
+      btn.classList.toggle('done',ok);
+      btn.querySelector('b').textContent=ok?'✓':'0'+(i+1);
+    });
+    all('#road [data-go]').forEach(btn=>{
+      const ok=done.has(btn.dataset.go);
+      btn.classList.toggle('done',ok);
+      btn.querySelector('span').textContent=ok?'✓':'→';
+    });
+    all('#meter i').forEach((el,i)=>el.classList.toggle('done',i<done.size));
+    $('reward-count').textContent=done.size+'/3';
+    $('reward-label').textContent=earned?'Δες την κάρτα':'Κάρτα LEVEL 2';
+    $('reward').classList.toggle('earned',earned);
+    $('reward').setAttribute('aria-label',(earned?'Δες την ασημένια κάρτα':'Πρόοδος για την ασημένια κάρτα')+', '+done.size+' από 3');
+    if(!preview && earned && !window.EduLabBadges?.unlocked(badge) && !window.EduLabBadges?.award(badge,3,3)){
+      $('save-note').hidden=false;$('album').hidden=true;
+    }
+  }
+  function finish(id){
+    const was=done.size;
+    saved().forEach(step=>done.add(step));
+    done.add(id); save(key,[...done]);progress();
+    if(was<3 && done.size===3){
+      // The site's badge service normally opens the shared collection animation.
+      if(window.EduLabBadges?.unlocked(badge)){
+        const observer=new MutationObserver(()=>{
+          const reveal=$('edl-collection-reveal');
+          if(!reveal)return;
+          observer.disconnect();clearTimeout(fallback);
+          if($('prize').open)$('prize').close();
+          reveal.addEventListener('close',kick,{once:true});
+        });
+        observer.observe(document.body,{childList:true});
+        const fallback=setTimeout(()=>{
+          if(!document.querySelector('dialog[open]'))openDialog('prize');
+          setTimeout(()=>observer.disconnect(),20000);
+        },2200);
+      }else openDialog('prize');
+    }
+  }
+  addEventListener('storage',e=>{
+    if(e.key===key||e.key==='evagelak-edulab-badges-v1'){
+      saved().forEach(id=>done.add(id));progress();
+    }
+  });
+  const firstMissing = () => missions.find(id=>!done.has(id));
+  function next(){const id=firstMissing();if(id)show(id);else openDialog('prize')}
+  function message(name,text,status=''){
+    const el=$(name+'-msg');el.textContent=text;el.className='message '+status;
+    if(status==='bad' && el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'end'});
+  }
+  let audio, sound=load(key+'-sound',true)!==false;
+  function enableAudio(){
+    if(!sound)return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&!audio)audio=new AC();
+      if(audio?.state==='suspended')audio.resume().catch(()=>{});
+    }catch(_){}
+  }
+  function tone(hz,duration,delay=0,volume=.07){
+    if(!sound||!audio)return;
+    try{
+      const t=audio.currentTime+delay, osc=audio.createOscillator(), gain=audio.createGain();
+      osc.type='sine';osc.frequency.value=hz;
+      gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.008);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+duration+.01);
+    }catch(_){}
+  }
+  function bell(){[802,1204,1917].forEach((hz,i)=>tone(hz,1.35-i*.26,0,.115/(i+1)))}
+  function soundUI(){
+    $('sound').setAttribute('aria-pressed',String(sound));$('sound').title=sound?'Σίγαση':'Ενεργοποίηση ήχου';
+  }
+  $('sound').onclick=()=>{
+    sound=!sound;save(key+'-sound',sound);soundUI();
+    if(sound){enableAudio();tone(860,.14)}else if(audio)audio.suspend().catch(()=>{});
+  };
+  const art = {
+    wait: [508,122,181,281,'Αναμονή','Αναμονή με τιμή απόστασης'],
+    power:[692,123,181,280,'Ισχύς 5','Ισχύς κινητήρα 5'],
+    turn: [877,123,180,183,'Στροφή','Αριστερόστροφη περιστροφή'],
+    stop: [1246,123,181,183,'Στοπ','Σταμάτημα κινητήρα'],
+    send: [264,122,184,281,'Στέλνει «a»','Στέλνει το μήνυμα a'],
+    receive:[245,576,218,285,'Λαμβάνει','Λήψη μηνύματος'],
+    9:[527,576,183,285,'LED 9','Φως 9'],
+    7:[714,576,182,285,'LED 7','Φως 7'],
+    5:[901,576,182,285,'LED 5','Φως 5']
+  };
+  const programArt = 'url("' + $('program').src + '")';
+  function piece(key, letter) {
+    const [x,y,w,h,caption] = art[key];
+    const pic = document.createElement('span');
+    pic.className = 'piece';
+    pic.setAttribute('aria-hidden', 'true');
+    const icon = document.createElement('i');
+    const height = 100 * h * 185 / (w * 281);
+    Object.assign(icon.style, {
+      height: height + '%', top: Math.max(0, (100-height)/2) + '%',
+      backgroundImage:programArt, backgroundSize:(1672/w*100)+'% '+(941/h*100)+'%',
+      backgroundPosition:(100*x/(1672-w))+'% '+(100*y/(941-h))+'%'
+    });
+    pic.append(icon);
+    if (letter) {
+      const value = document.createElement('span');
+      value.className = 'letter'; value.textContent = letter;
+      icon.append(value);
+    }
+    const label = document.createElement('span');
+    label.textContent = letter ? 'Λαμβάνει «' + letter + '»' : caption;
+    return [pic, label];
+  }
+
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const order=['wait','power','turn','wait','stop'];
+  const labels={wait:'Αναμονή',power:'Ισχύς 5',turn:'Στροφή',stop:'Στοπ'};
+  const hints=['Πρώτα άφησε τον κινητήρα ακίνητο. Ποιο μπλοκ μετρά τον χρόνο;','Πριν δώσεις φορά στο μοτέρ, ρύθμισε την ισχύ του στο 5.','Ποιο πράσινο μπλοκ ξεκινά την αριστερόστροφη περιστροφή;','Χρειάζεται δεύτερη μέτρηση όσο το μοτέρ γυρίζει. Χρησιμοποίησε ξανά την κλεψύδρα.','Στο τέλος του κύκλου το μοτέρ πρέπει να σταματήσει.'];
+  let seq=Array(5).fill(null),solved=false,sel=-1;
+  function btn(id,fn){
+    const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.block=id;b.onclick=fn;return b;
+  }
+  function allowed(k){return order.filter(i=>i===k).length-seq.filter(i=>i===k).length}
+  function updateBoard(){
+    const n=seq.filter(Boolean).length;
+    $('count').textContent=n+' / 5';$('placed').textContent=n+'/5';
+    $('check').disabled=n<5||solved;$('check').hidden=solved;$('to-game').hidden=!solved;
+    $('reset').disabled=!n;
+    all('#bank button').forEach(b=>{
+      const k=b.dataset.block, left=allowed(k);
+      b.disabled=!left||solved;
+      b.setAttribute('aria-label',art[k][5]+', διαθέσιμα '+left);
+      if(k==='wait')b.querySelector('.qty').textContent='×'+left;
+    });
+    all('#slots button').forEach((b,i)=>{
+      const k=seq[i];
+      b.className='tile'+(!k?' empty':'')+(i===seq.indexOf(null)?' next':'')+(sel===i?' chosen':'');
+      b.disabled=solved||(!k&&sel===-1);b.setAttribute('aria-pressed',String(i===sel));
+      b.setAttribute('aria-label','Θέση '+(i+1)+(k?', '+art[k][5]:', κενή'));
+      if(k){b.replaceChildren(...piece(k));b.dataset.block=k}
+      else{b.textContent=i+1;delete b.dataset.block}
+    });
+    if(!solved)message('build',sel!==-1?'Πάτησε άλλη θέση για ανταλλαγή ή ξανά την ίδια για αφαίρεση.':n===0?'Ο κινητήρας πρώτα περιμένει, μετά γυρίζει για λίγο και σταματά.':n===5?'Πάτησε «Έλεγχος» ή διάλεξε δύο μπλοκ για να αλλάξουν θέση.':'Διάλεξε την επόμενη εντολή. Πάτησε ένα μπλοκ στη σειρά σου για να το μετακινήσεις.');
+  }
+  function swap(i,j){
+    [seq[i],seq[j]]=[seq[j],seq[i]];sel=-1;updateBoard();
+  }
+  function grip(el,i,finalize){
+    let drag=null, ignore=false;
+    const find=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('#slots button');
+    function clear(){
+      drag=null;el.classList.remove('dragging');
+      all('#slots .drop').forEach(e=>e.classList.remove('drop'));
+    }
+    el.addEventListener('pointerdown',e=>{
+      ignore=false;
+      if(e.button!==0||el.disabled||!e.isPrimary||solved)return;
+      drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    });
+    el.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      if(!ignore&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9)return;
+      if(!ignore){ignore=true;el.setPointerCapture(e.pointerId);el.classList.add('dragging')}
+      const to=find(e);
+      all('#slots button').forEach(b=>b.classList.toggle('drop',b===to&&el!==b));
+    });
+    el.addEventListener('pointerup',e=>{
+      if(drag&&ignore){
+        const to=find(e);
+        if(to&&to!==el)finalize(Number(to.dataset.pos));
+        setTimeout(()=>ignore=false,280);
+      }
+      clear();
+    });
+    el.addEventListener('pointercancel',clear);
+    el.addEventListener('click',e=>{if(ignore&&e.detail){e.preventDefault();e.stopImmediatePropagation();ignore=false}},true);
+  }
+  for(const k of ['turn','wait','stop','power']){
+    const b=btn(k,()=>{
+      const i=seq.indexOf(null);
+      if(i<0||!allowed(k))return;
+      seq[i]=k;sel=-1;updateBoard();
+      if(!seq.includes(null))$('check').focus({preventScroll:true});
+    });
+    b.append(...piece(k));
+    if(k==='wait'){
+      const qty=document.createElement('span');qty.className='qty';b.append(qty);
+    }
+    grip(b,-1,to=>{
+      if(allowed(k)&&!seq[to]){seq[to]=k;sel=-1;updateBoard()}
+      else if(seq[to])message('build','Σύρε το μπλοκ σε κενή θέση ή διάλεξε δύο εντολές για ανταλλαγή.');
+    });
+    $('bank').append(b);
+  }
+  order.forEach((k,i)=>{
+    const b=btn('',()=>{
+      if(solved)return;
+      if(sel===i){seq[i]=null;sel=-1}
+      else if(sel>=0){swap(sel,i);return}
+      else if(seq[i])sel=i;
+      updateBoard();
+    });
+    b.dataset.pos=i;
+    b.addEventListener('keydown',e=>{
+      if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();seq[i]=null;sel=-1;updateBoard()}
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        const d=i+(e.key==='ArrowLeft'?-1:1);e.preventDefault();
+        if(d>=0&&d<=4){swap(i,d);$('slots').children[d].focus()}
+      }
+    });
+    grip(b,i,to=>swap(i,to));$('slots').append(b);
+  });
+  $('reset').onclick=()=>{seq.fill(null);solved=false;sel=-1;updateBoard()};
+  $('check').onclick=()=>{
+    if(seq.includes(null))return;
+    sel=-1;updateBoard();
+    const wrong=order.findIndex((k,i)=>seq[i]!==k);
+    if(wrong!==-1){
+      $('slots').children[wrong].classList.add('wrong');message('build','Θέση '+(wrong+1)+'. '+hints[wrong],'bad');return;
+    }
+    solved=true;updateBoard();
+    message('build','Σωστά! Στην πρώτη αναμονή τα στολίδια μένουν ακίνητα. Στη δεύτερη κινούνται.','good');
+    finish('build');
+  };
+  // Two parallel programs. Receiving the wrong letter never starts the light loop.
+  let letter='b', bulbs=[7,5,9], chosen=-1, traced=false, fixed=false, traceAt=0, demoLed=-1;
+  const colors={9:'Κόκκινο',7:'Πράσινο',5:'Μπλε'};
+  const drawTest=ChristmasLab.create($('debug-model'));
+  function setTrace(n){
+    if(n===demoLed)return;
+    demoLed=n;
+    const color=n<0?0:bulbs[n];
+    $('lamp-state').textContent=color?colors[color]+' · '+color:'Σβηστό';
+    all('#bulbs button').forEach((b,i)=>b.classList.toggle('lit',i===n));
+    all('#lamp-test b').forEach((b,i)=>{
+      b.textContent=bulbs[i];b.dataset.value=bulbs[i];b.classList.toggle('on',i===n);
+    });
+    $('bench').dataset.led=color;
+  }
+  function changeTrace(){
+    $('receive').classList.remove('wrong');
+    traced=false;demoLed=-2;setTrace(-1);
+    $('bulbs').replaceChildren();$('receive').replaceChildren(...piece('receive',letter));
+    $('receive').setAttribute('aria-label','Λαμβάνει '+letter+'. Πάτησε για αλλαγή γράμματος');
+    $('receive').disabled=fixed;
+    bulbs.forEach((k,i)=>{
+      const b=btn(k,()=>{
+        if(fixed)return;
+        if(chosen===i)chosen=-1;
+        else if(chosen===-1)chosen=i;
+        else{[bulbs[chosen],bulbs[i]]=[bulbs[i],bulbs[chosen]];chosen=-1}
+        changeTrace();
+        $('bulbs').children[i].focus({preventScroll:true});
+      });
+      b.append(...piece(k));b.disabled=fixed;b.classList.toggle('chosen',chosen===i);
+      b.setAttribute('aria-label','Θέση '+(i+1)+', LED '+k+', '+colors[k]);
+      b.setAttribute('aria-pressed',String(chosen===i));
+      $('bulbs').append(b);
+    });
+    $('next').hidden=!fixed;$('test').hidden=fixed;
+    message('debug',chosen>=0?'Τώρα πάτησε το μπλοκ με το οποίο θέλεις να το ανταλλάξεις.':'Πάτησε «Εκτέλεση» και παρατήρησε το LED στη βάση.');
+    kick();
+  }
+  $('send').append(...piece('send'));
+  $('receive').onclick=()=>{letter=letter==='a'?'b':'a';chosen=-1;changeTrace()};
+  $('retry').onclick=()=>{letter='b';bulbs=shuffle([9,7,5]);chosen=-1;fixed=false;changeTrace()};
+  $('test').onclick=()=>{
+    chosen=-1;changeTrace();
+    if(letter!=='a'){
+      message('debug','Η πάνω σειρά στέλνει «a», ενώ η κάτω περιμένει «b». Πάτησε τον δεύτερο φάκελο.','bad');
+      $('receive').classList.add('wrong');return;
+    }
+    $('receive').classList.remove('wrong');
+    traced=true;traceAt=performance.now();setTrace(0);kick();
+    if(bulbs.join(',')!=='9,7,5'){
+      message('debug','Το φως άναψε, αλλά παίζει '+bulbs.join(' → ')+'. Άλλαξε τη σειρά για να γίνει 9 → 7 → 5.','bad');return;
+    }
+    fixed=true;all('#bulbs button,#receive').forEach(b=>b.disabled=true);
+    $('test').hidden=true;$('next').hidden=false;
+    message('debug','Το βρήκες! Με το «a» το LED επαναλαμβάνει 9, 7, 5 ακόμη κι όταν ο κινητήρας περιμένει.','good');
+    finish('debug');$('next').textContent=firstMissing()?'Συνέχεια →':'Δες την κάρτα →';
+  };
+  $('next').onclick=next;
+
+
+  // A beat is a classroom time unit. Power and direction stay fixed.
+  const canvas=$('village'),drawVillage=WintryVillage.create(canvas);
+  const readings=[$('idle'),$('turn')],rails=all('.rhythm');
+  const lamps=all('.instruments .light-meter b'),ledOrder=[9,7,5];
+  const beat=420, halfTurn=2.7, ledStep=690;
+  let tab='build', anim=0, lastDraw=-Infinity, visible=true;
+  let house=0, won=0, state='ready', challenge, tries=0, frozen=0, epoch=0;
+  let notes=[1,1], rotor=0, lastBeat=-1, sparkle=-2000, displayLED=-1;
+  let demoPaused=motion.matches,demoStart=performance.now(),demoAt=0;
+  // Retry keeps the same target until the round is solved.
+  const pulseText=n=>n+(n===1?' χτύπο':' χτύπους');
+  const pairs=[[[2,3],[3,4],[2,5]],[[3,6],[4,8],[2,4]],[[6,3],[8,4],[4,2]]];
+  const sequence=[0,0,0];
+  function riddle(){
+    const [a,b]=challenge;
+    if(house===0)return 'Παύση για '+pulseText(a)+', μετά κίνηση για '+pulseText(b)+'.';
+    if(house===1)return 'Παύση για '+pulseText(a)+'. Η κίνηση κρατά διπλάσιο χρόνο από την παύση.';
+    return 'Μοίρασε '+pulseText(a+b)+'. Η παύση κρατά διπλάσιο χρόνο από την κίνηση.';
+  }
+  function status(text,mood=''){
+    $('simulate-msg').textContent=text;$('simulate-msg').className='cue '+mood;
+  }
+  function enableConfig(on){readings.forEach(i=>i.disabled=!on)}
+  function showStars(){
+    all('#stars i').forEach((el,i)=>el.classList.toggle('earned',i<won));
+    $('score').textContent=won+'/3';
+    $('score').setAttribute('aria-label','Φωτισμένα σπίτια '+won+' από 3');
+  }
+  function syncNotes(){
+    notes=readings.map(input=>+input.value);
+    rails.forEach((row,i)=>{
+      row.querySelectorAll('.beats b').forEach((b,j)=>{
+        b.classList.toggle('filled',j<notes[i]);b.classList.toggle('last',j===notes[i]-1);
+        b.classList.remove('playhead');
+      });
+      readings[i].setAttribute('aria-valuetext',pulseText(notes[i]));
+    });
+  }
+  readings.forEach((input,i)=>{
+    const lane=rails[i].querySelector('.beats');
+    for(let n=1;n<=10;n++){
+      const b=document.createElement('b');b.textContent=n;lane.append(b);
+    }
+    input.oninput=()=>{
+      if(state!=='ready'&&state!=='retry')return;
+      syncNotes();state='ready';$('run').textContent='Παίξε τον ρυθμό';
+      status('Παύση για '+pulseText(notes[0])+' και κίνηση για '+pulseText(notes[1])+'.');
+    };
+  });
+  function setBeat(n){
+    if(n===lastBeat)return;
+    lastBeat=n;
+    const i=n<notes[0]?0:1, k=n-(i?notes[0]:0);
+    rails.forEach((row,r)=>row.querySelectorAll('.beats b').forEach((b,j)=>b.classList.toggle('playhead',n>=0&&r===i&&j===k)));
+    if(n<0)return;
+    const phrase=(i?'Κίνηση':'Παύση')+' · '+(k+1)+'/'+notes[i];
+    $('phase').textContent=phrase;
+    canvas.dataset.motor=i?'5':'0';
+    if(i===0){tone(261.6,.105,0,.033);tone(523.25,.04,0,.015)}
+    else{
+      const tones=[659.25,783.99,880,987.77,1174.66,987.77,880,783.99,659.25,523.25];
+      tone(tones[k],.38,0,.066);tone(tones[k]*2,.22,0,.018);
+    }
+  }
+  function loadHouse(){
+    state='ready';$('arena').dataset.status=state;challenge=pairs[house][sequence[house]];tries=0;
+    $('house-name').textContent=(house+1)+'ο σπίτι';
+    $('riddle').textContent=riddle();
+    $('phase').textContent='Ισχύς 5';canvas.dataset.motor='0';
+    readings.forEach(el=>el.value='1');enableConfig(true);syncNotes();
+    $('sim-next').hidden=$('replay').hidden=true;$('run').hidden=false;
+    $('run').textContent='Παίξε τον ρυθμό';
+    status('Πάτησε έναν αριθμό σε κάθε σειρά.');
+    showStars();setBeat(-1);kick();
+  }
+  function reset(){
+    house=won=0;rotor=0;sparkle=-2000;
+    for(let i=0;i<3;i++)sequence[i]=(sequence[i]+1+Math.floor(Math.random()*2))%3;
+    loadHouse();
+  }
+  function play(){
+    if(state==='active'){pause();return}
+    if(state==='paused'){resume();return}
+    if(tab!=='simulate'||!['ready','retry'].includes(state))return;
+    enableAudio();syncNotes();enableConfig(false);
+    epoch=performance.now();state='active';frozen=0;lastBeat=-1;
+    $('run').textContent='Ⅱ  Παύση';$('arena').dataset.status=state;
+    status('Άκου τους χτύπους και κοίτα τα στολίδια.');
+    updateRun(epoch);fitGame();kick();
+  }
+  function judge(now){
+    const [a,b]=notes,[p,m]=challenge;
+    const match=a===p&&b===m;
+    tries++;setBeat(-1);canvas.dataset.motor='0';
+    $('phase').textContent='Στοπ';
+    if(!match){
+      state='retry';$('run').textContent='Δοκίμασε ξανά';enableConfig(true);
+      let hint;
+      if(tries>=3)hint='Δοκίμασε παύση '+p+' και κίνηση '+m+'.';
+      else if(house===2&&a+b!==p+m)hint='Έπαιξες '+pulseText(a+b)+'. Χρειάζεσαι συνολικά '+(p+m)+'.';
+      else if(house===2)hint='Το σύνολο είναι σωστό. Κάνε την παύση διπλάσια από την κίνηση.';
+      else if(a!==p)hint='Η παύση κράτησε '+pulseText(a)+'. Χρειάζεσαι '+p+'.';
+      else if(house===1)hint='Σωστή παύση! Για την κίνηση μέτρησε '+p+' + '+p+' χτύπους.';
+      else hint='Σωστή παύση! Άλλαξε την κίνηση σε '+pulseText(m)+'.';
+      status(hint,'oops');tone(330,.22);tone(247,.27,.15);
+    }else{
+      won=house+1;state=won===3?'complete':'won';sparkle=now;
+      showStars();$('run').hidden=true;$('sim-next').hidden=false;
+      $('sim-next').textContent=won===3?'Συνέχεια →':'Επόμενο σπίτι →';
+      $('phase').textContent='Ισχύς 5';
+      $('replay').hidden=won!==3;
+      status(won===3?'Άναψες και τα 3 σπίτια! Το φως συνεχίζει να αλλάζει.':'Το '+won+'ο σπίτι άναψε! Το μοτέρ σταμάτησε, το LED συνεχίζει.','ok');
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.45,.11*i,.06));
+      if(won===3){
+        finish('simulate');
+        $('sim-next').textContent=firstMissing()?'Συνέχεια →':'Δες την κάρτα →';
+      }
+    }
+    $('arena').dataset.status=state;
+  }
+  function updateRun(now){
+    if(state!=='active')return;
+    const t=max0(now-epoch),total=(notes[0]+notes[1])*beat;
+    if(t>=total){
+      rotor+=notes[1]*halfTurn;judge(now);return;
+    }
+    setBeat(Math.floor(t/beat));
+  }
+  const max0=x=>Math.max(0,x);
+  function angleAt(elapsed){
+    if(state==='active'||state==='paused')return rotor+halfTurn*Math.min(notes[1],max0(elapsed/beat-notes[0]));
+    return rotor;
+  }
+  function pause(){
+    if(state!=='active')return;
+    const now=performance.now();updateRun(now);
+    if(state!=='active')return;
+    frozen=now-epoch;state='paused';$('phase').textContent='Σε παύση';
+    $('arena').dataset.status=state;$('run').textContent='Συνέχισε';
+    status('Ο ρυθμός σταμάτησε. Συνέχισε όποτε θέλεις.');
+  }
+  function resume(){
+    if(state!=='paused'||tab!=='simulate')return;
+    enableAudio();state='active';epoch=performance.now()-frozen;
+    $('arena').dataset.status=state;$('run').textContent='Ⅱ  Παύση';lastBeat=-1;
+    status('Άκου τους χτύπους και κοίτα τα στολίδια.');
+    fitGame();kick();
+  }
+  function fitGame(){
+    const el=$('arena'),r=el.getBoundingClientRect();
+    if(r.bottom>innerHeight-8||r.top<0)el.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  $('run').onclick=play;$('replay').onclick=reset;$('restart').onclick=reset;
+  $('sim-next').onclick=()=>{
+    if(state==='won'){house++;loadHouse();fitGame()}
+    else if(state==='complete'){
+      if(!done.has('debug'))show('debug');else next();
+    }
+  };
+  function show(id){
+    if(!missions.includes(id))return;
+    if(id!=='simulate')pause();
+    tab=id;
+    for(const name of missions)$(name).hidden=name!==id;
+    all('#missions button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.tab===id)));
+    $('tree').classList.toggle('playing',id==='simulate');
+    if(id==='simulate')$('scene').append(canvas);
+    else $('showcase').prepend(canvas);
+    $('title-'+id).focus({preventScroll:true});
+    $('mission-head').scrollIntoView({block:'start',behavior:'instant'});
+    if(id==='simulate')fitGame();
+    kick();
+  }
+
+
+  function openDialog(id){
+    pause();
+    if(anim){cancelAnimationFrame(anim);anim=0;}
+    $(id).showModal();
+    if(id==='guide'){$('guide').scrollTop=0;$('scroll-code').scrollTop=0;$('scroll-code').scrollLeft=0}
+    if(id==='prize'){
+      // Remove remnants from an earlier award before playing a new single burst.
+      $('prize-confetti-layer')?.replaceChildren();
+      [523,659,784,1046].forEach((hz,i)=>tone(hz,.51,i*.13));
+      if(!motion.matches&&Element.prototype.animate){
+        for(let i=0;i<32;i++){
+          const flake=document.createElement('i');flake.setAttribute('aria-hidden','true');
+          flake.style.cssText='position:absolute;top:-1%;left:'+(i*31%100)+'%;width:7px;height:11px;pointer-events:none;background:'+['#ffde55','#43e7ff','#ff67aa','#fff'][i%4];
+          // Animate inside the clipped overlay, NOT the scrollable dialog.
+          const layer=$('prize-confetti-layer');
+          if(!layer)continue;
+          layer.append(flake);
+          const animation=flake.animate([
+            {transform:'translate3d(0,0,0) rotate(0deg)',opacity:1},
+            {transform:'translate3d(0,'+Math.max(240,layer.clientHeight+30)+'px,0) rotate(620deg)',opacity:0}
+          ],{duration:1200+i%6*150,delay:i*21,fill:'forwards'});
+          animation.onfinish=()=>flake.remove();
+        }
+      }
+    }
+  }
+  all('#missions button').forEach(btn=>btn.onclick=()=>show(btn.dataset.tab));
+  all('[data-go]').forEach(btn=>btn.onclick=()=>{btn.closest('dialog')?.close();show(btn.dataset.go)});
+  all('[data-guide]').forEach(btn=>btn.onclick=()=>openDialog('guide'));
+  all('#tree .close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  // Resume the scene only after the overlay closes, including Escape and backdrop dismissal.
+  all('#tree dialog').forEach(dialog=>dialog.addEventListener('close',()=>{
+    if(dialog.id==='prize')$('prize-confetti-layer')?.replaceChildren();
+    kick();
+  }));
+  $('reward').onclick=()=>openDialog(done.size===3?'prize':'road');
+  $('scale').onclick=()=>{
+    const large=$('scroll-code').classList.toggle('large');
+    $('scale').setAttribute('aria-pressed',String(large));$('scale').textContent=large?'Σμίκρυνση −':'Μεγέθυνση ＋';
+  };
+
+  function introClock(now){
+    return demoAt+(demoPaused?0:max0(now-demoStart));
+  }
+  function toggleDemo(stop=!demoPaused){
+    const t=performance.now();
+    demoAt=introClock(t);demoPaused=stop;demoStart=t;
+    const label=stop?'Κίνηση στολιδιών':'Παύση κίνησης';
+    $('demo-motion').textContent=stop?'▶':'Ⅱ';
+    $('demo-motion').setAttribute('aria-label',label);$('demo-motion').title=label;
+    kick();
+  }
+  $('demo-motion').onclick=()=>toggleDemo();
+  const motorDemo=t=>Math.floor(t/3750)*Math.PI*2+Math.min(1,(t%3750)/2520)*Math.PI*2;
+  function paint(now){
+    if(tab==='simulate'){
+      updateRun(now);
+      const time=state==='paused'?frozen:max0(now-epoch);
+      const ledTime=time;
+      const light=ledOrder[Math.floor(ledTime/ledStep)%3];
+      if(displayLED!==light){
+        displayLED=light;
+        lamps.forEach(b=>b.classList.toggle('on',+b.textContent===light));
+      }
+      const still=state==='paused'||motion.matches;
+      const flash=Math.max(0,1-(now-sparkle)/1300);
+      drawVillage(state==='paused'?epoch+frozen:now,angleAt(time),light,won,flash,still);
+    }else{
+      const t=introClock(now);
+      if(visible)drawVillage(t,motorDemo(t),ledOrder[Math.floor(t/ledStep)%3],3,0,false);
+      if(tab==='debug'){
+        const i=traced?Math.floor(max0(now-traceAt)/ledStep)%3:-1;
+        setTrace(i);drawTest(motorDemo(motion.matches?0:now),i<0?0:bulbs[i]);
+      }
+    }
+  }
+  function loop(now){
+    anim=0;
+    if(document.hidden||document.querySelector('dialog[open]'))return;
+    if(now-lastDraw>=32){
+      paint(now);lastDraw=now;
+    }
+    const playOn=tab==='simulate'?state!=='paused':(visible&&!demoPaused)||(tab==='debug'&&(traced||!motion.matches));
+    if(playOn)anim=requestAnimationFrame(loop);
+  }
+  function kick(){
+    lastDraw=-Infinity;
+    if(!anim)anim=requestAnimationFrame(loop);
+  }
+  function hide(){if(document.hidden)pause();else kick()}
+  document.addEventListener('visibilitychange',hide);
+  addEventListener('pagehide',pause);addEventListener('pageshow',kick);addEventListener('resize',kick);
+  addEventListener('blur',pause);
+  addEventListener('keydown',e=>{
+    if(tab!=='simulate'||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+    if(e.code==='Escape'||e.code==='KeyP'){if(state==='paused')resume();else pause()}
+    if(e.code==='Space'&&!e.target.closest('button,input,a')){
+      e.preventDefault();if(!$('run').hidden)play();
+    }
+  });
+  if('ResizeObserver'in window)new ResizeObserver(kick).observe(canvas);
+  if('IntersectionObserver'in window)new IntersectionObserver(items=>{
+    visible=items[0].isIntersecting;if(visible)kick();
+  }).observe(canvas);
+  motion.addEventListener?.('change',()=>toggleDemo(motion.matches));
+  soundUI();updateBoard();loadHouse();changeTrace();progress();toggleDemo(motion.matches);kick();
+})();
+
+</script>
 </body></html>
