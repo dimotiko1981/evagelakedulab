@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΣΑΕΚ — Διόρθωση διαδραστικού πολυμέτρου</title>
+<style>
+:root{color-scheme:dark;font-family:Manrope,system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 75% 0%,#153d4d,transparent 58%),#061522;color:#eaf4fa;padding:24px}
+main{max-width:760px;margin:6vh auto;background:linear-gradient(145deg,#102b3b,#081d2b);border:1px solid #2c6175;border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0005}
+.eyebrow{font-size:12px;letter-spacing:.13em;color:#40d7ef;font-weight:800}
+h1{font-size:clamp(25px,4vw,36px);margin:10px 0 16px}
+p,li{font-size:15px;line-height:1.75;color:#c5dbe6}
+ul{padding-left:22px}
+.action{margin:18px 0;display:block;width:100%;padding:16px 18px;font:800 15px inherit;background:#13728a;border:1px solid #7be8f9;border-radius:12px;color:#fff;cursor:pointer;text-align:center}
+.action:hover{background:#19859e}
+.panel{padding:18px;border:1px solid #35617a;border-radius:14px;background:#0a2332;margin-top:18px}
+label{display:block;color:#a6c4d2;font-size:13px;font-weight:700;margin-bottom:9px}
+input[type=file]{font:inherit;max-width:100%;color:#eaf4fa}
+#status{min-height:42px;padding:12px;border-radius:10px;margin-top:20px;line-height:1.6;border:1px solid #345f73}
+.ok{color:#c1eaa8!important;border-color:#639c68!important}
+.error{color:#ffb4b1!important;border-color:#b65a65!important}
+small{color:#8fbbca}
+a{color:#8aefff}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">ΣΑΕΚ • ΜΑΘΕ ΤΟ ΠΟΛΥΜΕΤΡΟ</div>
+<h1>Διόρθωση ακίδων και πολικότητας</h1>
+<p>Δημιουργεί το διορθωμένο αρχείο <strong>ergastirio-polymetro.html</strong> από την τρέχουσα σελίδα του αποθετηρίου της ΣΑΕΚ, χωρίς να αλλάζει άλλες σελίδες.</p>
+<ul>
+<li>Οι κόκκινες και μαύρες γραμμές καταλήγουν στα επιλεγμένα σημεία χωρίς να διασταυρώνονται άσκοπα.</li>
+<li>Η μπαταρία εμφανίζει «Ανάφλεξη: OFF», όχι «Τροφοδοσία: OFF».</li>
+<li>Η αντίστροφη πολικότητα δίνει αρνητική τιμή και σαφή εξήγηση.</li>
+</ul>
+<button class="action" id="download" type="button">Δημιουργία και λήψη διορθωμένου HTML</button>
+<div class="panel">
+<label for="source">Εναλλακτικά, επίλεξε το δικό σου ergastirio-polymetro.html</label>
+<input id="source" type="file" accept=".html,text/html">
+</div>
+<div role="status" id="status">Καμία αλλαγή δεν γίνεται στον ιστότοπο μέχρι να ανεβάσεις το αρχείο στο GitHub.</div>
+<p><small>Το αρχείο προορίζεται για τη σελίδα «Μάθε το Πολύμετρο» της ΣΑΕΚ. Η εργασία γίνεται τοπικά στον φυλλομετρητή· δεν αποστέλλεται σε τρίτους.</small></p>
+</main>
+<script>
+'use strict';
+const url='https://raw.githubusercontent.com/dimotiko1981/saek/main/ergastirio-polymetro.html';
+const replacements=[
+[
+"const x=px*3,y=py*2.5,start=lead==='black'?38:262;const d=`M ${start} 250 Q ${start} ${Math.min(230,y+45)} ${x} ${y}`;",
+"const x=px*3,y=py*2.5,start=Math.max(25,Math.min(275,x+(lead==='black'?18:-18)));const d=`M ${start} 250 C ${start} ${Math.min(240,y+70)} ${x} ${Math.min(235,y+25)} ${x} ${y}`;"
+],
+[
+"$('power').textContent=(c.powerLabel||'Τροφοδοσία')+': '+(s.power?'ON':'OFF');",
+"$('power').textContent=(c.powerLabel||(c.kind==='battery'?'Ανάφλεξη':'Τροφοδοσία'))+': '+(s.power?'ON':'OFF');"
+],
+[
+"'Χωρίς ηχητική ένδειξη συνέχειας.'):'Ένδειξη μέτρησης.';return res(display,message,",
+"'Χωρίς ηχητική ένδειξη συνέχειας.'):'Ένδειξη μέτρησης.';if(c.kind==='battery'&&reverse&&m==='dc')message='Αντίστροφη πολικότητα: αρνητική ένδειξη. Κόκκινη ακίδα στον θετικό (+), μαύρη στον αρνητικό (−).';return res(display,message,"
+]
+];
+function show(message,kind=''){const e=document.getElementById('status');e.textContent=message;e.className=kind;}
+function fix(html){
+if(!html.includes('ΣΥΝΔΕΣΗ ΣΤΟ ΟΧΗΜΑ')||!html.includes('function renderConnections()'))throw Error('Το αρχείο δεν είναι η προβλεπόμενη έκδοση του διαδραστικού πολυμέτρου.');
+let out=html,changed=0;
+for(const [before,after] of replacements){
+ const pieces=out.split(before);
+ if(pieces.length!==2)throw Error('Η έκδοση της σελίδας έχει αλλάξει. Δεν εφαρμόστηκε καμία μερική διόρθωση.');
+ out=pieces.join(after);changed++;
+}
+if(changed!==3||!out.includes('</html>'))throw Error('Ο τελικός έλεγχος του αρχείου απέτυχε.');
+return out;
+}
+function save(html){
+const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+const link=document.createElement('a'),src=URL.createObjectURL(blob);
+link.href=src;link.download='ergastirio-polymetro.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(src),10000);
+show('Το διορθωμένο ergastirio-polymetro.html δημιουργήθηκε. Αντικατάστησε ΜΟΝΟ αυτό το αρχείο στο GitHub.', 'ok');
+}
+document.getElementById('download').addEventListener('click',async()=>{
+show('Ανάκτηση της σελίδας από το GitHub...');
+try{
+ const response=await fetch(url,{cache:'no-store'});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ save(fix(await response.text()));
+}catch(err){
+ show('Δεν ολοκληρώθηκε η αυτόματη λήψη: '+err.message+'. Χρησιμοποίησε το πεδίο επιλογής αρχείου παρακάτω.','error');
+}
+});
+document.getElementById('source').addEventListener('change',async(e)=>{
+const file=e.target.files?.[0];if(!file)return;
+try{save(fix(await file.text()))}catch(err){show('Δεν έγινε αλλαγή: '+err.message,'error')}
+});
+</script>
+</body>
+</html>
