@@ -119,3 +119,16 @@ dialog.ws-zoom::backdrop{background:#051b2cc9}
 .ws-page .ws-video-pending .ws-action{width:100%;margin-top:8px}
 .ws-page .ws-message-grid span{overflow-wrap:anywhere}
 .ws-page .ws-message-grid strong{font-size:16px}
+
+/* Keep presentation and handout previews usable on older classroom tablets. */
+@supports not (aspect-ratio:16/9) {
+  .ws-page .ws-short-preview::before,
+  .ws-page .ws-pdf-preview::before,
+  .ws-page .ws-youtube-preview::before { content:""; display:block; padding-top:56.25% }
+  .ws-page .ws-short-preview > img, .ws-page .ws-pdf-preview > img,
+  .ws-page .ws-youtube-preview > img, .ws-page .ws-short-shade,
+  .ws-page .ws-pdf-preview-shade, .ws-page .ws-youtube-preview-shade { top:0; left:0; right:0; bottom:0 }
+  .ws-page .ws-short-player { position:relative; width:100%; max-width:calc((100vh - 135px) * .5625) }
+  .ws-page .ws-short-player::before { content:""; display:block; padding-top:177.778% }
+  .ws-page .ws-short-player iframe, .ws-page .ws-short-player video { position:absolute; top:0; left:0; width:100%; height:100% }
+}

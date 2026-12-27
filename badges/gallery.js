@@ -75,17 +75,17 @@
       fallbackHref: '../assets/images/cards/smart-bin-level2.webp'
     },
     {
-      id: 'forklift', prefix: 'forklift', name: 'Ανυψωτικό Μηχάνημα (Κλαρκ)',
+      id: 'forklift', prefix: 'forklift', name: 'Ανυψωτικό Μηχάνημα',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
-      earnedDesc: 'Η συλλεκτική κάρτα Κλαρκ LEVEL 2 βρίσκεται στο άλμπουμ σου!',
+      earnedDesc: 'Η συλλεκτική κάρτα Ανυψωτικό Μηχάνημα LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Ανυψωτικού Μηχανήματος για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
       quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/forklift-level2.webp'
     },
     {
-      id: 'forklift-2', prefix: 'forklift2', name: 'Ανυψωτικό Μηχάνημα II (Κλαρκ)',
+      id: 'forklift-2', prefix: 'forklift2', name: 'Ανυψωτικό Μηχάνημα II',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
-      earnedDesc: 'Η συλλεκτική κάρτα Κλαρκ II LEVEL 2 βρίσκεται στο άλμπουμ σου!',
+      earnedDesc: 'Η συλλεκτική κάρτα Ανυψωτικό Μηχάνημα II LEVEL 2 βρίσκεται στο άλμπουμ σου!',
       lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Ανυψωτικού Μηχανήματος II για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
       quizTextEarned: 'Δοκίμασε ξανά', quizTextLocked: 'Άνοιγμα Challenge',
       fallbackHref: '../assets/images/cards/forklift-2-level2.webp?v=tires-20261125'
