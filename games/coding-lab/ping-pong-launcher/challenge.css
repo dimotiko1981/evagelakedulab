@@ -69,23 +69,20 @@ body.lesson-page{background:#f5f9fa}
 #pool,#slots{display:grid;gap:7px;padding:0;margin:0;list-style:none}
 #launcher .block,.command,.boot{display:flex;align-items:center;position:relative;min-width:0;text-align:left;border-radius:11px}
 #launcher .block{color:#163d55;background:#fff;border:1px solid #d5e4eb;padding:7px 11px;min-height:61px}
-#launcher .block:disabled{opacity:.36}
 #launcher .block:not(:disabled):hover{border-color:#42b6cd;box-shadow:0 3px 9px #0e55731a}
-#launcher .piece{display:inline-flex;align-items:center;justify-content:center;color:white;background:var(--block);box-shadow:inset 0 -3px 0 #0002,inset 0 1px 0 #ffffff35;position:relative;margin-right:14px;padding:4px 8px;border-radius:7px;font-size:16px;min-width:97px;height:37px;flex-shrink:0;letter-spacing:0;font-weight:800}
-.piece:before,.piece:after{content:"";position:absolute;left:15px;top:-1px;width:18px;height:5px;border-radius:0 0 6px 6px;background:#fff}
-.piece:after{background:var(--block);bottom:-3px;top:auto;border-bottom:2px solid #0002}
-.motor{--block:#037ed6}.move{--block:#d51191}.wait{--block:#ffcd2b}
-#launcher .wait .piece{color:#453209}
-.piece svg{width:20px;height:20px;margin-right:6px}
-.piece .pill-value{font-size:14px;background:white;color:#19354b;padding:1px 7px;border-radius:13px;box-shadow:0 1px 2px #0002;white-space:nowrap}
-.caption{line-height:1.27;font-size:15px;font-weight:700;flex:1}
-.add{font-size:21px;margin-left:7px;font-weight:500;color:#3b617a}
+#launcher #pool .block{display:grid;grid-template-columns:60% minmax(0,1fr);column-gap:13px;min-height:76px;padding:6px 11px}
+#pool .caption{line-height:1.33;font-size:14px;font-weight:650}
+#launcher .word-art{display:flex;align-items:center;min-width:0;justify-content:flex-start}
+#launcher img.spike-word,#launcher img.spike-start{display:block;width:auto;height:auto;max-width:100%;max-height:62px;object-fit:contain;pointer-events:none}
+#launcher .boot{padding:0 6px 0 37px;margin:0 0 8px}
+#launcher img.spike-start{max-height:64px}
+#slots .command.filled{background:#193953;box-shadow:inset 0 0 0 1px #416580;color:white;min-height:68px}
+#slots .command.filled.wrong{background:#552735;box-shadow:inset 0 0 0 2px #ff947e}
+#slots .word-art{flex:1;margin-right:5px}
+#slots .command.filled .caption{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .code{background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff}
 #launcher .code .bin-heading span{color:#c6e7fa}
-.boot{padding:7px 12px;color:#50340d;font-weight:750;margin-bottom:8px;background:#ffda46;font-size:14px}
-.boot b{margin-right:9px}
 .command{padding:4px 9px;min-height:55px;box-shadow:inset 0 0 0 1px #ffffff30;color:#abc6da;font-size:14px}
-.command.filled{background:#193953;color:#fff;box-shadow:inset 4px 0 0 var(--block)}
 .command.wrong{box-shadow:inset 0 0 0 2px #ff947e;background:#552735}
 .command .caption{padding:0 4px;font-size:14px}
 .seq{min-width:22px;text-align:center;margin-right:6px;font-weight:800;opacity:.78;font-size:13px}
@@ -181,7 +178,6 @@ body.lesson-page{background:#f5f9fa}
  #missions button b{margin-right:6px}
  #launcher #reward{padding:7px 8px}#reward svg{width:28px;margin-right:6px}#reward-count{margin-left:7px}
  .workspace{gap:10px}.bin{padding:11px}
- #launcher .piece{min-width:73px;padding:4px 5px;font-size:14px;margin-right:9px}
  .caption,.command .caption{font-size:13px}.seq{min-width:15px;margin-right:3px}
  #launcher .mini{margin-left:2px;min-width:28px;padding:3px}
  .debug-grid{gap:12px;grid-template-columns:1.4fr 1fr}
@@ -220,9 +216,7 @@ body.lesson-page{background:#f5f9fa}
  #launcher .mission-top .soft{margin-top:10px;min-height:40px;font-size:14px}
  .workspace,.debug-grid{margin:13px 0;grid-template-columns:1fr}
  #launcher .block{min-height:52px;padding:6px 8px}
- #launcher .piece{min-width:82px;height:32px}
  .bin-heading{margin-bottom:6px}.bin-heading h3{font-size:16px}
- .boot{font-size:13px}
  .caption{font-size:14px}
  #launcher .mini{min-width:32px;min-height:38px}
  #launcher .mission-end .feedback{max-width:none;padding:0;margin-bottom:12px}
@@ -246,9 +240,6 @@ body.lesson-page{background:#f5f9fa}
  #launcher .caption{font-size:12px}
  #launcher .mini{font-size:15px;min-width:27px;padding:0}
  .command{padding:4px}
- #launcher .piece{min-width:68px;margin-right:6px}
- .piece svg{width:17px;height:17px}
- .piece .pill-value{font-size:12px;padding:1px 4px}
  #launcher .mission-end .button-row>*{font-size:13px}
  #launcher .dialog-top h2{font-size:18px}
 }
@@ -269,10 +260,31 @@ body.lesson-page{background:#f5f9fa}
 }
 .lesson-page .cl-header .ws-topbar a.ws-back{font-family:"EDL Return",Inter,system-ui,"Segoe UI",sans-serif!important}
 #launcher .block:disabled{opacity:.6}
-#launcher .block:disabled .add{font-size:14px;font-weight:800;line-height:24px;width:24px;text-align:center;border-radius:7px;background:#d7e5ef}
 @media(min-height:825px){.court{max-width:none}}
 @supports not ((aspect-ratio: 63/88) and (translate: -50% 0)){
  body #edl-collection-reveal .edl-r-card{width:90%;left:5%;translate:0 0}
  body #edl-collection-reveal .edl-r-card img{top:0;left:0}
  body #edl-collection-reveal{max-height:93vh}
+}
+
+/* Preserve legibility of the complete command and the number fields on narrow screens. */
+@media(max-width:1060px) and (min-width:741px), (max-width:520px){
+ #launcher #pool .block{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:7px;justify-items:center;text-align:center}
+ #pool .word-art{width:100%;justify-content:center}
+ #pool .caption{font-size:13px}
+ #launcher #pool .spike-word{max-height:53px}
+ #launcher #slots .command.filled{display:grid;grid-template-columns:22px minmax(0,1fr) 38px 38px 38px;row-gap:4px;padding:7px 6px}
+ #slots .command.filled .seq{grid-column:1;grid-row:1;margin:0}
+ #slots .command.filled .word-art{grid-column:2/-1;grid-row:1;margin:0}
+ #launcher #slots .command.filled .caption{position:static;width:auto;height:auto;white-space:normal;clip-path:none;grid-column:1/3;grid-row:2;padding:0 4px;font-size:12px;line-height:1.3}
+ #launcher #slots .mini{min-height:36px;margin:0 0 0 3px;padding:0}
+ #launcher .boot{justify-content:center;padding:0}
+ #launcher .spike-start{max-height:57px}
+}
+@media(min-width:521px) and (max-width:740px){
+ #launcher #pool .block{grid-template-columns:57% minmax(0,1fr)}
+}
+@media(max-width:365px){
+ #launcher #slots .command.filled{grid-template-columns:18px minmax(0,1fr) 32px 32px 32px}
+ #launcher #slots .command.filled .caption{font-size:11.5px;overflow-wrap:anywhere}
 }

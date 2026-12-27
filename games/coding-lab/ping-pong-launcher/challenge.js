@@ -112,26 +112,31 @@
 
   // Mission 1. Only the seven commands below are movable, the start hat is pinned.
   const paths={
-    speed:'M3 19a10 10 0 1 1 18 0M12 15l6-7M12 13v4',
-    motors:'M3 6h7v12H3z M14 6h7v12h-7zM10 12h4',
     up:'M12 21V3M4 11l8-8 8 8',
-    stop:'M5 5h14v14H5z',
-    wait:'M5 3h14M5 21h14M7 3v5l5 4-5 4v5M17 3v5l-5 4 5 4v5',
-    turn:'M3 3v7h7M3.3 10a9 9 0 1 1 2.4 8',
     down:'M12 3v18M4 13l8 8 8-8',
     remove:'M6 6l12 12M6 18 18 6'
   };
   function icon(key){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
   }
+  // The actual SPIKE Word Blocks and their arguments are exported from ping pong.llsp3.
+  function commandImage(name){
+    const img=document.createElement('img');
+    img.src='blocks/'+name+'.svg';
+    img.className='spike-word';
+    img.alt=''; // The associated caption voices the same command in Greek.
+    img.draggable=false;
+    const art=document.createElement('span');
+    art.className='word-art';art.appendChild(img);return art;
+  }
   const blocks=[
-    ['motor','speed','100%','Ταχύτητα D στο 100%','Ρύθμισε την ταχύτητα του D χωρίς να τον ξεκινήσεις.'],
-    ['move','motors','B + F','Κινητήρες κίνησης B + F','Ποιοι δύο κινητήρες κινούν τη βάση;'],
-    ['move','up','2,5','Μπροστά 2,5 περιστροφές','Η βάση πρέπει πρώτα να φτάσει στη θέση βολής.'],
-    ['move','stop','Στοπ','Σταμάτησε την κίνηση','Σταμάτησε τους τροχούς πριν αρχίσει η αναμονή.'],
-    ['wait','wait','1 s','Περίμενε 1 δευτερόλεπτο','Πριν από τη βολή χρειάζεται μία μικρή παύση.'],
-    ['motor','turn','D × 1','D αριστερόστροφα, 1 περιστροφή','Τώρα είναι η σειρά του κινητήρα εκτόξευσης.'],
-    ['move','down','2,5','Πίσω 2,5 περιστροφές','Γύρισε τη βάση εκεί που ξεκίνησε.']
+    ['set-speed-d','Ταχύτητα D στο 100%','Ρύθμισε την ταχύτητα του D χωρίς να τον ξεκινήσεις.'],
+    ['motors-bf','Κινητήρες κίνησης B + F','Ποιοι δύο κινητήρες κινούν τη βάση;'],
+    ['forward','Μπροστά 2,5 περιστροφές','Η βάση πρέπει πρώτα να φτάσει στη θέση βολής.'],
+    ['stop-moving','Σταμάτησε την κίνηση','Σταμάτησε τους τροχούς πριν αρχίσει η αναμονή.'],
+    ['wait','Περίμενε 1 δευτερόλεπτο','Πριν από τη βολή χρειάζεται μία μικρή παύση.'],
+    ['run-d','D αριστερόστροφα, 1 περιστροφή','Τώρα είναι η σειρά του κινητήρα εκτόξευσης.'],
+    ['back','Πίσω 2,5 περιστροφές','Γύρισε τη βάση εκεί που ξεκίνησε.']
   ];
   const order=blocks.map((_,i)=>i);
   const pool=order.slice();
@@ -147,8 +152,10 @@
     shuffle();$('pool').textContent='';
     pool.forEach(n=>{
       const b=blocks[n],button=document.createElement('button');
-      button.className='block '+b[0];button.dataset.cmd=n;
-      button.innerHTML='<span class="piece" aria-hidden="true">'+icon(b[1])+'<span class="pill-value">'+b[2]+'</span></span><span class="caption">'+b[3]+'</span><span class="add" aria-hidden="true">+</span>';
+      button.className='block';button.dataset.cmd=n;
+      const caption=document.createElement('span');
+      caption.className='caption';caption.textContent=b[1];
+      button.append(commandImage(b[0]),caption);
       button.onclick=()=>{
         if(sequence.includes(n))return;
         sequence.push(n);edited();
@@ -164,7 +171,7 @@
   function renderSequence(){
     all('#pool button').forEach(b=>{
       const idx=sequence.indexOf(+b.dataset.cmd);
-      b.disabled=idx>=0;text(b.querySelector('.add'),idx<0?'+':String(idx+1))
+      b.disabled=idx>=0;
     });
     text($('available'),sequence.length?sequence.length+' / 7':'SPIKE Prime');
     text($('placed'),sequence.length+' / 7');
@@ -172,9 +179,10 @@
     order.forEach(i=>{
       const k=sequence[i],b=blocks[k];
       const row=document.createElement('li');
-      row.className='command'+(b?' filled '+b[0]:'');
-      row.innerHTML='<span class="seq">'+(i+1)+'</span><span class="caption">'+(b?b[3]:i===sequence.length?'Επόμενη εντολή':'')+'</span>';
+      row.className='command'+(b?' filled':'');
+      row.innerHTML='<span class="seq">'+(i+1)+'</span><span class="caption">'+(b?b[1]:i===sequence.length?'Επόμενη εντολή':'')+'</span>';
       if(b){
+        row.insertBefore(commandImage(b[0]),row.querySelector('.caption'));
         row.dataset.step=String(i);
         row.draggable=true;
         row.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};
@@ -184,7 +192,7 @@
         row.ondrop=e=>{e.preventDefault();row.classList.remove('dropover');shift(drag,i);drag=-1};
         for(const [delta,title,shape] of [[-1,'Πιο πάνω','up'],[1,'Πιο κάτω','down'],[0,'Αφαίρεση','remove']]){
           const ctl=document.createElement('button');ctl.className='mini';
-          ctl.innerHTML=icon(shape);ctl.title=title;ctl.setAttribute('aria-label',title+' · '+b[3]);
+          ctl.innerHTML=icon(shape);ctl.title=title;ctl.setAttribute('aria-label',title+' · '+b[1]);
           ctl.disabled=i+delta<0||i+delta>=sequence.length;
           ctl.onclick=()=>{
             if(delta===0){sequence.splice(i,1);edited()}
@@ -212,7 +220,7 @@
     if(error!==-1){
       all('#slots .wrong').forEach(el=>el.classList.remove('wrong'));
       $('slots').children[error].classList.add('wrong');
-      message($('build-msg'),'Βήμα '+(error+1)+' · '+blocks[error][4],'hint');return
+      message($('build-msg'),'Βήμα '+(error+1)+' · '+blocks[error][2],'hint');return
     }
     verified=true;renderSequence();
     message($('build-msg'),'Σωστά! Η βάση σταματά πριν από τη βολή και επιστρέφει μετά.','good');
