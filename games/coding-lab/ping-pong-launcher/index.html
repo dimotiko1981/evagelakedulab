@@ -1,0 +1,148 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6fafb"><title>Challenge 04 — Ping Pong Launcher | EVAGELAK CODING LAB</title><link rel="icon" href="../../../assets/images/branding/evagelak-logo.png"><link rel="stylesheet" href="../../../assets/css/styles.css?v=63"><link rel="stylesheet" href="../../../assets/css/edulab-ui.css"><link rel="stylesheet" href="../../../assets/css/back-navigation.css?v=1"><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="challenge.css?v=target-rally-1"></head><body class="lesson-page"><header class="cl-header"><div class="wrap ws-topbar"><a aria-label="EVAGELAK EDU LAB – Αρχική" class="brand" href="../../../index.html"><span aria-hidden="true" class="brand-mark official-mark"><img alt="" src="../../../assets/images/branding/evagelak-logo.png"/></span><span class="brand-text"><strong>EVAGELAK</strong><small>EDU LAB</small></span></a><a class="ws-back" href="../spike/challenges.html">← Πίσω</a></div></header>
+<main id="launcher" class="wrap">
+  <section id="intro" aria-labelledby="launcher-title">
+    <div id="showcase">
+      <canvas id="poster" width="1344" height="720" role="img" aria-label="Ο εκτοξευτής SPIKE Prime στέλνει ένα πορτοκαλί μπαλάκι πάνω από το φιλέ στον φωτεινό στόχο."></canvas>
+    </div>
+    <div class="intro-text">
+      <div class="overline"><span>CHALLENGE 04</span> SPIKE PRIME</div>
+      <h1 id="launcher-title">Ping Pong <span>Launcher</span></h1>
+      <p>Δύο κινητήρες για την κίνηση, ένας για τη βολή. Μπορείς να πετύχεις τον στόχο τρεις φορές;</p>
+      <div class="button-row">
+        <button class="gold" data-go="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8Q5 1.7 7 2.8L21 11q1.7 1 0 2L7 21.2q-2 1.1-2-1Z" fill="currentColor"/></svg>Μπες στο γήπεδο</button>
+        <button class="ghost" data-guide>Η κατασκευή</button>
+      </div>
+    </div>
+  </section>
+  <div id="mission-head">
+    <nav aria-label="Αποστολές Challenge" id="missions">
+      <button data-tab="build" aria-controls="build" aria-pressed="true"><b>01</b><span>Συνθέτω</span></button>
+      <button data-tab="simulate" aria-controls="simulate" aria-pressed="false"><b>02</b><span>Δοκιμάζω</span></button>
+      <button data-tab="debug" aria-controls="debug" aria-pressed="false"><b>03</b><span>Βρες το λάθος</span></button>
+    </nav>
+    <button id="reward" aria-label="Πρόοδος για την ασημένια κάρτα">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="medal" x2=".8" y2="1"><stop stop-color="#c9deed"/><stop offset=".46" stop-color="#fafcff"/><stop offset="1" stop-color="#8faac0"/></linearGradient></defs>
+        <path d="M24 2 43 9 44 26Q42 40 24 49Q6 40 4 26L5 9Z" fill="#38506d" stroke="#b8c5cb" stroke-width="2"/>
+        <path d="M24 5 41 11 41 25Q40 37 24 46Q8 37 7 25L7 11Z" fill="url(#medal)"/>
+        <path d="M24 9 38 14V25Q36 35 24 42Q12 35 10 25V14Z" fill="#273447"/>
+        <path d="m24 13 3.4 7 7.6 1-5.7 5.3 1.5 7.6-6.8-3.7-6.8 3.7 1.4-7.6L13 21l7.5-1Z" fill="url(#medal)"/>
+      </svg><span><strong id="reward-label">Κάρτα LEVEL 2</strong><span id="meter" aria-hidden="true"><i></i><i></i><i></i></span></span><b id="reward-count" aria-live="polite">0/3</b>
+    </button>
+  </div>
+  <p id="volatile" hidden role="status">Ο περιηγητής δεν επιτρέπει αποθήκευση. Η πρόοδός σου θα μείνει εδώ μέχρι να κλείσεις τη σελίδα.</p>
+  <section class="mission" id="build" aria-labelledby="title-build">
+    <div class="mission-top">
+      <div><h2 id="title-build">Βάλε τις εντολές στη σειρά</h2>
+      <p>Πάτησε τα 7 blocks με τη σειρά που τα χρειάζεται ο εκτοξευτής. Πρώτα ρύθμισε τον D.</p></div>
+      <button class="soft" data-guide="program">Δες το πρόγραμμα</button>
+    </div>
+    <div class="workspace">
+      <div class="bin">
+        <div class="bin-heading"><h3>Εντολές</h3><span id="available">SPIKE Prime</span></div>
+        <div id="pool"></div>
+      </div>
+      <div class="bin code">
+        <div class="bin-heading"><h3>Το πρόγραμμά μου</h3><span id="placed" aria-live="polite">0 / 7</span></div>
+        <div class="boot"><b aria-hidden="true">▶</b> Όταν ξεκινήσει το πρόγραμμα</div>
+        <ol id="slots" aria-label="Σειρά εντολών"></ol>
+      </div>
+    </div>
+    <div class="mission-end">
+      <p class="feedback" id="build-msg" role="status">Οι B και F κινούν τη βάση. Ο D εκτοξεύει το μπαλάκι.</p>
+      <div class="button-row">
+        <button class="soft" id="clear" disabled>Από την αρχή</button>
+        <button class="primary" id="check">Έλεγχος</button>
+        <button class="gold" id="build-next" hidden>Συνέχεια</button>
+      </div>
+    </div>
+  </section>
+  <section class="mission" id="simulate" aria-labelledby="title-simulate" hidden>
+    <div class="mission-top">
+      <div><h2 id="title-simulate">Target Rally</h2>
+        <p>Πάτησε <strong>Στοπ</strong> όταν ο δείκτης μπει στην πράσινη ζώνη. Πέτυχε 3 βολές για να κερδίσεις.</p></div>
+      <div class="scoreline"><span>Ευστοχίες</span><div id="balls" aria-hidden="true"><i></i><i></i><i></i></div><b id="score" aria-live="polite">0/3</b></div>
+    </div>
+    <div class="arena">
+      <div class="court"><canvas id="playfield" width="1560" height="650" role="img" aria-label="Γήπεδο πινγκ πονγκ με τον εκτοξευτή αριστερά και τον στόχο δεξιά."></canvas></div>
+      <div class="console">
+        <div class="display">
+          <div class="readout"><small id="phase">Κίνηση B + F</small><span><b id="turns">0,0</b> / 2,5</span></div>
+          <div id="gauge" aria-label="Περιστροφές κινητήρων κίνησης" role="meter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+            <div class="rail"><i id="travel"></i><i id="zone"></i><i id="needle"></i></div>
+            <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><b>2,5</b></div>
+          </div>
+        </div>
+        <div class="rally-btns">
+          <button id="action" class="gold" aria-keyshortcuts="Space">Εκκίνηση</button>
+          <button id="pause" class="ghost" aria-label="Παύση" title="Παύση" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mission-end">
+      <p role="status" id="sim-msg" class="feedback">Ξεκίνα με το κουμπί ή με το πλήκτρο διαστήματος.</p>
+      <div class="button-row">
+        <button id="pace" aria-pressed="false" class="soft">Αργή κίνηση</button>
+        <button id="sim-next" class="gold" hidden>Συνέχεια</button>
+      </div>
+    </div>
+    <details id="rules"><summary>Πώς συνδέεται το παιχνίδι με το πρόγραμμα;</summary>
+      <p>Στο SPIKE Prime η στάση γίνεται αυτόματα στις 2,5 περιστροφές. Εδώ αναλαμβάνεις εσύ το σταμάτημα. Αν πατήσεις μέσα στην πράσινη ζώνη, το ρομπότ ευθυγραμμίζεται στις 2,5. Κάθε εύστοχη βολή μικραίνει τη ζώνη.</p>
+      <p>Μετά τη στάση, το ρομπότ περιμένει 1 δευτερόλεπτο. Ο D κάνει μία αριστερόστροφη περιστροφή με ταχύτητα 100%. Οι B και F γυρίζουν τη βάση στην αφετηρία για την επόμενη προσπάθεια.</p>
+    </details>
+  </section>
+  <section class="mission" id="debug" aria-labelledby="title-debug" hidden>
+    <div class="mission-top">
+      <div><h2 id="title-debug">Γιατί δεν γύρισε στη βάση;</h2>
+      <p>Το ρομπότ προχώρησε 2,5 περιστροφές και έκανε τη βολή του. Διόρθωσε την τελευταία εντολή για να επιστρέψει ακριβώς στο 0.</p></div>
+    </div>
+    <div class="debug-grid">
+      <div class="lab">
+        <canvas id="bench" width="1120" height="552" role="img" aria-label="Διαδρομή του ρομπότ με την αφετηρία στο μηδέν και θέση βολής στο 2,5."></canvas>
+        <div class="telemetry"><span>Τελική θέση</span><b id="position">+1,0</b></div>
+      </div>
+      <div class="fix">
+        <h3>Επιστροφή με τους B + F</h3>
+        <fieldset><legend>Κατεύθυνση</legend>
+          <div id="dir"><button data-dir="-1" aria-pressed="true">Πίσω</button><button data-dir="1" aria-pressed="false">Μπροστά</button></div>
+        </fieldset>
+        <fieldset><legend>Περιστροφές</legend>
+          <div class="stepper"><button id="minus" aria-label="Μείωσε κατά μισή περιστροφή">−</button><output id="quantity">1,5</output><button id="plus" aria-label="Αύξησε κατά μισή περιστροφή">+</button></div>
+        </fieldset>
+        <button class="primary" id="test">Δοκιμή επιστροφής</button>
+      </div>
+    </div>
+    <div class="mission-end"><p id="debug-msg" role="status" class="feedback">Η βάση σταμάτησε στο +1,0. Άλλαξε τη ρύθμιση και δοκίμασε ξανά.</p><button class="gold" hidden id="debug-next">Συνέχεια</button></div>
+  </section>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><h2 id="guide-title">Η κατασκευή</h2><button data-close aria-label="Κλείσιμο">×</button></div>
+    <div class="switcher"><button data-view="model" aria-pressed="true">Μοντέλο</button><button data-view="program" aria-pressed="false">Πρόγραμμα</button></div>
+    <div id="model"><img class="photo" alt="Το μοντέλο Ping Pong Launcher από LEGO SPIKE Prime" src="../../../workshops/2026-2027/21-ping-pong-launcher/cover.webp">
+      <p>Οι κινητήρες B και F κινούν τη βάση. Ο D κινεί τον εκτοξευτή. Ο αισθητήρας απόστασης στο μπροστινό μέρος δεν χρησιμοποιείται σε αυτό το πρόγραμμα.</p>
+      <a class="primary" target="_blank" rel="noopener" href="../../../workshops/2026-2027/21-ping-pong-launcher/index.html">Δες το άρθρο</a>
+    </div>
+    <div id="program" hidden><img alt="Ταχύτητα D στο 100%, κίνηση με B και F μπροστά 2,5 περιστροφές, στάση, αναμονή ενός δευτερολέπτου, D αριστερόστροφα μία περιστροφή και επιστροφή 2,5 περιστροφές." src="../../../workshops/2026-2027/21-ping-pong-launcher/program.webp"></div>
+  </dialog>
+  <dialog id="prize" aria-labelledby="prize-title">
+    <div class="dialog-top"><h2 id="prize-title">Η ασημένια κάρτα</h2><button data-close aria-label="Κλείσιμο">×</button></div>
+    <div id="road">
+      <p>Κέρδισε και τις τρεις αποστολές για να ξεκλειδώσεις την κάρτα LEVEL 2.</p>
+      <button data-go="build"><b>01</b>Σύνθεσε το πρόγραμμα<span></span></button>
+      <button data-go="simulate"><b>02</b>Πέτυχε 3 βολές<span></span></button>
+      <button data-go="debug"><b>03</b>Διόρθωσε την επιστροφή<span></span></button>
+    </div>
+    <div id="won" hidden>
+      <div class="shine"><img id="silver" alt="Ping Pong Launcher, συλλεκτική κάρτα Εκτοξευτή LEVEL 2" src="../../../assets/images/cards/ping-pong-launcher-level2.webp"></div>
+      <div class="button-row">
+        <a class="primary" download="EVAGELAK-EDU-LAB-PING-PONG-LAUNCHER-LEVEL-2.webp" href="../../../assets/images/cards/ping-pong-launcher-level2.webp">Λήψη κάρτας</a>
+        <a class="soft" id="album" href="../../../badges/index.html#ping-pong-launcher-card">Στο άλμπουμ</a>
+      </div>
+    </div>
+  </dialog>
+</main>
+<footer class="cl-footer">EVAGELAK EDU LAB · Με αγάπη για τη μάθηση.</footer>
+<script src="../../../assets/js/badges.js?v=target-rally-1"></script>
+<script src="court.js?v=1"></script>
+<script src="challenge.js?v=1"></script>
+</body></html>

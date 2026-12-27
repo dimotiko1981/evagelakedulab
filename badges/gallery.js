@@ -123,6 +123,14 @@
       fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
     },
     {
+      id: 'ping-pong-launcher', prefix: 'ping-pong-launcher', name: 'Ping Pong Launcher',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η συλλεκτική κάρτα Ping Pong Launcher LEVEL 2 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Target Rally για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
+      fallbackHref: '../assets/images/cards/ping-pong-launcher-level2.webp'
+    },
+    {
       id: 'robotic-helicopter', prefix: 'helicopter', name: 'Ρομποτικό Ελικόπτερο',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ελικόπτερο LEVEL 2 βρίσκεται στο άλμπουμ σου!',
@@ -185,7 +193,7 @@
       if (status) status.textContent = earned ? cfg.earnedLabel : cfg.lockedLabel;
       const stateBadge = stateLabel || card.querySelector('.slot-state');
       if (stateBadge) {
-        stateBadge.dataset.initialLabel ??= stateBadge.textContent;
+        if(stateBadge.dataset.initialLabel==null) stateBadge.dataset.initialLabel=stateBadge.textContent;
         stateBadge.textContent = earned ? 'Αποκτήθηκε ✓' : (stateLabel ? cfg.lockedLabel : stateBadge.dataset.initialLabel);
       }
       if (description) description.textContent = earned ? cfg.earnedDesc : cfg.lockedDesc;
@@ -246,7 +254,7 @@
         const href = link ? link.getAttribute('href') : '';
         if(!href || !/^workshops\/[^?#]+\/index\.html(?:[?#].*)?$/.test(href)) continue;
         const name = element.querySelector('h3')?.textContent.trim();
-        const derivedId = href.split('/').at(-2);
+        const derivedId = href.split('/').slice(-2)[0];
         const id = (element.getAttribute('data-id') || derivedId || '').trim();
         if(!id || !name || seen.has(id)) continue;
         seen.add(id);
