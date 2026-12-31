@@ -123,6 +123,14 @@
       fallbackHref: '../assets/images/cards/crane-level3.webp?v=20261130c'
     },
     {
+      id: 'dump-truck', prefix: 'dump-truck', name: 'Φορτηγό Ανατροπής',
+      earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
+      earnedDesc: 'Η συλλεκτική κάρτα Φορτηγό Ανατροπής LEVEL 2 βρίσκεται στο άλμπουμ σου!',
+      lockedDesc: 'Ολοκλήρωσε τις 3 αποστολές του Tilt Control για να κερδίσεις τη συλλεκτική κάρτα LEVEL 2.',
+      quizTextEarned: 'Challenge ξανά', quizTextLocked: 'Άνοιγμα Challenge',
+      fallbackHref: '../assets/images/cards/dump-truck-level2.webp'
+    },
+    {
       id: 'ping-pong-launcher', prefix: 'ping-pong-launcher', name: 'Ping Pong Launcher',
       earnedLabel: 'ΚΕΡΔΙΣΜΕΝΗ', lockedLabel: 'ΚΛΕΙΔΩΜΕΝΗ',
       earnedDesc: 'Η συλλεκτική κάρτα Ping Pong Launcher LEVEL 2 βρίσκεται στο άλμπουμ σου!',

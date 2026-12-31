@@ -1,0 +1,344 @@
+/* SPIKE Prime · Tilt Control */
+html{scroll-behavior:auto;scroll-padding-top:0}
+body.lesson-page{background:#f5f9fa}
+.cl-header .wrap,#truck{margin-left:auto;margin-right:auto;max-width:1180px}
+#truck{--ink:#10334a;--nav:#133952;--line:#d5e4eb;--ice:#eaf3f8;--gold:#ffda46;--mint:#58f6c1;padding:24px 0 42px;color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+#truck h1,#truck h2,#truck h3,#truck p{margin:0;color:inherit}
+#truck h2{font-size:clamp(22px,2.4vw,29px);line-height:1.22;letter-spacing:-.03em}
+#truck h3{font-size:17px;letter-spacing:-.02em}
+#truck p{font-size:16px;line-height:1.5;color:#466074}
+#truck button,#truck a{font:inherit;line-height:1.26;font-weight:730;transition:background .16s,box-shadow .16s,transform .15s;border:0;cursor:pointer;touch-action:manipulation;letter-spacing:-.01em}
+#truck button:disabled{cursor:default}
+#truck button:focus-visible,#truck a:focus-visible,#truck summary:focus-visible{outline:3px solid #e79218;outline-offset:3px}
+#truck button:not(:disabled):active{transform:translateY(2px)}
+#truck .button-row{display:flex;align-items:center;flex-wrap:wrap;margin:-5px}
+#truck .button-row>*{margin:5px}
+#truck .gold,#truck .ghost,#truck .primary,#truck .soft{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:12px 18px;font-size:15px;border-radius:12px;text-align:center;white-space:nowrap}
+#truck .gold{color:#102338;background:linear-gradient(#ffe676,#ffca28);box-shadow:0 3px 0 #cb8610,0 6px 18px #ffa81721}
+.gold svg{width:16px;height:16px;margin-right:8px}
+#truck .ghost{color:#fff;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff50}
+#truck .soft{color:#193e5b;background:var(--ice);padding:10px 15px}
+#truck .primary{color:white;background:#163e5a}
+#truck .primary:disabled,#truck .gold:disabled,#truck .soft:disabled,#pause:disabled{opacity:.55}
+@media(hover:hover){
+ #truck .primary:not(:disabled):hover,#truck .gold:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+ #truck .ghost:hover{background:#ffffff24}
+ #truck .soft:hover,#missions button[aria-pressed=false]:hover{background:#daeaf3}
+}
+/* Header illustration and shared lesson navigation */
+#intro{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 9% 0%,#104361,transparent 58%),#081b32;color:white;display:flex;align-items:center;min-height:clamp(352px,33vw,406px);box-shadow:0 8px 28px #1224481b}
+#showcase{position:absolute;top:0;left:36%;right:0;bottom:0;overflow:hidden;z-index:-1}
+#showcase:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#091c36 0%,#091c36ae 9%,transparent 23%);pointer-events:none}
+#intro:before{content:"";position:absolute;top:0;left:0;bottom:0;right:49%;background:linear-gradient(100deg,#08183255 1%,#091c36 71%,transparent);pointer-events:none}
+#intro:after{content:"";position:absolute;top:0;left:0;width:25%;height:100%;background:radial-gradient(circle,#78e9fe22 1px,transparent 1.4px) 2px 2px/11px 11px;mask-image:linear-gradient(115deg,black,transparent 65%);pointer-events:none;opacity:.65}
+#truck canvas{display:block;width:100%;height:auto}
+#truck #poster{height:100%;object-fit:cover;object-position:55% 50%}
+.intro-text{position:relative;padding:28px clamp(23px,3.8vw,46px) 32px;z-index:1;width:49%}
+.overline{display:flex;align-items:center;font-size:12px;line-height:1.28;font-weight:800;letter-spacing:.13em;color:#ffe46e}
+.overline span{display:inline-block;background:var(--gold);color:#152943;padding:6px 10px;border-radius:6px;letter-spacing:.08em;font-size:11px;margin-right:13px}
+#truck h1{font-size:clamp(49px,5.25vw,69px);letter-spacing:-.052em;line-height:.99;margin:14px 0 15px;font-weight:900}
+#truck h1 span{display:block;color:#62e8f7}
+#truck .intro-text p{color:#daebff;font-size:clamp(15px,1.34vw,17px);max-width:395px;line-height:1.5}
+#truck .intro-text .button-row{margin-top:17px}
+#mission-head,#missions,#missions button,#reward{display:flex;align-items:center}
+#mission-head{margin:17px 0;justify-content:space-between;scroll-margin-top:12px}
+#missions{flex:1}
+#missions button{padding:10px 16px;min-height:54px;background:#fff;border-radius:13px;border:1px solid var(--line);color:#2e5066;justify-content:center;margin-right:10px}
+#missions button b,#road button b{width:29px;height:29px;display:grid;place-items:center;background:#e9f2f6;border-radius:9px;font-size:13px;font-weight:800;margin-right:10px}
+#missions button[aria-pressed=true]{color:white;background:var(--nav);border-color:var(--nav);box-shadow:0 3px 10px #12344a1a}
+#missions button[aria-pressed=true] b{background:var(--gold);color:#18344c}
+#missions button.done b,#road button.done b{background:#5ef0be;color:#0c4a3e}
+#truck #reward{background:linear-gradient(120deg,#fff,#edf4f9);color:#2c4660;padding:7px 15px;border-radius:13px;border:1px solid #cbdae7}
+#reward svg{width:33px;height:38px;margin-right:10px}
+#reward strong{display:block;font-size:13px;font-weight:800;line-height:1.3}
+#reward-count{font-size:18px;letter-spacing:-.04em;margin-left:12px}
+#meter{display:flex;margin-top:5px}
+#meter i{height:5px;flex:1;border-radius:2px;background:#d1dee7;margin:0 1px}
+#meter .done{background:#14957f}
+#truck #reward.earned{background:linear-gradient(115deg,#c7dce9,#fff 40%,#d1e4f0);border-color:#a9c5d8}
+#truck #volatile{padding:4px 0 15px;color:#8f4e17;font-size:14px}
+/* Program assembly */
+.mission{padding:clamp(16px,2.05vw,26px);background:white;box-shadow:0 5px 25px #12344a08;border:1px solid var(--line);border-radius:20px}
+.mission-top,.mission-end,.bin-heading,.dialog-top,.telemetry,.readout,.console{display:flex;align-items:center;justify-content:space-between}
+#truck .mission-top p{margin-top:5px}
+.mission-top>div:first-child{margin-right:16px}
+.workspace,.debug-grid{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bin,.lab,.fix{border-radius:16px;padding:15px;min-width:0;background:#f0f6f9}
+.bin-heading{margin-bottom:10px;padding:0 4px;min-height:30px}
+#truck .bin-heading span{font-size:13px;font-weight:680;color:#50657b}
+.code{background:radial-gradient(circle,#88c5ed26 1px,transparent 1.2px) 0 0/15px 15px,linear-gradient(135deg,#102d48,#091c34);color:#fff}
+#truck .code .bin-heading span{color:#c6e7fa}
+#truck .mission-end .feedback{max-width:65%;padding:0 14px 0 0;font-weight:600;line-height:1.4;font-size:15px}
+.mission-end .button-row{flex-shrink:0}
+#truck .feedback.good{color:#08765c}
+#truck .feedback.hint{color:#a44920}
+.arena{overflow:hidden;border-radius:17px;background:#071e32;color:#fff;margin:18px 0}
+.readout{margin-bottom:14px;line-height:1.15;font-size:14px;color:#b9d1e2;font-weight:680}
+.readout small{font-size:14px;font-weight:730;color:#e3f3ff}
+.readout b{font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
+.rail{height:11px;background:#071c2b;position:relative;border-radius:10px;box-shadow:0 0 0 1px #98b3dc42}
+#travel,#zone,#needle{position:absolute;height:100%;left:0;top:0;border-radius:inherit}
+#travel{width:0;background:#31c4ef}
+#zone{background:var(--mint);box-shadow:0 0 14px #08eca979}
+#needle{height:23px;width:7px;top:-6px;background:#fff;box-shadow:0 2px 5px #0008;transform:translateX(-50%)}
+#needle.on{background:#ffdf41}
+#rules{border-top:1px solid var(--line);margin-top:19px;padding-top:14px}
+#rules summary{font-weight:680;color:#285268;cursor:pointer;font-size:14px}
+#truck #rules p{font-size:15px;max-width:88ch;margin-top:8px}
+.switcher{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#dce7ee;border-radius:13px;gap:4px}
+#truck .switcher button{border-radius:10px;color:var(--ink);background:transparent;min-height:44px;font-size:15px}
+#truck .switcher button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #0f375025}
+#truck dialog{padding:22px;border:none;border-radius:21px;color:var(--ink);width:min(590px,94vw);max-width:94vw;max-height:92vh;overflow:auto;box-shadow:0 25px 100px #00112657}
+#truck dialog::backdrop{background:#00172cd9;backdrop-filter:blur(4px)}
+#truck .dialog-top h2{font-size:23px}
+#truck .dialog-top button{width:40px;height:40px;border-radius:50%;color:var(--ink);background:var(--ice);font-size:25px;flex-shrink:0}
+.switcher{margin:12px 0}
+#truck dialog img{display:block;width:100%;height:auto;border-radius:13px;margin:0 auto}
+#truck #program img{max-height:62vh;object-fit:contain}
+#truck dialog p{margin:15px 0}
+#truck #prize{width:min(475px,94vw)}
+#road button{width:100%;text-align:left;background:#f4f8fb;margin-top:8px;border-radius:12px;color:var(--ink);display:flex;align-items:center;padding:11px}
+#road button span{margin-left:auto;color:#047455}
+#truck #road button b{background:#dceaf2}
+#truck #road button.done b{background:#7cf1c7}
+.shine{background:radial-gradient(ellipse,#33c4da,#082945 60%,#061833);border-radius:16px;margin:13px 0 19px;padding:16px;perspective:840px}
+#truck #silver{height:min(53vh,450px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 13px 10px #0005);border-radius:0}
+#won .button-row{justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+ #prize[open] #silver{animation:win .8s cubic-bezier(.15,.83,.26,1)}
+ @keyframes win{from{transform:rotateY(-86deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+}
+@media(max-width:1060px){
+ #truck #poster{object-fit:contain}
+ #showcase{left:38%;background:linear-gradient(#081d36,#07334a)}
+ #truck .intro-text button{font-size:14px;padding-left:13px;padding-right:13px}
+ #missions button{padding:10px;font-size:14px}
+ #truck .mission-end .feedback{max-width:56%}
+ .intro-text{width:48%}
+}
+@media(max-width:880px){
+ .intro-text{padding:24px 0 29px 20px;width:45%}
+ #truck .intro-text button{font-size:13px;padding-left:10px;padding-right:10px}
+ #showcase{left:41%;top:0}
+ #missions button{margin-right:6px;padding:9px;font-size:13px}
+ #missions button b{margin-right:6px}
+ #truck #reward{padding:7px 8px}#reward svg{width:28px;margin-right:6px}#reward-count{margin-left:7px}
+ .workspace{gap:10px}.bin{padding:11px}
+ .mission-top p{max-width:48ch}
+ #truck .mission-top p,#truck .mission-end .feedback{font-size:14px}
+}
+@media(max-width:740px){
+ #truck,.cl-header .wrap{width:calc(100% - 24px);max-width:580px}
+ #truck{padding:12px 0 30px}
+ .cl-header .ws-topbar{min-height:62px}
+ #intro{display:flex;flex-direction:column;border-radius:18px;align-items:stretch}
+ #intro:before{display:none}
+ #showcase{position:relative;order:2;left:0;right:auto;flex-shrink:0;margin-top:-3px}
+ #showcase:after{background:linear-gradient(#091c36 0%,transparent 15%)}
+ #truck #poster{height:auto}
+ .intro-text{padding:19px 18px 13px;width:100%;background:linear-gradient(165deg,#123b55,#091c36 72%)}
+ .overline{font-size:10px}.overline span{font-size:10px;padding:5px 8px}
+ #truck h1{font-size:clamp(23px,8.35vw,41px);line-height:1.12;margin:11px 0 8px;white-space:nowrap}
+ #truck h1 span{display:inline}
+ #truck .intro-text p{font-size:14px;line-height:1.4;max-width:none}
+ #truck .intro-text .button-row{margin-top:9px}
+ #truck .intro-text button{font-size:14px;flex:1 0 auto}
+ #mission-head{display:block;margin:11px 0;scroll-margin-top:6px}
+ #missions{display:grid;grid-template-columns:1fr 1fr 1.17fr;gap:6px}
+ #missions button{font-size:13px;flex-direction:column;margin:0;padding:6px 2px;min-height:63px}
+ #missions button b{margin:0 0 5px;height:24px;width:26px;font-size:12px}
+ #truck #reward{width:100%;margin-top:7px;padding:5px 13px;min-height:42px}
+ #reward svg{height:27px;width:25px}
+ #reward>span{display:flex;flex:1;align-items:center}
+ #meter{flex:1;margin:0 4px 0 12px}
+ #reward-count{font-size:15px}
+ .mission{padding:15px 12px;border-radius:16px}
+ .mission-top,.mission-end{display:block}
+ .mission-top>div:first-child{margin:0}
+ #truck .mission-top .soft{margin-top:10px;min-height:40px;font-size:14px}
+ .workspace,.debug-grid{margin:13px 0;grid-template-columns:1fr}
+ #truck .block{min-height:52px;padding:6px 8px}
+ .bin-heading{margin-bottom:6px}.bin-heading h3{font-size:16px}
+ #truck .mission-end .feedback{max-width:none;padding:0;margin-bottom:12px}
+ #truck .mission-end .button-row>*{flex:1;font-size:14px;padding:11px 8px}
+ #truck dialog{padding:15px}
+ #truck .dialog-top h2{font-size:20px}
+ #truck #won a{font-size:14px;padding:10px 12px}
+ #truck .shine{padding:12px}
+}
+@media(max-width:365px){
+ #truck .intro-text button{font-size:12px;padding:9px 7px}
+ .intro-text{padding:17px 12px 10px}
+ #missions button{font-size:11.5px}
+ #truck h2{font-size:20px}
+ #truck .mission-end .button-row>*{font-size:13px}
+ #truck .dialog-top h2{font-size:18px}
+}
+#intro:before{display:none}
+#intro{background:radial-gradient(ellipse 32% 80% at 0% 0%,#104361,transparent 100%),#091c36}
+@media(min-width:741px){
+ #showcase:after{background:linear-gradient(90deg,#091c36 0%,#091c36b3 6%,transparent 14%)}
+}
+@media(min-width:741px) and (max-width:1060px){
+ #truck .intro-text{padding-right:7px;width:44%}
+ #truck .intro-text p{max-width:37ch}
+ #showcase{background:#091c36}
+ #showcase:after{background:linear-gradient(90deg,#091c36,transparent 15%),linear-gradient(0deg,#091c36 0%,transparent 23%,transparent 78%,#091c36 100%)}
+}
+.lesson-page .cl-header .ws-topbar a.ws-back{font-family:"EDL Return",Inter,system-ui,"Segoe UI",sans-serif!important}
+@supports not ((aspect-ratio: 63/88) and (translate: -50% 0)){
+ body #edl-collection-reveal .edl-r-card{width:90%;left:5%;translate:0 0}
+ body #edl-collection-reveal .edl-r-card img{top:0;left:0}
+ body #edl-collection-reveal{max-height:93vh}
+}
+/* Tilt Control */
+#truck .mission-top .soft{flex:none}
+#truck .intro-text h1{line-height:1.04}
+#truck #program{overflow:auto;max-height:65vh;overscroll-behavior:contain}
+#truck #program button{display:block;width:100%;padding:0;background:#fff;cursor:zoom-in}
+#truck #program img{max-height:none;object-fit:contain}
+#truck #program button[aria-pressed=true]{min-width:1200px;cursor:zoom-out}
+#truck #guide:has(#program:not([hidden])){width:min(820px,94vw)}
+#truck .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:17px 0 0;padding:5px;border-radius:14px;background:#eef5f8}
+#truck .modes button{min-height:44px;background:transparent;color:#39546b;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:15px}
+#truck .modes i{background:#dce7ef;min-width:25px;border-radius:50%;font:750 13px/25px system-ui;margin-right:8px}
+#truck .modes [aria-pressed=true]{background:white;box-shadow:0 2px 6px #263e5212;color:#123e52}
+#truck .modes [aria-pressed=true] i{background:#154964;color:#fff}
+#truck .modes button.ok i{background:#63eac5;color:#10334a}
+#truck .workspace{margin-top:12px;align-items:stretch}
+#options,#conditions,.diagnose,.sequence{display:grid;gap:9px}
+#options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#truck #options button,#truck #conditions button{padding:9px 5px;min-width:0;background:#fff;border:1px solid #d6e5ec;border-radius:11px;display:flex;align-items:center;flex-direction:column;justify-content:center;color:#24485e;font-size:13px;font-weight:650;line-height:1.25}
+#options img,#conditions img,.test-panel img,#when img,.sequence img,.reference img{max-width:100%;object-fit:contain;display:block;pointer-events:none}
+#options img{height:51px;margin-bottom:3px}
+#truck #options button:hover,#truck #conditions button:hover{border-color:#239aa6}
+#truck #options button[aria-pressed=true],#truck #conditions button[aria-pressed=true]{background:#e2fcf5;color:#08574c;border-color:#06877f;box-shadow:inset 0 0 0 1px #06877f}
+#when{display:flex;align-items:center;min-height:50px}
+#when img{max-height:49px}
+.sequence{margin:12px 0 0;padding-left:17px;border-left:3px solid #ffbc00;grid-template-columns:minmax(0,1fr)}
+#truck .sequence button{display:grid;align-items:center;justify-items:start;background:#ffffff09;min-height:67px;min-width:0;color:#ccdef0;border-radius:9px;border:1px dashed #88adc5;padding:6px 12px;font-size:14px;text-align:left}
+#truck .sequence .filled{background:#23435f;border:1px solid #486880;grid-template-columns:minmax(0,1fr) 26px}
+#truck .sequence .filled:after{content:"×";font-size:21px;justify-self:center}
+#truck .sequence .wrong{background:#542639;border-color:#ff8e86}
+#truck .sequence .right{border-color:#45eac3}
+.sequence img{max-height:55px}
+#truck #signal{padding:0 12px}
+#truck #placed{white-space:nowrap;margin-left:8px}
+#truck .code .bin-heading h3{color:#fff}
+#truck .bin-heading h3{font-size:16px}
+.diagnose{grid-template-columns:1.1fr 1fr;margin:18px 0;gap:16px}
+#conditions{grid-template-columns:minmax(0,1fr);margin-top:13px}
+#truck #conditions button{align-items:flex-start;text-align:left;padding:10px 12px}
+#conditions img{margin-top:6px;max-height:39px}
+.test-panel{display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.test-panel img{width:37%}
+.tests>div{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:17px 0;font-size:15px;border-bottom:1px solid #fff2}
+.tests>div:last-child{border:0}
+.tests strong{color:#c1d9e8;font-variant-numeric:tabular-nums}
+.tests .pass strong{color:#63f7cd}
+.tests .fail strong{color:#ffb897}
+.pair{display:flex;background:#f0f3f9;padding:5px 6px;border-radius:10px;box-shadow:0 3px #fec922}
+.pair b{width:15px;height:15px;border:2px solid #183956;border-radius:50%;background:#c9d4db;margin:1px 3px}
+.pair .on{background:#ffcc19;box-shadow:0 0 6px #ffae00}
+#truck .test-panel .gold{margin-top:16px}
+#truck #rules{margin-bottom:0}
+.reference{display:flex;align-items:center;margin-top:8px;flex-wrap:wrap}
+.reference img{max-height:50px;margin:5px 6px 1px 0}
+.arena{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(335px,1fr);background:#0b253c}
+.landscape{display:flex;align-items:center;justify-content:center;background:#0a1f33}
+#truck #yard{height:100%;width:100%;object-fit:contain;min-width:0;display:block}
+.controls{padding:clamp(16px,2vw,24px);background:linear-gradient(125deg,#113e59,#091e36);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.legs span{display:block;padding:7px 0 0;text-align:center;border-top:4px solid #577089;color:#aac0d4;font-size:12px;font-weight:650}
+.legs .now{border-color:#ffd640;color:#ffe374}
+.legs .passed{border-color:#58f6c1;color:#58f6c1}
+#truck #objective{font-size:clamp(18px,1.72vw,22px);font-weight:770;margin:16px 0;color:#fff}
+.gauge{padding:0 4px}
+#needle{margin-left:0}
+.scale,.control-foot{display:flex;justify-content:space-between;align-items:center;color:#c1daeb;font-size:12px;font-weight:600}
+.scale{margin-top:10px}
+.scale strong{color:var(--mint);font-size:14px}
+#hub-pad{display:grid;grid-template-columns:1fr 62px 1fr;gap:10px;align-items:center;margin:14px 0 10px;padding:12px;border-radius:16px;background:linear-gradient(#fff,#e3edf2);box-shadow:0 4px 0 #ffc714,0 6px 12px #05162635;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#truck #hub-pad button{height:64px;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#24465e,#12293c);box-shadow:0 3px 0 #071925;border:1px solid #294258;color:white;border-radius:13px;font-size:14px;cursor:pointer;padding:0 3px}
+#hub-pad button span{font-size:12px;color:#90def5;margin-top:3px}
+#truck #hub-pad button[aria-pressed=true]{background:#007877;box-shadow:0 1px 0 #0c303e;transform:translateY(2px)}
+#hub-pad button[aria-pressed=true] span{color:white}
+.matrix{background:#082335;padding:7px;display:grid;gap:3px;grid-template-columns:repeat(5,1fr);border-radius:11px;box-shadow:inset 0 2px 3px #020d18}
+.matrix i{height:7px;border-radius:2px;background:#26465a}
+.matrix .lit{background:#fcfffe;box-shadow:0 0 5px #fff9}
+#truck .control-foot button{background:transparent;color:#b9e8fb;border:0;padding:11px 0 11px 4px;min-height:38px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#truck .control-foot [aria-pressed=true]{color:#58f6c1}
+#truck .mission-end .feedback:only-child,#truck #sim-msg{max-width:84%}
+#truck #guide .switcher button{padding:8px}
+@media(min-width:741px) and (max-width:1000px){
+ #truck .intro-text h1{font-size:4.7vw}
+ #truck .intro-text button{padding:10px}
+ #truck #options button{font-size:12px}
+ .tests>div{gap:7px;font-size:13px}
+}
+@media(max-width:950px){
+ .arena{grid-template-columns:minmax(0,1fr)}
+ #truck #yard{width:100%;height:auto;max-height:330px}
+ .controls{padding:16px 22px 4px}
+ #truck #objective{margin:12px 0}
+ #hub-pad{margin:10px auto 6px;width:100%;max-width:480px}
+}
+@media(max-width:740px){
+ #truck .intro-text h1{font-size:clamp(22px,7vw,39px);white-space:normal}
+ #truck .intro-text button{min-width:0;padding:10px 8px;font-size:13px}
+ #truck .workspace,.diagnose{grid-template-columns:100%;margin:12px 0;gap:10px}
+ #truck .modes{margin-top:12px;padding:3px;gap:3px}
+ #truck .modes button{font-size:12px;padding:1px 2px;min-height:42px}
+ #truck .modes i{margin-right:4px;min-width:18px;font-size:11px;line-height:18px}
+ #truck .mission-top p,#truck .mission-end .feedback,#truck #sim-msg,#truck .mission-end .feedback:only-child{max-width:none;font-size:14px}
+ #truck .mission-top .soft{margin:8px 0 0;min-height:40px;padding:7px 14px}
+ #truck .bin{padding:10px}
+ #options{gap:6px}
+ #options img{height:34px}
+ #truck #options button{font-size:12px;padding:6px 2px}
+ #truck .code .bin-heading{margin-bottom:4px}
+ #truck .sequence{grid-template-columns:minmax(0,1fr);padding:0 6px;border-left:0;gap:5px;margin-top:7px}
+ #truck .sequence button{min-height:44px;font-size:12px;padding:3px;text-align:center;justify-items:center}
+ #truck #signal{max-height:34px;justify-self:center}
+ #truck .sequence .filled{grid-template-columns:24px minmax(0,1fr) 24px}
+ #truck .sequence .filled img{grid-column:2}
+ #truck .sequence img{max-height:37px}
+ #when{min-height:28px;justify-content:center}
+ #when img{max-height:32px}
+ .test-panel img{width:35%}
+ .tests>div{padding:12px 0;font-size:13px;gap:9px}
+ .controls{padding:12px 15px 3px}
+ #truck #objective{margin:10px 0}
+ .readout{margin-bottom:10px}
+ .readout b{font-size:18px}
+ #hub-pad{padding:9px;gap:7px}
+ #truck #hub-pad button{height:57px;font-size:13px}
+ #truck .mission-end .button-row>*{min-height:42px;padding:8px 13px}
+ #truck .mission-end .feedback{padding:0}
+ #truck .mission-end .gold{margin-top:7px}
+}
+@media(max-width:395px){
+ #truck .intro-text h1{font-size:6.95vw}
+ #truck #options button{font-size:11px}
+ #truck .modes button{font-size:11px}
+ #truck .modes i{display:none}
+ #truck .modes .ok i{display:inline}
+ #truck #hub-pad button{font-size:12px}
+ .controls{padding:11px 10px 0}
+ .legs span{font-size:11px}
+ .pair b{margin:0 1px;width:11px;height:11px}
+}
+@media(prefers-reduced-motion:reduce){#truck *{transition:none!important;animation:none!important}}
+
+#truck button[hidden],#truck #signal[hidden],#truck .mission[hidden],#truck #model[hidden],#truck #program[hidden]{display:none!important}
+#truck .intro-text button{white-space:normal}
+#truck #showcase{background:#091c36}
+#truck .mission-top .soft{white-space:normal}
+@media(min-width:741px) and (max-width:880px){
+ #truck .intro-text .button-row{flex-wrap:wrap}
+ #truck .intro-text .button-row button{font-size:13px;padding:8px 10px}
+ #truck .intro-text{width:44%}
+}
+@media(max-width:355px){#truck #hub-pad{grid-template-columns:1fr 54px 1fr;padding:7px;gap:6px}#truck .matrix{padding:5px}#truck #options button{overflow-wrap:anywhere;letter-spacing:-.25px}}
+#truck .overline{flex-wrap:wrap;row-gap:6px;line-height:1.55;letter-spacing:.085em}
+@media(max-width:407px){#truck .overline{font-size:9px;letter-spacing:.045em}#truck .overline span{margin-right:6px;font-size:9px;padding:5px 6px}}

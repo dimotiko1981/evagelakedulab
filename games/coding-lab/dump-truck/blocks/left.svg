@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-2 -2 365 52" width="365" height="52"><style>
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-wrap: break-word;
+}
+.blocklyPath {
+  stroke-width: 1px;
+}
+.blocklyText {
+  fill: rgb(255, 255, 255);
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+[data-category='flipperlight'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.12), 1px -1px 0 rgba(0, 0, 0, 0.12),
+    -1px 1px 0 rgba(0, 0, 0, 0.12), 1px 1px 0 rgba(0, 0, 0, 0.12);
+}
+[data-category='sounds'] .blocklyText,
+[data-category='flippersound'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flipperevents'] .blocklyText,
+[data-category='events'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.42), 1px -1px 0 rgba(0, 0, 0, 0.42),
+    -1px 1px 0 rgba(0, 0, 0, 0.42), 1px 1px 0 rgba(0, 0, 0, 0.42);
+}
+[data-category='operators'] .blocklyText{
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flippermotor'] .blocklyText,
+[data-category='flippermoremotor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.16), 1px -1px 0 rgba(0, 0, 0, 0.16),
+    -1px 1px 0 rgba(0, 0, 0, 0.16), 1px 1px 0 rgba(0, 0, 0, 0.16);
+}
+[data-category='flippermove'] .blocklyText,
+[data-category='flippermoremove'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.21), 1px -1px 0 rgba(0, 0, 0, 0.21),
+    -1px 1px 0 rgba(0, 0, 0, 0.21), 1px 1px 0 rgba(0, 0, 0, 0.21);
+}
+[data-category='flippercontrol'] .blocklyText,
+[data-category='control'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.39), 1px -1px 0 rgba(0, 0, 0, 0.39),
+    -1px 1px 0 rgba(0, 0, 0, 0.39), 1px 1px 0 rgba(0, 0, 0, 0.39);
+}
+[data-category='flippersensors'] .blocklyText,
+[data-category='flippermoresensors'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.37), 1px -1px 0 rgba(0, 0, 0, 0.37),
+    -1px 1px 0 rgba(0, 0, 0, 0.37), 1px 1px 0 rgba(0, 0, 0, 0.37);
+}
+[data-category='flippermusic'] .blocklyText,
+[data-category='weather'] .blocklyText,
+[data-category='linegraphmonitor'] .blocklyText,
+[data-category='bargraphmonitor'] .blocklyText,
+[data-category='displaymonitor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.27), 1px -1px 0 rgba(0, 0, 0, 0.27),
+    -1px 1px 0 rgba(0, 0, 0, 0.27), 1px 1px 0 rgba(0, 0, 0, 0.27);
+}
+.blocklyDropdownText {
+  fill: rgb(255, 255, 255) !important;
+}
+
+.blocklyEditableText &gt; .blocklyText:not(.blocklyDropdownText),
+.blocklyFlyoutButton &gt; .blocklyText {
+  text-shadow: none;
+}
+
+.blocklyNonEditableText &gt; text, .blocklyEditableText &gt; text {
+  fill: rgb(87, 94, 117);
+}
+.scratchCommentForeignObject {
+  background-color: #fff9d9;
+}
+.scratchCommentTextarea {
+  color: #a9983e;
+  background-color: #fff9d9;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.scratchCommentText {
+  font-size: 16px;
+  fill: #fff9d9;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+}
+.scratchCommentBody {
+  background-color: #fff9d9; }
+.scratchCommentTopBar {
+  fill: #fff2ae;
+  fill-opacity: 0.1}
+.scratchCommentRect {
+  fill: #fff2ae; }
+.scratchWorkspaceCommentBorder {
+  stroke: #fff2ae; }
+.scratchCommentTopBar ~ use, .scratchCommentTopBar ~ image {
+  opacity: 0.4; }
+.scratchCommentTarget {
+  display: none;
+}
+.scratchCommentResizeSE, .scratchCommentResizeSW {
+  fill: transparent;
+}
+.blocklyResizeLine {
+  stroke: #888;
+  stroke-width: 1;
+}
+@import '~#root/lls/styles/index.scss';
+
+g[data-category^='doodle'] &gt; path {
+  fill: white;
+  stroke-width: 2;
+  stroke-dasharray: 6;
+}
+g[data-category^='doodle-'] &gt; .blocklyText {
+  /*
+   * The doodle block label is padded with dots to make it longer.
+   * clip-path makes the dots invisible.
+   */
+  clip-path: inset(0 4px 0 4px);
+  text-shadow: none !important;
+  fill: $color-grey-10;
+}
+
+g[data-category='doodle-any'] &gt; .blocklyText {
+  fill: white;
+}
+</style><defs><image height="12px" width="12px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAABYUlEQVR4AXyQTUsCYRSFh9cEZyBoMYlEwjAMtE0QRIQCo6UQQovWQUoiRjXLDPoHgtGmj3UfmxAkCYxEWplgFEZrZ9BFVlRmiDPdM2AgDMI9w73nOZc7vIzjODYrSROKxzM54/VO2QlMogyyTJbl8XVVlc5yubl8sbhUrlY3ypXKliXq4YGpqZSELHMZBr8ai136/P4LWVH2RVFURbd70xL18MDWEolTwTRdbD4cFpjDMU3nRtaY06n4AwGeXefzn91utzQyTZAyt3el0hejM51CoZA2TfOXfNsCo8yuq9//YQ+t1vd2PP6s6/qebZpMMGSQxbNyvmazvRgKneAs8aGCB4YMgLVwznF9odf7OMhkkoZhvAJA1FseGDLwrAU097reOcpmtcdaLYkZeqnXU/DAMEP/CxieGo33lWj0RtO0HVJ6ORK5ggc20NACmQYnCO2FYPCY/vvQ4Pk3y6PPoP4AAAD//xcquaEAAAAGSURBVAMADq2xHG7CEdgAAAAASUVORK5CYII=" id="10b664d2b14a8d8e38ae39ce0fa778affb791a16"/><image height="40px" width="40px" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgaWQ9ImRzbUljb24iPjxnIGlkPSJJY29uLzQ4L2xhcmdlX2h1YiIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGlkPSJHcm91cC0yNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNykiPjxwYXRoIGQ9Ik0wIDQyVjZhNiA2IDAgMDE2LTZoMjJhNiA2IDAgMDE2IDZ2MzZhNiA2IDAgMDEtNiA2SDZhNiA2IDAgMDEtNi02IiBpZD0iRmlsbC0xIiBmaWxsPSIjRkZGIi8+PHBhdGggZD0iTTE3IDM4YTIuMjUzIDIuMjUzIDAgMDAtMi4yNSAyLjI1YzAgMS4yNCAxLjAwOSAyLjI1IDIuMjUgMi4yNXMyLjI1LTEuMDEgMi4yNS0yLjI1UzE4LjI0MSAzOCAxNyAzOG0wIDZhMy43NTUgMy43NTUgMCAwMS0zLjc1LTMuNzVBMy43NTUgMy43NTUgMCAwMTE3IDM2LjVhMy43NTUgMy43NTUgMCAwMTMuNzUgMy43NUEzLjc1NSAzLjc1NSAwIDAxMTcgNDQiIGlkPSJGaWxsLTMiIGZpbGw9IiMwMEE4QzkiLz48cGF0aCBkPSJNMjggMEg2YTYgNiAwIDAwLTYgNnYzNmE2IDYgMCAwMDYgNmgyMmE2IDYgMCAwMDYtNlY2YTYgNiAwIDAwLTYtNm0wIDEuNWMyLjQ4MSAwIDQuNSAyLjAxOSA0LjUgNC41djM2YzAgMi40ODEtMi4wMTkgNC41LTQuNSA0LjVINkE0LjUwNSA0LjUwNSAwIDAxMS41IDQyVjZjMC0yLjQ4MSAyLjAxOS00LjUgNC41LTQuNWgyMiIgaWQ9IkZpbGwtNSIgZmlsbD0iIzAwQThDOSIvPjxwYXRoIGQ9Ik0xMCAzMHY0SDZ2LTRoNHptNiAwdjRoLTR2LTRoNHptNiAwdjRoLTR2LTRoNHptNiAwdjRoLTR2LTRoNHptLTE4LTZ2NEg2di00aDR6bTYgMHY0aC00di00aDR6bTYgMHY0aC00di00aDR6bTYgMHY0aC00di00aDR6bS0xOC02djRINnYtNGg0em02IDB2NGgtNHYtNGg0em02IDB2NGgtNHYtNGg0em02IDB2NGgtNHYtNGg0em0tMTgtNnY0SDZ2LTRoNHptNiAwdjRoLTR2LTRoNHptNiAwdjRoLTR2LTRoNHptNiAwdjRoLTR2LTRoNHptLTItN2EyIDIgMCAxMS0uMDAxIDQuMDAxQTIgMiAwIDAxMjYgNXoiIGlkPSJDb21iaW5lZC1TaGFwZSIgZmlsbD0iIzAwQThDOSIvPjwvZz48L2c+PC9zdmc+" id="7c23a5cfe5853454eda4b90864bc0b845959cfee"/></defs><g data-id="|?E9[N{QtQi(IOO!g*IV" class="blocklyDraggable" data-shapes="reporter boolean" data-category="flippersensors"><path class="blocklyPath blocklyBlockBackground" stroke="#368FA9" fill="#34CCF1" fill-opacity="1" d="m 0,0 m 24,0 H 336.28703117370605 l 24 24 l -24 24 H 24 l -24 -24 l 24 -24 z"/><g transform="translate(24, 4) "><use xlink:href="#7c23a5cfe5853454eda4b90864bc0b845959cfee"/></g><g transform="translate(72, 4) "><line stroke="#00A8C9" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="5.787036895751953" transform="translate(81, 24) ">is</text><g data-argument-type="dropdown" class="blocklyEditableText" transform="translate(100.5740737915039, 8) " style="cursor: default;"><rect rx="4" ry="4" x="0" y="0" width="63.35416603088379" height="32" stroke="#368FA9" fill="#34CCF1" class="blocklyBlockBackground" fill-opacity="1"/><text class="blocklyText blocklyDropdownText" x="21.677083015441895" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">left</text><use xlink:href="#10b664d2b14a8d8e38ae39ce0fa778affb791a16" transform="translate(39.35416603088379,11)"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="22.251155853271484" transform="translate(171.9282398223877, 24) ">button</text><g data-argument-type="dropdown" class="blocklyEditableText" transform="translate(224.43055152893066, 8) " style="cursor: default;"><rect rx="4" ry="4" x="0" y="0" width="98.94444274902344" height="32" stroke="#368FA9" fill="#34CCF1" class="blocklyBlockBackground" fill-opacity="1"/><text class="blocklyText blocklyDropdownText" x="39.47222137451172" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">pressed</text><use xlink:href="#10b664d2b14a8d8e38ae39ce0fa778affb791a16" transform="translate(74.94444274902344,11)"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="4.456018447875977" transform="translate(331.3749942779541, 24) ">?</text></g></svg>
